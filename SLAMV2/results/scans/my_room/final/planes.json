@@ -1,0 +1,235 @@
+{
+  "source_mesh": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_room/final/mesh.ply",
+  "up": [
+    -0.1515474351276394,
+    -0.9698230473121866,
+    -0.19098856460096866
+  ],
+  "tolerance_m": 0.05,
+  "cell_m": 0.08,
+  "max_gap_m": 0.4,
+  "planes": [
+    {
+      "plane": 0,
+      "kind": "ceiling",
+      "normal": [
+        0.1515474351276394,
+        0.9698230473121866,
+        0.19098856460096866
+      ],
+      "d": 1.1713317271018386,
+      "tilt_from_up_deg": 0.0,
+      "measured_area_m2": 5.649154222420933,
+      "rms_distance_m": 0.01223934385473989,
+      "height_above_floor_m": null,
+      "status": "modelled",
+      "supported_area_m2": 6.2784,
+      "gap_filled_area_m2": 0.3456,
+      "extent_m": [
+        4.729944199772305,
+        4.55039438198046
+      ]
+    },
+    {
+      "plane": 1,
+      "kind": "vertical",
+      "normal": [
+        -0.49095927584944393,
+        0.14432181396466082,
+        -0.8591450421618805
+      ],
+      "d": 2.2787384661866823,
+      "tilt_from_up_deg": 84.34582497079167,
+      "measured_area_m2": 1.7264680397889147,
+      "rms_distance_m": 0.02657947005363068,
+      "status": "modelled",
+      "supported_area_m2": 1.6960000000000002,
+      "gap_filled_area_m2": 0.19840000000000002,
+      "extent_m": [
+        4.349191053306932,
+        2.481686323086559
+      ]
+    },
+    {
+      "plane": 2,
+      "kind": "vertical",
+      "normal": [
+        0.8236230754576881,
+        0.01771812079214193,
+        -0.5668607393083549
+      ],
+      "d": 1.64241942284068,
+      "tilt_from_up_deg": 88.06661746415737,
+      "measured_area_m2": 1.3714272412028161,
+      "rms_distance_m": 0.02730555010049085,
+      "status": "modelled",
+      "supported_area_m2": 1.2608000000000001,
+      "gap_filled_area_m2": 0.3904,
+      "extent_m": [
+        4.602425979213255,
+        2.603038494878512
+      ]
+    },
+    {
+      "plane": 3,
+      "kind": "vertical",
+      "normal": [
+        0.32315895114905197,
+        -0.3330127044374725,
+        0.8858164770286705
+      ],
+      "d": 1.2550610713274086,
+      "tilt_from_up_deg": 83.98385676897287,
+      "measured_area_m2": 1.2179027883039026,
+      "rms_distance_m": 0.028407626066869883,
+      "status": "modelled",
+      "supported_area_m2": 1.312,
+      "gap_filled_area_m2": 0.5888,
+      "extent_m": [
+        3.055326499405232,
+        2.391907391942927
+      ]
+    },
+    {
+      "plane": 4,
+      "kind": "vertical",
+      "normal": [
+        -0.8011938420087317,
+        0.23504805091851777,
+        -0.5503097684819827
+      ],
+      "d": 0.5517250260053634,
+      "tilt_from_up_deg": 89.91787951007392,
+      "measured_area_m2": 1.1206789021385162,
+      "rms_distance_m": 0.025014359571840034,
+      "status": "modelled",
+      "supported_area_m2": 1.024,
+      "gap_filled_area_m2": 0.192,
+      "extent_m": [
+        5.016682530793549,
+        2.403347436834543
+      ]
+    }
+  ],
+  "angles_between_modelled_planes": [
+    {
+      "planes": [
+        0,
+        1
+      ],
+      "kinds": [
+        "ceiling",
+        "vertical"
+      ],
+      "angle_deg": 84.34582497079167
+    },
+    {
+      "planes": [
+        0,
+        2
+      ],
+      "kinds": [
+        "ceiling",
+        "vertical"
+      ],
+      "angle_deg": 88.06661746415737
+    },
+    {
+      "planes": [
+        0,
+        3
+      ],
+      "kinds": [
+        "ceiling",
+        "vertical"
+      ],
+      "angle_deg": 83.98385676897287
+    },
+    {
+      "planes": [
+        0,
+        4
+      ],
+      "kinds": [
+        "ceiling",
+        "vertical"
+      ],
+      "angle_deg": 89.91787951007392
+    },
+    {
+      "planes": [
+        1,
+        2
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 85.11205352490998
+    },
+    {
+      "planes": [
+        1,
+        3
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 14.587596395461913
+    },
+    {
+      "planes": [
+        1,
+        4
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 25.83246459703703
+    },
+    {
+      "planes": [
+        2,
+        3
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 76.00284160249883
+    },
+    {
+      "planes": [
+        2,
+        4
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 69.89338437868119
+    },
+    {
+      "planes": [
+        3,
+        4
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 34.44592288081427
+    }
+  ],
+  "cutaway_height_m": 1.7,
+  "floor_normal_up": [
+    -0.1515474351276394,
+    -0.9698230473121866,
+    -0.19098856460096866
+  ],
+  "floor_d": 1.3088605293482205,
+  "floor_reference": "lowest upward-facing surface (2nd percentile); no floor plane",
+  "note": "Plane layers are an approximation of measured surface. supported = cells containing measurements; gap_filled = holes narrower than max_gap inside a supported plane. Nothing else is filled."
+}

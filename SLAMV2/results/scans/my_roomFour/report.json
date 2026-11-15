@@ -1,0 +1,214 @@
+{
+  "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM",
+  "output": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour",
+  "steps": [
+    {
+      "step": "visual odometry",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_stereo_export_vo.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+        "--recovery",
+        "--front-end",
+        "klt",
+        "--max-depth",
+        "6",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "loop closure",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_loop_closure.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+        "--vo-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo",
+        "--keyframe-step",
+        "2",
+        "--min-separation-s",
+        "8"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "IMU tilt (axis from poses)",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/level_pose_graph.py",
+        "--vo-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo",
+        "--initial",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo_used/loop_closure/optimized_poses.csv",
+        "--recording",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM",
+        "--component",
+        "0",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo_level_a"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "IMU axis from floor/ceiling planes",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/imu_extrinsic_from_planes.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo_level_a/loop_closure/optimized_poses.csv",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+        "--step",
+        "2",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/imu_extrinsic.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "TSDF fusion",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fuse_room.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+        "--poses-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo_used",
+        "--component",
+        "0",
+        "--matcher",
+        "E",
+        "--max-depth",
+        "5",
+        "--num-disparities",
+        "112",
+        "--min-weight",
+        "3",
+        "--agree",
+        "1",
+        "--agree-tolerance",
+        "0.08",
+        "--frame-step",
+        "1",
+        "--voxel",
+        "0.04",
+        "--min-component-area",
+        "0.05",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/fusion"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "photo colouring",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/colorize_room_mesh.py",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/fusion",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final",
+        "--frame-step",
+        "3"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "plane layers",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fit_room_planes.py",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/structure",
+        "--min-area",
+        "1.0",
+        "--cutaway-height",
+        "1.7"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "multi-frame point cloud",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dense_points.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final/measured_points.ply"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "inside views",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/inside_views.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final/inside_views.png",
+        "my_roomFour=/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "dollhouse view",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dollhouse.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/structure",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final/dollhouse.png",
+        "--layers",
+        "structured",
+        "--title",
+        "my_roomFour"
+      ],
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "IMU axis not trusted (too few floor/ceiling views or large residual); no IMU levelling"
+  ],
+  "row_check": {
+    "matches": 7113,
+    "median_abs_dv_px": 0.6258392333984375,
+    "within_1p5": 0.8743146351750316,
+    "wrong_sign": 0.012371713763531562
+  },
+  "components": [
+    [
+      0,
+      132
+    ]
+  ],
+  "imu_axis": {
+    "frames_with_horizontal_plane": 0,
+    "note": "too few frames with a large floor/ceiling plane; axis not estimated",
+    "angle_plane_vs_imu_with_plane_fitted_X_deg": {
+      "median": 99.0
+    }
+  },
+  "result": {
+    "frames_fused": 132,
+    "frames_total": 132,
+    "mesh_triangles": 5873,
+    "surface_area_m2": 3.4343262520522395,
+    "area_in_largest_piece": 1.0
+  }
+}

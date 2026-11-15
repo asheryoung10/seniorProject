@@ -1,0 +1,4147 @@
+{
+  "source": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+  "ground_truth_available": false,
+  "accuracy": "not_measured",
+  "mode": "recovery",
+  "max_gap": 15,
+  "front_end": "klt",
+  "max_depth_m": 6.0,
+  "local_map": true,
+  "processed_frames": 410,
+  "posed_frames": 371,
+  "frames_without_pose": 39,
+  "segments": [
+    {
+      "segment": 1,
+      "first_frame": 1,
+      "last_frame": 147,
+      "posed_frames": 147,
+      "bridged_frames": 0,
+      "path_length_m": 6.7262415756497145,
+      "dense_points": null
+    },
+    {
+      "segment": 2,
+      "first_frame": 163,
+      "last_frame": 165,
+      "posed_frames": 2,
+      "bridged_frames": 1,
+      "path_length_m": 0.2746441668109149,
+      "dense_points": null
+    },
+    {
+      "segment": 3,
+      "first_frame": 184,
+      "last_frame": 410,
+      "posed_frames": 222,
+      "bridged_frames": 1,
+      "path_length_m": 13.153734726550706,
+      "dense_points": null
+    }
+  ],
+  "segment_note": "Each segment starts at its own origin (identity pose). Segments are not connected; joining them needs relocalization or loop closure.",
+  "start_index": 0,
+  "dense_voxel_m": null,
+  "records": [
+    {
+      "source_frame_id": 1,
+      "timestamp": 0.0,
+      "segment": 1,
+      "tracking_state": "new_segment",
+      "compute_ms": 0,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 2,
+      "timestamp": 0.144800333,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 55.32829799994943,
+      "inliers": 772,
+      "correspondences": 781,
+      "reprojection": 0.42351614963425954
+    },
+    {
+      "source_frame_id": 3,
+      "timestamp": 0.275455333,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 54.63716400117846,
+      "inliers": 704,
+      "correspondences": 704,
+      "reprojection": 0.395969884392833
+    },
+    {
+      "source_frame_id": 4,
+      "timestamp": 0.404483518,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 50.42260700065526,
+      "inliers": 780,
+      "correspondences": 783,
+      "reprojection": 0.46064695245955817
+    },
+    {
+      "source_frame_id": 5,
+      "timestamp": 0.570009518,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 56.51299400051357,
+      "inliers": 647,
+      "correspondences": 665,
+      "reprojection": 0.5464105020924087
+    },
+    {
+      "source_frame_id": 6,
+      "timestamp": 0.699246814,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 61.34545700115268,
+      "inliers": 859,
+      "correspondences": 871,
+      "reprojection": 0.36649952223795
+    },
+    {
+      "source_frame_id": 7,
+      "timestamp": 0.797605629,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 58.84518699895125,
+      "inliers": 975,
+      "correspondences": 976,
+      "reprojection": 0.27074147312944974
+    },
+    {
+      "source_frame_id": 8,
+      "timestamp": 0.923488851,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 56.959988996823085,
+      "inliers": 912,
+      "correspondences": 913,
+      "reprojection": 0.26819353380443384
+    },
+    {
+      "source_frame_id": 9,
+      "timestamp": 1.102366647,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 54.715992002456915,
+      "inliers": 873,
+      "correspondences": 885,
+      "reprojection": 0.21667694630320716
+    },
+    {
+      "source_frame_id": 10,
+      "timestamp": 1.232891444,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 54.69112599894288,
+      "inliers": 789,
+      "correspondences": 793,
+      "reprojection": 0.1594861120371145
+    },
+    {
+      "source_frame_id": 11,
+      "timestamp": 1.460127221,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.994812998804264,
+      "inliers": 748,
+      "correspondences": 751,
+      "reprojection": 0.23337637446013204
+    },
+    {
+      "source_frame_id": 12,
+      "timestamp": 1.587382221,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 50.79192500124918,
+      "inliers": 750,
+      "correspondences": 765,
+      "reprojection": 0.22478885512652477
+    },
+    {
+      "source_frame_id": 13,
+      "timestamp": 1.773052795,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 47.82847999740625,
+      "inliers": 668,
+      "correspondences": 682,
+      "reprojection": 0.2555660491097244
+    },
+    {
+      "source_frame_id": 14,
+      "timestamp": 1.865052499,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 46.32275699987076,
+      "inliers": 616,
+      "correspondences": 623,
+      "reprojection": 0.1930088542808182
+    },
+    {
+      "source_frame_id": 15,
+      "timestamp": 2.039873573,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 44.44269799932954,
+      "inliers": 573,
+      "correspondences": 596,
+      "reprojection": 0.27067687270318125
+    },
+    {
+      "source_frame_id": 16,
+      "timestamp": 2.216309943,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 45.2238230027433,
+      "inliers": 554,
+      "correspondences": 558,
+      "reprojection": 0.19138624172807175
+    },
+    {
+      "source_frame_id": 17,
+      "timestamp": 2.366140202,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 48.75690300104907,
+      "inliers": 552,
+      "correspondences": 559,
+      "reprojection": 0.33649390065202195
+    },
+    {
+      "source_frame_id": 18,
+      "timestamp": 2.53264848,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 48.923166999884415,
+      "inliers": 518,
+      "correspondences": 523,
+      "reprojection": 0.30628739374602393
+    },
+    {
+      "source_frame_id": 19,
+      "timestamp": 2.649157146,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 51.160160001018085,
+      "inliers": 619,
+      "correspondences": 625,
+      "reprojection": 0.30523642836899145
+    },
+    {
+      "source_frame_id": 20,
+      "timestamp": 2.81230622,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.0775719996891,
+      "inliers": 650,
+      "correspondences": 658,
+      "reprojection": 0.2964604327379028
+    },
+    {
+      "source_frame_id": 21,
+      "timestamp": 2.921549109,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 51.769869998679496,
+      "inliers": 721,
+      "correspondences": 725,
+      "reprojection": 0.3057554130567712
+    },
+    {
+      "source_frame_id": 22,
+      "timestamp": 2.996560517,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.773734998481814,
+      "inliers": 750,
+      "correspondences": 753,
+      "reprojection": 0.2646063713187464
+    },
+    {
+      "source_frame_id": 23,
+      "timestamp": 3.052893924,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 53.5100050001347,
+      "inliers": 770,
+      "correspondences": 772,
+      "reprojection": 0.23725723656752834
+    },
+    {
+      "source_frame_id": 24,
+      "timestamp": 3.212755887,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.14611100018374,
+      "inliers": 694,
+      "correspondences": 695,
+      "reprojection": 0.3176652468019814
+    },
+    {
+      "source_frame_id": 25,
+      "timestamp": 3.353790683,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 47.31028099922696,
+      "inliers": 391,
+      "correspondences": 397,
+      "reprojection": 0.43100492086528325
+    },
+    {
+      "source_frame_id": 26,
+      "timestamp": 3.514908183,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 55.480424998677336,
+      "inliers": 472,
+      "correspondences": 473,
+      "reprojection": 0.2875567698763423
+    },
+    {
+      "source_frame_id": 27,
+      "timestamp": 3.618372201,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 57.22883599810302,
+      "inliers": 459,
+      "correspondences": 461,
+      "reprojection": 0.2475983121982388
+    },
+    {
+      "source_frame_id": 28,
+      "timestamp": 3.819008887,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 59.3738250026945,
+      "inliers": 532,
+      "correspondences": 555,
+      "reprojection": 0.2576714966881455
+    },
+    {
+      "source_frame_id": 29,
+      "timestamp": 3.924071664,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 59.61727499743574,
+      "inliers": 762,
+      "correspondences": 774,
+      "reprojection": 0.2683519023320744
+    },
+    {
+      "source_frame_id": 30,
+      "timestamp": 3.98902622,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 60.95773500055657,
+      "inliers": 917,
+      "correspondences": 926,
+      "reprojection": 0.2542617789314177
+    },
+    {
+      "source_frame_id": 31,
+      "timestamp": 4.190637442,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 67.02076100191334,
+      "inliers": 793,
+      "correspondences": 797,
+      "reprojection": 0.4979273074260464
+    },
+    {
+      "source_frame_id": 32,
+      "timestamp": 4.278933108,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 67.24133700117818,
+      "inliers": 966,
+      "correspondences": 1002,
+      "reprojection": 0.32871296737338646
+    },
+    {
+      "source_frame_id": 33,
+      "timestamp": 4.352408034,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 68.26012099918444,
+      "inliers": 1101,
+      "correspondences": 1155,
+      "reprojection": 0.4206528608363946
+    },
+    {
+      "source_frame_id": 34,
+      "timestamp": 4.524177997,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 61.73684600071283,
+      "inliers": 777,
+      "correspondences": 829,
+      "reprojection": 0.5055560781754206
+    },
+    {
+      "source_frame_id": 35,
+      "timestamp": 4.670338645,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 62.30947699805256,
+      "inliers": 758,
+      "correspondences": 870,
+      "reprojection": 0.4789925864569074
+    },
+    {
+      "source_frame_id": 36,
+      "timestamp": 4.805865923,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 57.238213001255644,
+      "inliers": 744,
+      "correspondences": 818,
+      "reprojection": 0.3260047400303367
+    },
+    {
+      "source_frame_id": 37,
+      "timestamp": 4.915554904,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 57.93150300087291,
+      "inliers": 751,
+      "correspondences": 784,
+      "reprojection": 0.3611433341546247
+    },
+    {
+      "source_frame_id": 38,
+      "timestamp": 5.068711997,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 56.023078999714926,
+      "inliers": 695,
+      "correspondences": 739,
+      "reprojection": 0.5026490127668105
+    },
+    {
+      "source_frame_id": 39,
+      "timestamp": 5.174591923,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 58.72152400115738,
+      "inliers": 724,
+      "correspondences": 725,
+      "reprojection": 0.2875197270965676
+    },
+    {
+      "source_frame_id": 40,
+      "timestamp": 5.207627626,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 55.47358200055896,
+      "inliers": 910,
+      "correspondences": 916,
+      "reprojection": 0.228284780821429
+    },
+    {
+      "source_frame_id": 41,
+      "timestamp": 5.275860886,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 54.95702699772664,
+      "inliers": 785,
+      "correspondences": 789,
+      "reprojection": 0.19966081309486639
+    },
+    {
+      "source_frame_id": 42,
+      "timestamp": 5.464245811,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 53.81862799913506,
+      "inliers": 709,
+      "correspondences": 712,
+      "reprojection": 0.3835984828199624
+    },
+    {
+      "source_frame_id": 43,
+      "timestamp": 5.581855015,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 54.91699099729885,
+      "inliers": 654,
+      "correspondences": 664,
+      "reprojection": 0.24809810086077017
+    },
+    {
+      "source_frame_id": 44,
+      "timestamp": 5.730783811,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 63.47810300212586,
+      "inliers": 443,
+      "correspondences": 445,
+      "reprojection": 0.25056786724464963
+    },
+    {
+      "source_frame_id": 45,
+      "timestamp": 5.886151237,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 63.49094699908164,
+      "inliers": 653,
+      "correspondences": 664,
+      "reprojection": 0.3117894362298756
+    },
+    {
+      "source_frame_id": 46,
+      "timestamp": 6.062639681,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 61.284241997782374,
+      "inliers": 830,
+      "correspondences": 854,
+      "reprojection": 0.38937491716408545
+    },
+    {
+      "source_frame_id": 47,
+      "timestamp": 6.174179126,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 57.9420529975323,
+      "inliers": 855,
+      "correspondences": 860,
+      "reprojection": 0.46333735806121346
+    },
+    {
+      "source_frame_id": 48,
+      "timestamp": 6.353186089,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 55.29136800032575,
+      "inliers": 728,
+      "correspondences": 741,
+      "reprojection": 0.5375401200742205
+    },
+    {
+      "source_frame_id": 49,
+      "timestamp": 6.4545927,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.72723799862433,
+      "inliers": 772,
+      "correspondences": 774,
+      "reprojection": 0.3298325176489829
+    },
+    {
+      "source_frame_id": 50,
+      "timestamp": 6.480872311,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 52.312896001240006,
+      "inliers": 804,
+      "correspondences": 804,
+      "reprojection": 0.22370093386236484
+    },
+    {
+      "source_frame_id": 51,
+      "timestamp": 6.592338774,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 53.244825001456775,
+      "inliers": 743,
+      "correspondences": 748,
+      "reprojection": 0.2891410325404306
+    },
+    {
+      "source_frame_id": 52,
+      "timestamp": 6.745065311,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 50.18259500138811,
+      "inliers": 683,
+      "correspondences": 689,
+      "reprojection": 0.42394520024294974
+    },
+    {
+      "source_frame_id": 53,
+      "timestamp": 6.906867403,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 43.72203800085117,
+      "inliers": 487,
+      "correspondences": 492,
+      "reprojection": 0.5571387310243269
+    },
+    {
+      "source_frame_id": 54,
+      "timestamp": 7.021902533,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 41.97314599878155,
+      "inliers": 493,
+      "correspondences": 511,
+      "reprojection": 0.36916413574758944
+    },
+    {
+      "source_frame_id": 55,
+      "timestamp": 7.188534514,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 42.3482040023373,
+      "inliers": 317,
+      "correspondences": 362,
+      "reprojection": 0.6306390629305361
+    },
+    {
+      "source_frame_id": 56,
+      "timestamp": 7.307336847,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.688175001880154,
+      "inliers": 287,
+      "correspondences": 330,
+      "reprojection": 0.6770836389017513
+    },
+    {
+      "source_frame_id": 57,
+      "timestamp": 7.432247403,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.56214299998828,
+      "inliers": 262,
+      "correspondences": 297,
+      "reprojection": 0.6818814728868694
+    },
+    {
+      "source_frame_id": 58,
+      "timestamp": 7.557214329,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.99688499970944,
+      "inliers": 329,
+      "correspondences": 357,
+      "reprojection": 0.6583272931143493
+    },
+    {
+      "source_frame_id": 59,
+      "timestamp": 7.73853018,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.90738900008728,
+      "inliers": 251,
+      "correspondences": 289,
+      "reprojection": 0.7392928236238195
+    },
+    {
+      "source_frame_id": 60,
+      "timestamp": 7.852791588,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.34510499675525,
+      "inliers": 290,
+      "correspondences": 326,
+      "reprojection": 0.5114911061553862
+    },
+    {
+      "source_frame_id": 61,
+      "timestamp": 8.010586736,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 41.0372490005102,
+      "inliers": 252,
+      "correspondences": 267,
+      "reprojection": 0.5202884831232799
+    },
+    {
+      "source_frame_id": 62,
+      "timestamp": 8.121481514,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 41.786753998167114,
+      "inliers": 346,
+      "correspondences": 366,
+      "reprojection": 0.48687273489564353
+    },
+    {
+      "source_frame_id": 63,
+      "timestamp": 8.232479921,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.27064299953054,
+      "inliers": 389,
+      "correspondences": 400,
+      "reprojection": 0.38088700163854183
+    },
+    {
+      "source_frame_id": 64,
+      "timestamp": 8.425757754,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.69251099988469,
+      "inliers": 285,
+      "correspondences": 326,
+      "reprojection": 0.44838632153953434
+    },
+    {
+      "source_frame_id": 65,
+      "timestamp": 8.547432254,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.19814999951632,
+      "inliers": 318,
+      "correspondences": 341,
+      "reprojection": 0.3925526732030016
+    },
+    {
+      "source_frame_id": 66,
+      "timestamp": 8.651687884,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.715855000395095,
+      "inliers": 303,
+      "correspondences": 321,
+      "reprojection": 0.48423228056953943
+    },
+    {
+      "source_frame_id": 67,
+      "timestamp": 8.776678754,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.89197999887983,
+      "inliers": 304,
+      "correspondences": 327,
+      "reprojection": 0.42387023714839456
+    },
+    {
+      "source_frame_id": 68,
+      "timestamp": 8.895605754,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 42.3831500011147,
+      "inliers": 288,
+      "correspondences": 326,
+      "reprojection": 0.3963639779836673
+    },
+    {
+      "source_frame_id": 69,
+      "timestamp": 9.069911439,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 41.25007100083167,
+      "inliers": 312,
+      "correspondences": 349,
+      "reprojection": 0.40322757942654475
+    },
+    {
+      "source_frame_id": 70,
+      "timestamp": 9.195835828,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 36.34499100007815,
+      "inliers": 391,
+      "correspondences": 406,
+      "reprojection": 0.4274202138469922
+    },
+    {
+      "source_frame_id": 71,
+      "timestamp": 9.367908846,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 33.99391299899435,
+      "inliers": 212,
+      "correspondences": 232,
+      "reprojection": 0.40999688459127154
+    },
+    {
+      "source_frame_id": 72,
+      "timestamp": 9.492250624,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 35.71637500135694,
+      "inliers": 349,
+      "correspondences": 358,
+      "reprojection": 0.29804768040879215
+    },
+    {
+      "source_frame_id": 73,
+      "timestamp": 9.675889957,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.68938100154628,
+      "inliers": 324,
+      "correspondences": 346,
+      "reprojection": 0.36969528873373836
+    },
+    {
+      "source_frame_id": 74,
+      "timestamp": 9.855499179,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 31.619500998203875,
+      "inliers": 161,
+      "correspondences": 195,
+      "reprojection": 0.4365111774981304
+    },
+    {
+      "source_frame_id": 75,
+      "timestamp": 9.961677698,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 28.61831600239384,
+      "inliers": 116,
+      "correspondences": 156,
+      "reprojection": 0.4055153762414138
+    },
+    {
+      "source_frame_id": 76,
+      "timestamp": 10.138099161,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.88470599849825,
+      "inliers": 52,
+      "correspondences": 73,
+      "reprojection": 0.4436412455054801
+    },
+    {
+      "source_frame_id": 77,
+      "timestamp": 10.236587827,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.527948000089964,
+      "inliers": 339,
+      "correspondences": 358,
+      "reprojection": 0.40094692486479094
+    },
+    {
+      "source_frame_id": 78,
+      "timestamp": 10.391034346,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 38.441307999164565,
+      "inliers": 253,
+      "correspondences": 288,
+      "reprojection": 0.4404118392125407
+    },
+    {
+      "source_frame_id": 79,
+      "timestamp": 10.505320864,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 43.14790400167112,
+      "inliers": 227,
+      "correspondences": 261,
+      "reprojection": 0.3998012271550515
+    },
+    {
+      "source_frame_id": 80,
+      "timestamp": 10.654092012,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.42056799860438,
+      "inliers": 240,
+      "correspondences": 279,
+      "reprojection": 0.4954925628475544
+    },
+    {
+      "source_frame_id": 81,
+      "timestamp": 10.843759512,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 39.37661500094691,
+      "inliers": 183,
+      "correspondences": 200,
+      "reprojection": 0.6021720432075378
+    },
+    {
+      "source_frame_id": 82,
+      "timestamp": 10.946910216,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.43609499785816,
+      "inliers": 271,
+      "correspondences": 314,
+      "reprojection": 0.43133696119702075
+    },
+    {
+      "source_frame_id": 83,
+      "timestamp": 10.999413364,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.64462799942703,
+      "inliers": 419,
+      "correspondences": 451,
+      "reprojection": 0.3220633874941719
+    },
+    {
+      "source_frame_id": 84,
+      "timestamp": 11.165412308,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.64765400107717,
+      "inliers": 46,
+      "correspondences": 86,
+      "reprojection": 0.5248712053633879
+    },
+    {
+      "source_frame_id": 85,
+      "timestamp": 11.297275567,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 37.45050900033675,
+      "inliers": 42,
+      "correspondences": 56,
+      "reprojection": 0.6807153653615325
+    },
+    {
+      "source_frame_id": 86,
+      "timestamp": 11.490687493,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 46.42527100077132,
+      "inliers": 23,
+      "correspondences": 52,
+      "reprojection": 0.4905815390531241
+    },
+    {
+      "source_frame_id": 87,
+      "timestamp": 11.671331863,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.15754699704121,
+      "inliers": 30,
+      "correspondences": 42,
+      "reprojection": 0.4894770898823537
+    },
+    {
+      "source_frame_id": 88,
+      "timestamp": 11.763393011,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 30.648767999082338,
+      "inliers": 105,
+      "correspondences": 137,
+      "reprojection": 0.7030899652473533
+    },
+    {
+      "source_frame_id": 89,
+      "timestamp": 11.873746511,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 30.123336997348815,
+      "inliers": 70,
+      "correspondences": 95,
+      "reprojection": 0.7949819525678347
+    },
+    {
+      "source_frame_id": 90,
+      "timestamp": 12.020025085,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.17638200294459,
+      "inliers": 31,
+      "correspondences": 54,
+      "reprojection": 1.0133530324981224
+    },
+    {
+      "source_frame_id": 91,
+      "timestamp": 12.142584807,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 37.4449180017109,
+      "inliers": 32,
+      "correspondences": 61,
+      "reprojection": 0.6511204372215822
+    },
+    {
+      "source_frame_id": 92,
+      "timestamp": 12.220781585,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 26.942620999761857,
+      "inliers": 82,
+      "correspondences": 102,
+      "reprojection": 0.5162632576142154
+    },
+    {
+      "source_frame_id": 93,
+      "timestamp": 12.408232289,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 28.295454998442437,
+      "inliers": 38,
+      "correspondences": 49,
+      "reprojection": 0.791041646005973
+    },
+    {
+      "source_frame_id": 94,
+      "timestamp": 12.545039474,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 31.37218399933772,
+      "inliers": 43,
+      "correspondences": 79,
+      "reprojection": 0.6992973841546976
+    },
+    {
+      "source_frame_id": 95,
+      "timestamp": 12.691280215,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 29.76801600016188,
+      "inliers": 29,
+      "correspondences": 47,
+      "reprojection": 0.7799658647507075
+    },
+    {
+      "source_frame_id": 96,
+      "timestamp": 12.819850159,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 31.638176998967538,
+      "inliers": 76,
+      "correspondences": 100,
+      "reprojection": 0.4868377344534699
+    },
+    {
+      "source_frame_id": 97,
+      "timestamp": 12.984748325,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.62094100136892,
+      "inliers": 158,
+      "correspondences": 200,
+      "reprojection": 0.3381437861949574
+    },
+    {
+      "source_frame_id": 98,
+      "timestamp": 13.083173325,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.23676599736791,
+      "inliers": 249,
+      "correspondences": 265,
+      "reprojection": 0.3901070559760878
+    },
+    {
+      "source_frame_id": 99,
+      "timestamp": 13.234766807,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 35.638457997265505,
+      "inliers": 168,
+      "correspondences": 185,
+      "reprojection": 0.3320466112723357
+    },
+    {
+      "source_frame_id": 100,
+      "timestamp": 13.346132288,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 28.84320999874035,
+      "inliers": 298,
+      "correspondences": 319,
+      "reprojection": 0.3119086229662686
+    },
+    {
+      "source_frame_id": 101,
+      "timestamp": 13.525389121,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 28.422464998584474,
+      "inliers": 50,
+      "correspondences": 58,
+      "reprojection": 0.5552268953634721
+    },
+    {
+      "source_frame_id": 102,
+      "timestamp": 13.631002029,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 33.68325699921115,
+      "inliers": 81,
+      "correspondences": 82,
+      "reprojection": 0.3315559472810466
+    },
+    {
+      "source_frame_id": 103,
+      "timestamp": 13.78025264,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 37.333727999794064,
+      "inliers": 263,
+      "correspondences": 268,
+      "reprojection": 0.4277830233101233
+    },
+    {
+      "source_frame_id": 104,
+      "timestamp": 13.961284529,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 40.01027099729981,
+      "inliers": 343,
+      "correspondences": 368,
+      "reprojection": 0.5510259450168943
+    },
+    {
+      "source_frame_id": 105,
+      "timestamp": 14.166404843,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 33.69206299976213,
+      "inliers": 146,
+      "correspondences": 166,
+      "reprojection": 0.6309213254250505
+    },
+    {
+      "source_frame_id": 106,
+      "timestamp": 14.278532028,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 29.95851499872515,
+      "inliers": 173,
+      "correspondences": 191,
+      "reprojection": 0.5994665512244394
+    },
+    {
+      "source_frame_id": 107,
+      "timestamp": 14.332957362,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 31.979821000277298,
+      "inliers": 108,
+      "correspondences": 125,
+      "reprojection": 0.47900417516198157
+    },
+    {
+      "source_frame_id": 108,
+      "timestamp": 14.462239676,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 34.59688200018718,
+      "inliers": 177,
+      "correspondences": 195,
+      "reprojection": 0.5463125524835716
+    },
+    {
+      "source_frame_id": 109,
+      "timestamp": 14.574208417,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 35.02765400116914,
+      "inliers": 166,
+      "correspondences": 205,
+      "reprojection": 0.6009991030405981
+    },
+    {
+      "source_frame_id": 110,
+      "timestamp": 14.742542139,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.20533700005035,
+      "inliers": 94,
+      "correspondences": 132,
+      "reprojection": 0.8218059334661814
+    },
+    {
+      "source_frame_id": 111,
+      "timestamp": 14.862269639,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 32.47920400099247,
+      "inliers": 86,
+      "correspondences": 122,
+      "reprojection": 0.7939618552995777
+    },
+    {
+      "source_frame_id": 112,
+      "timestamp": 14.971558991,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 33.34716199969989,
+      "inliers": 91,
+      "correspondences": 118,
+      "reprojection": 0.8415337234393022
+    },
+    {
+      "source_frame_id": 113,
+      "timestamp": 15.133431176,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 33.50154399959138,
+      "inliers": 58,
+      "correspondences": 71,
+      "reprojection": 0.6482602761753564
+    },
+    {
+      "source_frame_id": 114,
+      "timestamp": 15.320897417,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.21662999727414,
+      "inliers": 117,
+      "correspondences": 147,
+      "reprojection": 0.5770926582232061
+    },
+    {
+      "source_frame_id": 115,
+      "timestamp": 15.456205065,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 31.579536000208464,
+      "inliers": 62,
+      "correspondences": 77,
+      "reprojection": 0.5732319483389325
+    },
+    {
+      "source_frame_id": 116,
+      "timestamp": 15.611556009,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 30.60010700210114,
+      "inliers": 103,
+      "correspondences": 116,
+      "reprojection": 0.6324733851296503
+    },
+    {
+      "source_frame_id": 117,
+      "timestamp": 15.739743787,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 24.89790199979325,
+      "inliers": 143,
+      "correspondences": 161,
+      "reprojection": 0.5773931688062373
+    },
+    {
+      "source_frame_id": 118,
+      "timestamp": 15.840543287,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.525941996922484,
+      "inliers": 79,
+      "correspondences": 84,
+      "reprojection": 0.4041369383949613
+    },
+    {
+      "source_frame_id": 119,
+      "timestamp": 15.943514157,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.522856001363834,
+      "inliers": 75,
+      "correspondences": 78,
+      "reprojection": 0.4721895631966517
+    },
+    {
+      "source_frame_id": 120,
+      "timestamp": 16.087535046,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 29.822988999512745,
+      "inliers": 60,
+      "correspondences": 69,
+      "reprojection": 0.6104645931147694
+    },
+    {
+      "source_frame_id": 121,
+      "timestamp": 16.259221546,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 30.220100001315586,
+      "inliers": 111,
+      "correspondences": 127,
+      "reprojection": 0.6178580230172989
+    },
+    {
+      "source_frame_id": 122,
+      "timestamp": 16.420079286,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 26.112083996849833,
+      "inliers": 54,
+      "correspondences": 56,
+      "reprojection": 0.47220310597478776
+    },
+    {
+      "source_frame_id": 123,
+      "timestamp": 16.549291157,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 26.932352000585524,
+      "inliers": 57,
+      "correspondences": 62,
+      "reprojection": 0.522458924297753
+    },
+    {
+      "source_frame_id": 124,
+      "timestamp": 16.671562305,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.241006001422647,
+      "inliers": 41,
+      "correspondences": 48,
+      "reprojection": 0.5671798547475305
+    },
+    {
+      "source_frame_id": 125,
+      "timestamp": 16.868040749,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.424529998010257,
+      "inliers": 41,
+      "correspondences": 49,
+      "reprojection": 0.45899445759835245
+    },
+    {
+      "source_frame_id": 126,
+      "timestamp": 16.973365119,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 20.539303000987275,
+      "inliers": 64,
+      "correspondences": 75,
+      "reprojection": 0.38117631331992163
+    },
+    {
+      "source_frame_id": 127,
+      "timestamp": 17.122638564,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 18.485517000954133,
+      "inliers": 51,
+      "correspondences": 52,
+      "reprojection": 0.5165697418162136
+    },
+    {
+      "source_frame_id": 128,
+      "timestamp": 17.212827341,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 24.116546999721322,
+      "inliers": 50,
+      "correspondences": 54,
+      "reprojection": 0.4413629682434299
+    },
+    {
+      "source_frame_id": 129,
+      "timestamp": 17.400051341,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.639546998310834,
+      "inliers": 29,
+      "correspondences": 33,
+      "reprojection": 0.5137808028503728
+    },
+    {
+      "source_frame_id": 130,
+      "timestamp": 17.522653045,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.070044000429334,
+      "inliers": 56,
+      "correspondences": 59,
+      "reprojection": 0.3852320774126254
+    },
+    {
+      "source_frame_id": 131,
+      "timestamp": 17.674028841,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 19.13743700060877,
+      "inliers": 54,
+      "correspondences": 63,
+      "reprojection": 0.47065976282942124
+    },
+    {
+      "source_frame_id": 132,
+      "timestamp": 17.809186304,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 19.387478998396546,
+      "inliers": 40,
+      "correspondences": 45,
+      "reprojection": 0.31032658574820615
+    },
+    {
+      "source_frame_id": 133,
+      "timestamp": 17.916039137,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 20.768686998053454,
+      "inliers": 27,
+      "correspondences": 33,
+      "reprojection": 0.4175055710102881
+    },
+    {
+      "source_frame_id": 134,
+      "timestamp": 18.096706063,
+      "segment": 1,
+      "tracking_state": "local_map",
+      "compute_ms": 121.51488399831578,
+      "inliers": 22,
+      "correspondences": 39,
+      "reprojection": 1.006476927920695
+    },
+    {
+      "source_frame_id": 135,
+      "timestamp": 18.189194174,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 28.742039001372177,
+      "inliers": 110,
+      "correspondences": 140,
+      "reprojection": 0.2884513714764202
+    },
+    {
+      "source_frame_id": 136,
+      "timestamp": 18.232549526,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 26.08557400162681,
+      "inliers": 26,
+      "correspondences": 34,
+      "reprojection": 0.7672858549950583
+    },
+    {
+      "source_frame_id": 137,
+      "timestamp": 18.288225711,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 26.419093999720644,
+      "inliers": 64,
+      "correspondences": 79,
+      "reprojection": 0.34874630438975907
+    },
+    {
+      "source_frame_id": 138,
+      "timestamp": 18.44886647,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 27.887906002433738,
+      "inliers": 58,
+      "correspondences": 71,
+      "reprojection": 0.26360044992386966
+    },
+    {
+      "source_frame_id": 139,
+      "timestamp": 18.586439378,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.85791100075585,
+      "inliers": 81,
+      "correspondences": 104,
+      "reprojection": 0.26606571531695333
+    },
+    {
+      "source_frame_id": 140,
+      "timestamp": 18.734892841,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 20.929279999108985,
+      "inliers": 23,
+      "correspondences": 26,
+      "reprojection": 0.5390344770220111
+    },
+    {
+      "source_frame_id": 141,
+      "timestamp": 18.853965248,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 18.754193999484414,
+      "inliers": 30,
+      "correspondences": 33,
+      "reprojection": 0.43262364540222203
+    },
+    {
+      "source_frame_id": 142,
+      "timestamp": 19.015232618,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 17.75324499976705,
+      "inliers": 45,
+      "correspondences": 51,
+      "reprojection": 0.33364982862164405
+    },
+    {
+      "source_frame_id": 143,
+      "timestamp": 19.150627081,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.782095999195008,
+      "inliers": 39,
+      "correspondences": 42,
+      "reprojection": 0.6578798506135275
+    },
+    {
+      "source_frame_id": 144,
+      "timestamp": 19.337421488,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.923884996998822,
+      "inliers": 28,
+      "correspondences": 30,
+      "reprojection": 0.5531247228929275
+    },
+    {
+      "source_frame_id": 145,
+      "timestamp": 19.481687377,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 22.810020000179065,
+      "inliers": 41,
+      "correspondences": 45,
+      "reprojection": 0.68281323590561
+    },
+    {
+      "source_frame_id": 146,
+      "timestamp": 19.592122025,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 23.089198002708144,
+      "inliers": 60,
+      "correspondences": 68,
+      "reprojection": 0.6464533725006314
+    },
+    {
+      "source_frame_id": 147,
+      "timestamp": 19.775118062,
+      "segment": 1,
+      "tracking_state": "tracking",
+      "compute_ms": 24.01456400184543,
+      "inliers": 34,
+      "correspondences": 49,
+      "reprojection": 0.9821587267763627
+    },
+    {
+      "source_frame_id": 148,
+      "timestamp": 19.907138877,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 85.59218000300461,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 149,
+      "timestamp": 20.126514636,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 57.044507997488836,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 150,
+      "timestamp": 20.267366988,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 48.508292999031255,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 151,
+      "timestamp": 20.451439469,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.07125099856057,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 152,
+      "timestamp": 20.604278654,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.83565399964573,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 153,
+      "timestamp": 20.707250617,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 44.55629299991415,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 154,
+      "timestamp": 20.889211784,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 41.34160399917164,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 155,
+      "timestamp": 20.984071673,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 41.76100599943311,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 156,
+      "timestamp": 21.16069558,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.34818499753601,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 157,
+      "timestamp": 21.260540802,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.38457300016307,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 158,
+      "timestamp": 21.462713135,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.09290300059365,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 159,
+      "timestamp": 21.632640468,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 43.868594999366906,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 160,
+      "timestamp": 21.726780783,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 44.60602600011043,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 161,
+      "timestamp": 21.842547654,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 44.956718000321416,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 162,
+      "timestamp": 22.013668931,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.527112000243505,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 163,
+      "timestamp": 22.146361746,
+      "segment": 2,
+      "tracking_state": "new_segment",
+      "compute_ms": 45.832532003259985,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 164,
+      "timestamp": 22.369245375,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 71.26465200053644,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 165,
+      "timestamp": 22.555953283,
+      "segment": 2,
+      "tracking_state": "bridged",
+      "compute_ms": 30.276536002929788,
+      "inliers": 20,
+      "correspondences": 37,
+      "reprojection": 0.9030455376822256
+    },
+    {
+      "source_frame_id": 166,
+      "timestamp": 22.722411949,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 56.86844600131735,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 167,
+      "timestamp": 22.849157171,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 49.377884999557864,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 168,
+      "timestamp": 23.037440449,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 48.3349959977204,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 169,
+      "timestamp": 23.158440986,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 43.99641599957249,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 170,
+      "timestamp": 23.308450042,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.60119299942744,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 171,
+      "timestamp": 23.425910912,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 41.510462997393915,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 172,
+      "timestamp": 23.59189943,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 43.33255299934535,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 173,
+      "timestamp": 23.724492875,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 41.09813399918494,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 174,
+      "timestamp": 23.858575023,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 43.75580199848628,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 175,
+      "timestamp": 23.980632504,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.41333699974348,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 176,
+      "timestamp": 24.076682004,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 42.14919900186942,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 177,
+      "timestamp": 24.250147226,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 41.54221299904748,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 178,
+      "timestamp": 24.436084189,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 40.892135999456514,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 179,
+      "timestamp": 24.551331522,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 40.171796001231996,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 180,
+      "timestamp": 24.736675596,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 40.348108999751275,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 181,
+      "timestamp": 24.865913504,
+      "segment": null,
+      "tracking_state": "initializing",
+      "compute_ms": 39.689945999271,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 182,
+      "timestamp": 25.010183429,
+      "segment": null,
+      "tracking_state": "initializing",
+      "compute_ms": 20.32336599950213,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 183,
+      "timestamp": 25.159014892,
+      "segment": null,
+      "tracking_state": "initializing",
+      "compute_ms": 19.453914999758126,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 184,
+      "timestamp": 25.320227466,
+      "segment": 3,
+      "tracking_state": "new_segment",
+      "compute_ms": 23.39893299722462,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 185,
+      "timestamp": 25.481120392,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 29.008752000663662,
+      "inliers": 26,
+      "correspondences": 49,
+      "reprojection": 0.6267077321162771
+    },
+    {
+      "source_frame_id": 186,
+      "timestamp": 25.662875781,
+      "segment": 3,
+      "tracking_state": "bridged",
+      "compute_ms": 38.89689899733639,
+      "inliers": 23,
+      "correspondences": 48,
+      "reprojection": 0.8279572835845689
+    },
+    {
+      "source_frame_id": 187,
+      "timestamp": 25.794577799,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 26.76690999942366,
+      "inliers": 51,
+      "correspondences": 84,
+      "reprojection": 0.5937317174291413
+    },
+    {
+      "source_frame_id": 188,
+      "timestamp": 25.985947966,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 25.985265001509106,
+      "inliers": 44,
+      "correspondences": 50,
+      "reprojection": 0.44417401672105394
+    },
+    {
+      "source_frame_id": 189,
+      "timestamp": 26.120453281,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 29.68262499780394,
+      "inliers": 82,
+      "correspondences": 87,
+      "reprojection": 0.4812283198035159
+    },
+    {
+      "source_frame_id": 190,
+      "timestamp": 26.241936781,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 32.61944900077651,
+      "inliers": 96,
+      "correspondences": 114,
+      "reprojection": 0.4462286779419513
+    },
+    {
+      "source_frame_id": 191,
+      "timestamp": 26.345505614,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 29.403266998997424,
+      "inliers": 147,
+      "correspondences": 162,
+      "reprojection": 0.4535031862155389
+    },
+    {
+      "source_frame_id": 192,
+      "timestamp": 26.495219836,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 29.140651000489015,
+      "inliers": 113,
+      "correspondences": 127,
+      "reprojection": 0.7077673975367694
+    },
+    {
+      "source_frame_id": 193,
+      "timestamp": 26.672043243,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 27.801483000075677,
+      "inliers": 110,
+      "correspondences": 120,
+      "reprojection": 0.7721402256475198
+    },
+    {
+      "source_frame_id": 194,
+      "timestamp": 26.776643484,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 27.920677999645704,
+      "inliers": 125,
+      "correspondences": 133,
+      "reprojection": 0.6070811069611032
+    },
+    {
+      "source_frame_id": 195,
+      "timestamp": 26.937346336,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 24.788867001916515,
+      "inliers": 65,
+      "correspondences": 79,
+      "reprojection": 0.5546580088112927
+    },
+    {
+      "source_frame_id": 196,
+      "timestamp": 27.038762317,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 23.420312001690036,
+      "inliers": 104,
+      "correspondences": 107,
+      "reprojection": 0.5024147281148468
+    },
+    {
+      "source_frame_id": 197,
+      "timestamp": 27.14953141,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 21.346277000702685,
+      "inliers": 112,
+      "correspondences": 120,
+      "reprojection": 0.4153010689858011
+    },
+    {
+      "source_frame_id": 198,
+      "timestamp": 27.277264169,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 22.713808000844438,
+      "inliers": 84,
+      "correspondences": 102,
+      "reprojection": 0.5465390867771438
+    },
+    {
+      "source_frame_id": 199,
+      "timestamp": 27.477364446,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 17.433991000871174,
+      "inliers": 69,
+      "correspondences": 74,
+      "reprojection": 0.46402274850445685
+    },
+    {
+      "source_frame_id": 200,
+      "timestamp": 27.574338558,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 18.666177998966305,
+      "inliers": 45,
+      "correspondences": 45,
+      "reprojection": 0.4048619371090552
+    },
+    {
+      "source_frame_id": 201,
+      "timestamp": 27.740763743,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 20.809865000046557,
+      "inliers": 77,
+      "correspondences": 82,
+      "reprojection": 0.6760135869996032
+    },
+    {
+      "source_frame_id": 202,
+      "timestamp": 27.923028483,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.161742001539096,
+      "inliers": 119,
+      "correspondences": 128,
+      "reprojection": 0.6875353439679928
+    },
+    {
+      "source_frame_id": 203,
+      "timestamp": 28.042530335,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.20801700121956,
+      "inliers": 183,
+      "correspondences": 207,
+      "reprojection": 0.7143144263548695
+    },
+    {
+      "source_frame_id": 204,
+      "timestamp": 28.199622576,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 32.06523200060474,
+      "inliers": 231,
+      "correspondences": 251,
+      "reprojection": 0.9605883102835536
+    },
+    {
+      "source_frame_id": 205,
+      "timestamp": 28.332590798,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.38178300004802,
+      "inliers": 195,
+      "correspondences": 223,
+      "reprojection": 0.6753367840324156
+    },
+    {
+      "source_frame_id": 206,
+      "timestamp": 28.443652927,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.32223000001977,
+      "inliers": 278,
+      "correspondences": 297,
+      "reprojection": 0.630270476499147
+    },
+    {
+      "source_frame_id": 207,
+      "timestamp": 28.477013131,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.644445001205895,
+      "inliers": 386,
+      "correspondences": 406,
+      "reprojection": 0.30312109725499536
+    },
+    {
+      "source_frame_id": 208,
+      "timestamp": 28.56897939,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.43192099884618,
+      "inliers": 264,
+      "correspondences": 297,
+      "reprojection": 0.4891164027518653
+    },
+    {
+      "source_frame_id": 209,
+      "timestamp": 28.712043686,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.74486700119451,
+      "inliers": 218,
+      "correspondences": 240,
+      "reprojection": 0.7029075051661697
+    },
+    {
+      "source_frame_id": 210,
+      "timestamp": 28.872508279,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.5143459981191,
+      "inliers": 252,
+      "correspondences": 271,
+      "reprojection": 0.7264350659112484
+    },
+    {
+      "source_frame_id": 211,
+      "timestamp": 29.06056152,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.61661299804109,
+      "inliers": 263,
+      "correspondences": 325,
+      "reprojection": 0.9752933524966281
+    },
+    {
+      "source_frame_id": 212,
+      "timestamp": 29.253924205,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.20289200000116,
+      "inliers": 147,
+      "correspondences": 198,
+      "reprojection": 0.8908827344204419
+    },
+    {
+      "source_frame_id": 213,
+      "timestamp": 29.369499927,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.88453300189576,
+      "inliers": 399,
+      "correspondences": 425,
+      "reprojection": 0.4628979033248021
+    },
+    {
+      "source_frame_id": 214,
+      "timestamp": 29.556424279,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.06267400068464,
+      "inliers": 266,
+      "correspondences": 300,
+      "reprojection": 0.5861382463097824
+    },
+    {
+      "source_frame_id": 215,
+      "timestamp": 29.639514723,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.971966997749405,
+      "inliers": 357,
+      "correspondences": 368,
+      "reprojection": 0.30526091301540437
+    },
+    {
+      "source_frame_id": 216,
+      "timestamp": 29.822995649,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.996978000795934,
+      "inliers": 263,
+      "correspondences": 276,
+      "reprojection": 0.24276609799818227
+    },
+    {
+      "source_frame_id": 217,
+      "timestamp": 29.934951834,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.604766003321856,
+      "inliers": 305,
+      "correspondences": 316,
+      "reprojection": 0.2536692531749677
+    },
+    {
+      "source_frame_id": 218,
+      "timestamp": 30.114711223,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.687151999620255,
+      "inliers": 349,
+      "correspondences": 357,
+      "reprojection": 0.2835422415526345
+    },
+    {
+      "source_frame_id": 219,
+      "timestamp": 30.275018593,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.3776469991426,
+      "inliers": 464,
+      "correspondences": 471,
+      "reprojection": 0.24262938474680157
+    },
+    {
+      "source_frame_id": 220,
+      "timestamp": 30.398474908,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.019563998124795,
+      "inliers": 577,
+      "correspondences": 584,
+      "reprojection": 0.26275164909605186
+    },
+    {
+      "source_frame_id": 221,
+      "timestamp": 30.507860945,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.057358000136446,
+      "inliers": 638,
+      "correspondences": 649,
+      "reprojection": 0.28999386854377646
+    },
+    {
+      "source_frame_id": 222,
+      "timestamp": 30.664643537,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.74243000228307,
+      "inliers": 640,
+      "correspondences": 681,
+      "reprojection": 0.2860408710611436
+    },
+    {
+      "source_frame_id": 223,
+      "timestamp": 30.800848796,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 60.33796499832533,
+      "inliers": 780,
+      "correspondences": 802,
+      "reprojection": 0.2273142245478978
+    },
+    {
+      "source_frame_id": 224,
+      "timestamp": 30.978593981,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 60.873695998452604,
+      "inliers": 483,
+      "correspondences": 483,
+      "reprojection": 0.38187589471688826
+    },
+    {
+      "source_frame_id": 225,
+      "timestamp": 31.105217204,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 63.041358000191394,
+      "inliers": 602,
+      "correspondences": 607,
+      "reprojection": 0.5898597199836402
+    },
+    {
+      "source_frame_id": 226,
+      "timestamp": 31.149469074,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 68.4002550005971,
+      "inliers": 988,
+      "correspondences": 1002,
+      "reprojection": 0.3386047160144096
+    },
+    {
+      "source_frame_id": 227,
+      "timestamp": 31.216618204,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 65.13234600060969,
+      "inliers": 1025,
+      "correspondences": 1110,
+      "reprojection": 0.6378691658986022
+    },
+    {
+      "source_frame_id": 228,
+      "timestamp": 31.381263166,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 60.98954499975662,
+      "inliers": 408,
+      "correspondences": 496,
+      "reprojection": 0.8901110171586231
+    },
+    {
+      "source_frame_id": 229,
+      "timestamp": 31.49457124,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.63245399732841,
+      "inliers": 610,
+      "correspondences": 668,
+      "reprojection": 0.6961336353373299
+    },
+    {
+      "source_frame_id": 230,
+      "timestamp": 31.637647,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.010767997358926,
+      "inliers": 554,
+      "correspondences": 604,
+      "reprojection": 0.4040914797527626
+    },
+    {
+      "source_frame_id": 231,
+      "timestamp": 31.736710833,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.2212140011834,
+      "inliers": 537,
+      "correspondences": 553,
+      "reprojection": 0.45485484643464297
+    },
+    {
+      "source_frame_id": 232,
+      "timestamp": 31.906950351,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.19910399924265,
+      "inliers": 374,
+      "correspondences": 381,
+      "reprojection": 0.6679597469150608
+    },
+    {
+      "source_frame_id": 233,
+      "timestamp": 32.059676555,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.779855998873245,
+      "inliers": 436,
+      "correspondences": 443,
+      "reprojection": 0.7205396308864385
+    },
+    {
+      "source_frame_id": 234,
+      "timestamp": 32.234381184,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.09583200060297,
+      "inliers": 359,
+      "correspondences": 407,
+      "reprojection": 0.9775021709355004
+    },
+    {
+      "source_frame_id": 235,
+      "timestamp": 32.37244224,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.922509998694295,
+      "inliers": 393,
+      "correspondences": 495,
+      "reprojection": 0.430151126779903
+    },
+    {
+      "source_frame_id": 236,
+      "timestamp": 32.529912869,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 50.36044000007678,
+      "inliers": 180,
+      "correspondences": 236,
+      "reprojection": 0.8456690387978024
+    },
+    {
+      "source_frame_id": 237,
+      "timestamp": 32.65630724,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.30368699913379,
+      "inliers": 410,
+      "correspondences": 464,
+      "reprojection": 0.5403600297677361
+    },
+    {
+      "source_frame_id": 238,
+      "timestamp": 32.85502111,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 52.41051000120933,
+      "inliers": 295,
+      "correspondences": 327,
+      "reprojection": 0.5655205691730055
+    },
+    {
+      "source_frame_id": 239,
+      "timestamp": 32.974696036,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 52.74874800306861,
+      "inliers": 673,
+      "correspondences": 755,
+      "reprojection": 0.3607674487673864
+    },
+    {
+      "source_frame_id": 240,
+      "timestamp": 33.141910221,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.00899699816364,
+      "inliers": 692,
+      "correspondences": 770,
+      "reprojection": 0.3944897649579461
+    },
+    {
+      "source_frame_id": 241,
+      "timestamp": 33.319489962,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.52289300085977,
+      "inliers": 352,
+      "correspondences": 449,
+      "reprojection": 0.48429213473333177
+    },
+    {
+      "source_frame_id": 242,
+      "timestamp": 33.41732185,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.152106001391076,
+      "inliers": 522,
+      "correspondences": 600,
+      "reprojection": 0.3777399656933037
+    },
+    {
+      "source_frame_id": 243,
+      "timestamp": 33.580012295,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.113542999577476,
+      "inliers": 305,
+      "correspondences": 385,
+      "reprojection": 0.4243767488760885
+    },
+    {
+      "source_frame_id": 244,
+      "timestamp": 33.684060572,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.14018900002702,
+      "inliers": 360,
+      "correspondences": 396,
+      "reprojection": 0.4061464228041291
+    },
+    {
+      "source_frame_id": 245,
+      "timestamp": 33.790034943,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.49094500017236,
+      "inliers": 359,
+      "correspondences": 399,
+      "reprojection": 0.3819338025945343
+    },
+    {
+      "source_frame_id": 246,
+      "timestamp": 33.840795183,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.76568499678979,
+      "inliers": 423,
+      "correspondences": 460,
+      "reprojection": 0.29157360573378216
+    },
+    {
+      "source_frame_id": 247,
+      "timestamp": 34.032171183,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.880944001401076,
+      "inliers": 298,
+      "correspondences": 380,
+      "reprojection": 0.5388622152800104
+    },
+    {
+      "source_frame_id": 248,
+      "timestamp": 34.188067572,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 36.13641800257028,
+      "inliers": 294,
+      "correspondences": 354,
+      "reprojection": 0.5032670537394566
+    },
+    {
+      "source_frame_id": 249,
+      "timestamp": 34.300890072,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.186721001489786,
+      "inliers": 206,
+      "correspondences": 245,
+      "reprojection": 0.3995182196084356
+    },
+    {
+      "source_frame_id": 250,
+      "timestamp": 34.451167813,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.112084999942454,
+      "inliers": 396,
+      "correspondences": 409,
+      "reprojection": 0.4265656637241185
+    },
+    {
+      "source_frame_id": 251,
+      "timestamp": 34.519871609,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.34240399717237,
+      "inliers": 435,
+      "correspondences": 452,
+      "reprojection": 0.4493035847536108
+    },
+    {
+      "source_frame_id": 252,
+      "timestamp": 34.60077659,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.39483999783988,
+      "inliers": 329,
+      "correspondences": 366,
+      "reprojection": 0.5945784421188005
+    },
+    {
+      "source_frame_id": 253,
+      "timestamp": 34.728258183,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.732580000010785,
+      "inliers": 244,
+      "correspondences": 310,
+      "reprojection": 1.061456349621604
+    },
+    {
+      "source_frame_id": 254,
+      "timestamp": 34.794050701,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.9172540011059,
+      "inliers": 331,
+      "correspondences": 383,
+      "reprojection": 0.6317781438423142
+    },
+    {
+      "source_frame_id": 255,
+      "timestamp": 34.83940709,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.58078399914666,
+      "inliers": 351,
+      "correspondences": 385,
+      "reprojection": 0.42681802740091984
+    },
+    {
+      "source_frame_id": 256,
+      "timestamp": 34.985775905,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.6800680027809,
+      "inliers": 175,
+      "correspondences": 247,
+      "reprojection": 0.5531930787499653
+    },
+    {
+      "source_frame_id": 257,
+      "timestamp": 35.06946246,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.130948000296485,
+      "inliers": 329,
+      "correspondences": 378,
+      "reprojection": 0.4611954649008374
+    },
+    {
+      "source_frame_id": 258,
+      "timestamp": 35.169246238,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.46598100103438,
+      "inliers": 335,
+      "correspondences": 383,
+      "reprojection": 0.49012783778748736
+    },
+    {
+      "source_frame_id": 259,
+      "timestamp": 35.318796831,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.79827899840893,
+      "inliers": 340,
+      "correspondences": 400,
+      "reprojection": 0.5349779204899121
+    },
+    {
+      "source_frame_id": 260,
+      "timestamp": 35.354964294,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.28579599939985,
+      "inliers": 482,
+      "correspondences": 501,
+      "reprojection": 0.30715773082775516
+    },
+    {
+      "source_frame_id": 261,
+      "timestamp": 35.450827497,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 45.05853100272361,
+      "inliers": 400,
+      "correspondences": 424,
+      "reprojection": 0.43291736475606907
+    },
+    {
+      "source_frame_id": 262,
+      "timestamp": 35.596422719,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.65171000204282,
+      "inliers": 474,
+      "correspondences": 513,
+      "reprojection": 0.6032174489931506
+    },
+    {
+      "source_frame_id": 263,
+      "timestamp": 35.765330404,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 42.11004500029958,
+      "inliers": 420,
+      "correspondences": 451,
+      "reprojection": 0.5347348245993511
+    },
+    {
+      "source_frame_id": 264,
+      "timestamp": 35.937353553,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.3461950008932,
+      "inliers": 311,
+      "correspondences": 348,
+      "reprojection": 0.5837400720353425
+    },
+    {
+      "source_frame_id": 265,
+      "timestamp": 36.135416071,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.169024999660905,
+      "inliers": 275,
+      "correspondences": 314,
+      "reprojection": 0.4689006689882728
+    },
+    {
+      "source_frame_id": 266,
+      "timestamp": 36.309674071,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.07907800062094,
+      "inliers": 255,
+      "correspondences": 264,
+      "reprojection": 0.6165002121079625
+    },
+    {
+      "source_frame_id": 267,
+      "timestamp": 36.402396978,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.69382500226493,
+      "inliers": 459,
+      "correspondences": 467,
+      "reprojection": 0.44270259556030445
+    },
+    {
+      "source_frame_id": 268,
+      "timestamp": 36.564634626,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.634253998694476,
+      "inliers": 481,
+      "correspondences": 504,
+      "reprojection": 0.6785630177216079
+    },
+    {
+      "source_frame_id": 269,
+      "timestamp": 36.67404196,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.869876001845114,
+      "inliers": 527,
+      "correspondences": 538,
+      "reprojection": 0.4389750286009946
+    },
+    {
+      "source_frame_id": 270,
+      "timestamp": 36.741511422,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.423983001266606,
+      "inliers": 645,
+      "correspondences": 664,
+      "reprojection": 0.4022633070240616
+    },
+    {
+      "source_frame_id": 271,
+      "timestamp": 36.766418256,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.40779799775919,
+      "inliers": 829,
+      "correspondences": 829,
+      "reprojection": 0.2730643074659411
+    },
+    {
+      "source_frame_id": 272,
+      "timestamp": 36.890546108,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.57699799828697,
+      "inliers": 714,
+      "correspondences": 752,
+      "reprojection": 0.5385519569021086
+    },
+    {
+      "source_frame_id": 273,
+      "timestamp": 37.01287207,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 56.365155996900285,
+      "inliers": 776,
+      "correspondences": 800,
+      "reprojection": 0.44834586376913677
+    },
+    {
+      "source_frame_id": 274,
+      "timestamp": 37.138891404,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 56.43515699921409,
+      "inliers": 822,
+      "correspondences": 840,
+      "reprojection": 0.3964433538231172
+    },
+    {
+      "source_frame_id": 275,
+      "timestamp": 37.26554757,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.709738000587095,
+      "inliers": 855,
+      "correspondences": 861,
+      "reprojection": 0.34603724818997456
+    },
+    {
+      "source_frame_id": 276,
+      "timestamp": 37.296275385,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 57.69932399925892,
+      "inliers": 867,
+      "correspondences": 872,
+      "reprojection": 0.26660742364837337
+    },
+    {
+      "source_frame_id": 277,
+      "timestamp": 37.441715237,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.703671001130715,
+      "inliers": 803,
+      "correspondences": 816,
+      "reprojection": 0.3492040341614997
+    },
+    {
+      "source_frame_id": 278,
+      "timestamp": 37.562122811,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.12779300220427,
+      "inliers": 792,
+      "correspondences": 804,
+      "reprojection": 0.2766535266233331
+    },
+    {
+      "source_frame_id": 279,
+      "timestamp": 37.711622181,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.055467000376666,
+      "inliers": 765,
+      "correspondences": 776,
+      "reprojection": 0.26777435998806987
+    },
+    {
+      "source_frame_id": 280,
+      "timestamp": 37.885206718,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.636605000065174,
+      "inliers": 772,
+      "correspondences": 787,
+      "reprojection": 0.34769498720709585
+    },
+    {
+      "source_frame_id": 281,
+      "timestamp": 37.989119125,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 50.7646130026842,
+      "inliers": 638,
+      "correspondences": 724,
+      "reprojection": 0.39943756439777023
+    },
+    {
+      "source_frame_id": 282,
+      "timestamp": 38.035964792,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.12864500228898,
+      "inliers": 659,
+      "correspondences": 686,
+      "reprojection": 0.39465908212224554
+    },
+    {
+      "source_frame_id": 283,
+      "timestamp": 38.152676051,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.82749000232434,
+      "inliers": 497,
+      "correspondences": 583,
+      "reprojection": 0.7285862918943614
+    },
+    {
+      "source_frame_id": 284,
+      "timestamp": 38.263254773,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.35750700315111,
+      "inliers": 405,
+      "correspondences": 486,
+      "reprojection": 0.6981794178779455
+    },
+    {
+      "source_frame_id": 285,
+      "timestamp": 38.307340755,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.358672002796084,
+      "inliers": 471,
+      "correspondences": 504,
+      "reprojection": 0.4851223812031345
+    },
+    {
+      "source_frame_id": 286,
+      "timestamp": 38.409317014,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.130929002771154,
+      "inliers": 286,
+      "correspondences": 306,
+      "reprojection": 0.38250279589048297
+    },
+    {
+      "source_frame_id": 287,
+      "timestamp": 38.537141236,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.15637300047092,
+      "inliers": 199,
+      "correspondences": 209,
+      "reprojection": 0.47085865319678205
+    },
+    {
+      "source_frame_id": 288,
+      "timestamp": 38.614472736,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.90909699880285,
+      "inliers": 261,
+      "correspondences": 264,
+      "reprojection": 0.3359735698254975
+    },
+    {
+      "source_frame_id": 289,
+      "timestamp": 38.66359244,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 42.736567000247305,
+      "inliers": 456,
+      "correspondences": 470,
+      "reprojection": 0.3809177736204058
+    },
+    {
+      "source_frame_id": 290,
+      "timestamp": 38.81294031,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.24902399923303,
+      "inliers": 242,
+      "correspondences": 265,
+      "reprojection": 0.6864763678659527
+    },
+    {
+      "source_frame_id": 291,
+      "timestamp": 38.935090291,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 45.058050000079675,
+      "inliers": 269,
+      "correspondences": 283,
+      "reprojection": 0.7808622765151723
+    },
+    {
+      "source_frame_id": 292,
+      "timestamp": 38.988731606,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.816490000201156,
+      "inliers": 466,
+      "correspondences": 492,
+      "reprojection": 0.4152340281166941
+    },
+    {
+      "source_frame_id": 293,
+      "timestamp": 39.039073421,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.93749200183083,
+      "inliers": 414,
+      "correspondences": 436,
+      "reprojection": 0.5209612671650271
+    },
+    {
+      "source_frame_id": 294,
+      "timestamp": 39.213121569,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.59059100251761,
+      "inliers": 212,
+      "correspondences": 248,
+      "reprojection": 0.6134110168127025
+    },
+    {
+      "source_frame_id": 295,
+      "timestamp": 39.332117384,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.95328099903418,
+      "inliers": 319,
+      "correspondences": 341,
+      "reprojection": 0.6370870070590012
+    },
+    {
+      "source_frame_id": 296,
+      "timestamp": 39.498705606,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.72284100262914,
+      "inliers": 475,
+      "correspondences": 523,
+      "reprojection": 0.7795331459919982
+    },
+    {
+      "source_frame_id": 297,
+      "timestamp": 39.619173643,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.32096699849353,
+      "inliers": 497,
+      "correspondences": 533,
+      "reprojection": 0.5513356559076832
+    },
+    {
+      "source_frame_id": 298,
+      "timestamp": 39.778106754,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.74419199829572,
+      "inliers": 196,
+      "correspondences": 205,
+      "reprojection": 0.45616930028801633
+    },
+    {
+      "source_frame_id": 299,
+      "timestamp": 39.923061532,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 57.7936720001162,
+      "inliers": 226,
+      "correspondences": 243,
+      "reprojection": 0.4172628152579059
+    },
+    {
+      "source_frame_id": 300,
+      "timestamp": 39.980471883,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.47862400251324,
+      "inliers": 523,
+      "correspondences": 577,
+      "reprojection": 0.36228648608996183
+    },
+    {
+      "source_frame_id": 301,
+      "timestamp": 40.141547735,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 52.83504099861602,
+      "inliers": 196,
+      "correspondences": 265,
+      "reprojection": 0.5686141940617748
+    },
+    {
+      "source_frame_id": 302,
+      "timestamp": 40.285302476,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.040731002402026,
+      "inliers": 348,
+      "correspondences": 416,
+      "reprojection": 0.5234206282690801
+    },
+    {
+      "source_frame_id": 303,
+      "timestamp": 40.455057679,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.448983000416774,
+      "inliers": 113,
+      "correspondences": 131,
+      "reprojection": 0.5787810028030446
+    },
+    {
+      "source_frame_id": 304,
+      "timestamp": 40.65482442,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.46736899766256,
+      "inliers": 90,
+      "correspondences": 138,
+      "reprojection": 0.5668744977025819
+    },
+    {
+      "source_frame_id": 305,
+      "timestamp": 40.792387439,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 24.93614400009392,
+      "inliers": 28,
+      "correspondences": 49,
+      "reprojection": 0.4988917602795097
+    },
+    {
+      "source_frame_id": 306,
+      "timestamp": 40.964462679,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 26.865635998547077,
+      "inliers": 25,
+      "correspondences": 35,
+      "reprojection": 0.6225243436625211
+    },
+    {
+      "source_frame_id": 307,
+      "timestamp": 41.131520642,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 24.078946000372525,
+      "inliers": 39,
+      "correspondences": 69,
+      "reprojection": 0.5769893570408866
+    },
+    {
+      "source_frame_id": 308,
+      "timestamp": 41.268581142,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 22.092655999585986,
+      "inliers": 35,
+      "correspondences": 37,
+      "reprojection": 0.920383980171561
+    },
+    {
+      "source_frame_id": 309,
+      "timestamp": 41.404449864,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 18.246114999783458,
+      "inliers": 55,
+      "correspondences": 66,
+      "reprojection": 0.5778608993919057
+    },
+    {
+      "source_frame_id": 310,
+      "timestamp": 41.54328016,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 16.639522000332363,
+      "inliers": 37,
+      "correspondences": 39,
+      "reprojection": 0.4106936198073909
+    },
+    {
+      "source_frame_id": 311,
+      "timestamp": 41.632781457,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 16.185044001758797,
+      "inliers": 26,
+      "correspondences": 29,
+      "reprojection": 0.47495977870777695
+    },
+    {
+      "source_frame_id": 312,
+      "timestamp": 41.765393753,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 16.270445001282496,
+      "inliers": 27,
+      "correspondences": 29,
+      "reprojection": 0.5191589785410766
+    },
+    {
+      "source_frame_id": 313,
+      "timestamp": 41.930207012,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 18.718457002250943,
+      "inliers": 67,
+      "correspondences": 68,
+      "reprojection": 0.390554287924231
+    },
+    {
+      "source_frame_id": 314,
+      "timestamp": 42.099840197,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 23.65005599858705,
+      "inliers": 85,
+      "correspondences": 90,
+      "reprojection": 0.5912817234363783
+    },
+    {
+      "source_frame_id": 315,
+      "timestamp": 42.225172864,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 16.626786997221643,
+      "inliers": 141,
+      "correspondences": 152,
+      "reprojection": 0.4921163616167263
+    },
+    {
+      "source_frame_id": 316,
+      "timestamp": 42.415907012,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 14.047978998860344,
+      "inliers": 81,
+      "correspondences": 82,
+      "reprojection": 0.48944853409815947
+    },
+    {
+      "source_frame_id": 317,
+      "timestamp": 42.541095549,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 464.3688090000069,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 318,
+      "timestamp": 42.679919623,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 487.17704599766876,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 319,
+      "timestamp": 42.788062289,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 565.8233840003959,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 320,
+      "timestamp": 42.9432109,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 575.0837650011817,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 321,
+      "timestamp": 43.098476067,
+      "segment": null,
+      "tracking_state": "bridging",
+      "compute_ms": 544.7275990009075,
+      "inliers": 0,
+      "correspondences": 0,
+      "reprojection": null
+    },
+    {
+      "source_frame_id": 322,
+      "timestamp": 43.164356696,
+      "segment": 3,
+      "tracking_state": "local_map",
+      "compute_ms": 497.0687800014275,
+      "inliers": 61,
+      "correspondences": 144,
+      "reprojection": 1.159980235011914
+    },
+    {
+      "source_frame_id": 323,
+      "timestamp": 43.20451053,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.92458600201644,
+      "inliers": 521,
+      "correspondences": 537,
+      "reprojection": 0.3654951793888001
+    },
+    {
+      "source_frame_id": 324,
+      "timestamp": 43.291832789,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.83171099956962,
+      "inliers": 682,
+      "correspondences": 754,
+      "reprojection": 0.3226046846877356
+    },
+    {
+      "source_frame_id": 325,
+      "timestamp": 43.441937622,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 52.67698300303891,
+      "inliers": 301,
+      "correspondences": 366,
+      "reprojection": 0.4065746870107073
+    },
+    {
+      "source_frame_id": 326,
+      "timestamp": 43.556510881,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.0748680026154,
+      "inliers": 266,
+      "correspondences": 340,
+      "reprojection": 0.23919487020712948
+    },
+    {
+      "source_frame_id": 327,
+      "timestamp": 43.734933807,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 44.62084499755292,
+      "inliers": 80,
+      "correspondences": 109,
+      "reprojection": 0.6940032271556835
+    },
+    {
+      "source_frame_id": 328,
+      "timestamp": 43.891152863,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 39.69483599939849,
+      "inliers": 122,
+      "correspondences": 133,
+      "reprojection": 0.8957966683496387
+    },
+    {
+      "source_frame_id": 329,
+      "timestamp": 44.045428381,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 31.56860400122241,
+      "inliers": 205,
+      "correspondences": 235,
+      "reprojection": 0.46565166553701026
+    },
+    {
+      "source_frame_id": 330,
+      "timestamp": 44.130127714,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 30.851572002575267,
+      "inliers": 221,
+      "correspondences": 230,
+      "reprojection": 0.5846639311799479
+    },
+    {
+      "source_frame_id": 331,
+      "timestamp": 44.241776955,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 26.633058001607424,
+      "inliers": 286,
+      "correspondences": 295,
+      "reprojection": 0.6206970863238255
+    },
+    {
+      "source_frame_id": 332,
+      "timestamp": 44.362990899,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 24.3906239993521,
+      "inliers": 191,
+      "correspondences": 205,
+      "reprojection": 0.47824754254624513
+    },
+    {
+      "source_frame_id": 333,
+      "timestamp": 44.519007103,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.07293499892694,
+      "inliers": 28,
+      "correspondences": 29,
+      "reprojection": 0.5971439219507992
+    },
+    {
+      "source_frame_id": 334,
+      "timestamp": 44.681137807,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 45.54467799971462,
+      "inliers": 64,
+      "correspondences": 71,
+      "reprojection": 0.6994854100452631
+    },
+    {
+      "source_frame_id": 335,
+      "timestamp": 44.861074214,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.96554500111961,
+      "inliers": 446,
+      "correspondences": 482,
+      "reprojection": 0.6461860503176674
+    },
+    {
+      "source_frame_id": 336,
+      "timestamp": 44.990226955,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 57.64442999861785,
+      "inliers": 597,
+      "correspondences": 627,
+      "reprojection": 0.4167161671322293
+    },
+    {
+      "source_frame_id": 337,
+      "timestamp": 45.157264029,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.40250799822388,
+      "inliers": 824,
+      "correspondences": 850,
+      "reprojection": 0.4112112647098577
+    },
+    {
+      "source_frame_id": 338,
+      "timestamp": 45.268299232,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.189297999982955,
+      "inliers": 798,
+      "correspondences": 820,
+      "reprojection": 0.18424925198251463
+    },
+    {
+      "source_frame_id": 339,
+      "timestamp": 45.434212102,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.575176000071224,
+      "inliers": 737,
+      "correspondences": 792,
+      "reprojection": 0.18926915415302242
+    },
+    {
+      "source_frame_id": 340,
+      "timestamp": 45.561591991,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.67802199907601,
+      "inliers": 760,
+      "correspondences": 801,
+      "reprojection": 0.1934912706073722
+    },
+    {
+      "source_frame_id": 341,
+      "timestamp": 45.713155102,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.75234799835016,
+      "inliers": 756,
+      "correspondences": 779,
+      "reprojection": 0.19507763772391526
+    },
+    {
+      "source_frame_id": 342,
+      "timestamp": 45.832156065,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 52.93816599805723,
+      "inliers": 800,
+      "correspondences": 828,
+      "reprojection": 0.2235438549548647
+    },
+    {
+      "source_frame_id": 343,
+      "timestamp": 45.975531454,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 50.02774199965643,
+      "inliers": 676,
+      "correspondences": 709,
+      "reprojection": 0.34706462247316516
+    },
+    {
+      "source_frame_id": 344,
+      "timestamp": 46.105530639,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.60571099884692,
+      "inliers": 601,
+      "correspondences": 645,
+      "reprojection": 0.2532696256065138
+    },
+    {
+      "source_frame_id": 345,
+      "timestamp": 46.278973954,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.585571002040524,
+      "inliers": 496,
+      "correspondences": 511,
+      "reprojection": 0.5243733626612044
+    },
+    {
+      "source_frame_id": 346,
+      "timestamp": 46.369677639,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.40473599889083,
+      "inliers": 479,
+      "correspondences": 485,
+      "reprojection": 0.2816669482414229
+    },
+    {
+      "source_frame_id": 347,
+      "timestamp": 46.49897362,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 38.15471800044179,
+      "inliers": 393,
+      "correspondences": 399,
+      "reprojection": 0.31867607128032976
+    },
+    {
+      "source_frame_id": 348,
+      "timestamp": 46.665182639,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 37.57610599859618,
+      "inliers": 337,
+      "correspondences": 341,
+      "reprojection": 0.36941876763989706
+    },
+    {
+      "source_frame_id": 349,
+      "timestamp": 46.874350435,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.78182799901697,
+      "inliers": 350,
+      "correspondences": 356,
+      "reprojection": 0.2485014241359548
+    },
+    {
+      "source_frame_id": 350,
+      "timestamp": 47.007137694,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.6605320009985,
+      "inliers": 315,
+      "correspondences": 321,
+      "reprojection": 0.20287081895375567
+    },
+    {
+      "source_frame_id": 351,
+      "timestamp": 47.109066898,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.00354200130096,
+      "inliers": 267,
+      "correspondences": 277,
+      "reprojection": 0.33778099242429466
+    },
+    {
+      "source_frame_id": 352,
+      "timestamp": 47.279857212,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.771513000829145,
+      "inliers": 289,
+      "correspondences": 296,
+      "reprojection": 0.2130405066825841
+    },
+    {
+      "source_frame_id": 353,
+      "timestamp": 47.425512027,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.736476998456055,
+      "inliers": 290,
+      "correspondences": 291,
+      "reprojection": 0.2604535820008673
+    },
+    {
+      "source_frame_id": 354,
+      "timestamp": 47.564890472,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.41374600151903,
+      "inliers": 311,
+      "correspondences": 311,
+      "reprojection": 0.21419701958085055
+    },
+    {
+      "source_frame_id": 355,
+      "timestamp": 47.695876101,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.09584499968332,
+      "inliers": 312,
+      "correspondences": 312,
+      "reprojection": 0.20000428996886419
+    },
+    {
+      "source_frame_id": 356,
+      "timestamp": 47.82523962,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.521990000939695,
+      "inliers": 300,
+      "correspondences": 302,
+      "reprojection": 0.25106901286294625
+    },
+    {
+      "source_frame_id": 357,
+      "timestamp": 47.92732399,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.198729998024646,
+      "inliers": 322,
+      "correspondences": 322,
+      "reprojection": 0.19615901830190757
+    },
+    {
+      "source_frame_id": 358,
+      "timestamp": 47.977934101,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.67504700185964,
+      "inliers": 326,
+      "correspondences": 326,
+      "reprojection": 0.16991502996696528
+    },
+    {
+      "source_frame_id": 359,
+      "timestamp": 48.127772471,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.080593999737175,
+      "inliers": 309,
+      "correspondences": 311,
+      "reprojection": 0.16160413304041824
+    },
+    {
+      "source_frame_id": 360,
+      "timestamp": 48.256820045,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.625634001917206,
+      "inliers": 320,
+      "correspondences": 321,
+      "reprojection": 0.2182684547643289
+    },
+    {
+      "source_frame_id": 361,
+      "timestamp": 48.356101101,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 35.798038999928394,
+      "inliers": 316,
+      "correspondences": 319,
+      "reprojection": 0.1808746195033336
+    },
+    {
+      "source_frame_id": 362,
+      "timestamp": 48.49314773,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.50901500036707,
+      "inliers": 264,
+      "correspondences": 270,
+      "reprojection": 0.41423583297108646
+    },
+    {
+      "source_frame_id": 363,
+      "timestamp": 48.653727119,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 33.91532499881578,
+      "inliers": 282,
+      "correspondences": 288,
+      "reprojection": 0.27910653350483056
+    },
+    {
+      "source_frame_id": 364,
+      "timestamp": 48.808398712,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 34.920482998131774,
+      "inliers": 297,
+      "correspondences": 299,
+      "reprojection": 0.41331471091958827
+    },
+    {
+      "source_frame_id": 365,
+      "timestamp": 49.008445026,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.22576699935598,
+      "inliers": 279,
+      "correspondences": 290,
+      "reprojection": 0.4643474680767457
+    },
+    {
+      "source_frame_id": 366,
+      "timestamp": 49.138427359,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.79013099928852,
+      "inliers": 442,
+      "correspondences": 455,
+      "reprojection": 0.3274369124910694
+    },
+    {
+      "source_frame_id": 367,
+      "timestamp": 49.244108582,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.70601499915938,
+      "inliers": 450,
+      "correspondences": 466,
+      "reprojection": 0.2861040766496302
+    },
+    {
+      "source_frame_id": 368,
+      "timestamp": 49.424901822,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 44.33700899971882,
+      "inliers": 444,
+      "correspondences": 453,
+      "reprojection": 0.3923679435385866
+    },
+    {
+      "source_frame_id": 369,
+      "timestamp": 49.546353063,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.39911900105653,
+      "inliers": 566,
+      "correspondences": 580,
+      "reprojection": 0.30952648994128484
+    },
+    {
+      "source_frame_id": 370,
+      "timestamp": 49.70784647,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.35748099847115,
+      "inliers": 610,
+      "correspondences": 642,
+      "reprojection": 0.4336416374704497
+    },
+    {
+      "source_frame_id": 371,
+      "timestamp": 49.829107026,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.593763000302715,
+      "inliers": 640,
+      "correspondences": 647,
+      "reprojection": 0.3475551521045702
+    },
+    {
+      "source_frame_id": 372,
+      "timestamp": 49.965736618,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 50.45366600097623,
+      "inliers": 649,
+      "correspondences": 691,
+      "reprojection": 0.2711028063593201
+    },
+    {
+      "source_frame_id": 373,
+      "timestamp": 50.158403803,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.45224499897449,
+      "inliers": 572,
+      "correspondences": 611,
+      "reprojection": 0.3417726044931984
+    },
+    {
+      "source_frame_id": 374,
+      "timestamp": 50.330883655,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.38595899977372,
+      "inliers": 416,
+      "correspondences": 430,
+      "reprojection": 0.6261409758058416
+    },
+    {
+      "source_frame_id": 375,
+      "timestamp": 50.504095766,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 58.70196700197994,
+      "inliers": 753,
+      "correspondences": 801,
+      "reprojection": 0.7042625507225325
+    },
+    {
+      "source_frame_id": 376,
+      "timestamp": 50.644704673,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 56.45999400076107,
+      "inliers": 518,
+      "correspondences": 561,
+      "reprojection": 0.6398763408886738
+    },
+    {
+      "source_frame_id": 377,
+      "timestamp": 50.753601896,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.64969700187794,
+      "inliers": 755,
+      "correspondences": 780,
+      "reprojection": 0.5348428448475966
+    },
+    {
+      "source_frame_id": 378,
+      "timestamp": 50.872059451,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.939280001533916,
+      "inliers": 694,
+      "correspondences": 794,
+      "reprojection": 0.5217438211078491
+    },
+    {
+      "source_frame_id": 379,
+      "timestamp": 51.076541803,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.71649800022715,
+      "inliers": 158,
+      "correspondences": 192,
+      "reprojection": 0.8121410588038063
+    },
+    {
+      "source_frame_id": 380,
+      "timestamp": 51.154126099,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.12009500124259,
+      "inliers": 505,
+      "correspondences": 560,
+      "reprojection": 0.6794467442550078
+    },
+    {
+      "source_frame_id": 381,
+      "timestamp": 51.180424655,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 46.84630599876982,
+      "inliers": 594,
+      "correspondences": 601,
+      "reprojection": 0.46422577760307215
+    },
+    {
+      "source_frame_id": 382,
+      "timestamp": 51.321289192,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 43.9549079965218,
+      "inliers": 297,
+      "correspondences": 348,
+      "reprojection": 0.680024269521951
+    },
+    {
+      "source_frame_id": 383,
+      "timestamp": 51.433262636,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 44.39763300251798,
+      "inliers": 343,
+      "correspondences": 356,
+      "reprojection": 0.5656584275660471
+    },
+    {
+      "source_frame_id": 384,
+      "timestamp": 51.575488654,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 47.80672899869387,
+      "inliers": 310,
+      "correspondences": 327,
+      "reprojection": 0.5748650135830202
+    },
+    {
+      "source_frame_id": 385,
+      "timestamp": 51.75159708,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 48.56397800176637,
+      "inliers": 379,
+      "correspondences": 408,
+      "reprojection": 0.7584441817760682
+    },
+    {
+      "source_frame_id": 386,
+      "timestamp": 51.900806117,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.36130399882677,
+      "inliers": 451,
+      "correspondences": 524,
+      "reprojection": 0.7410728404751927
+    },
+    {
+      "source_frame_id": 387,
+      "timestamp": 52.062713043,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 55.58034400019096,
+      "inliers": 565,
+      "correspondences": 600,
+      "reprojection": 0.8614237542473729
+    },
+    {
+      "source_frame_id": 388,
+      "timestamp": 52.224887765,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 53.13959599880036,
+      "inliers": 505,
+      "correspondences": 543,
+      "reprojection": 0.6450897493631396
+    },
+    {
+      "source_frame_id": 389,
+      "timestamp": 52.347391246,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.91113199866959,
+      "inliers": 598,
+      "correspondences": 622,
+      "reprojection": 0.6511425501716479
+    },
+    {
+      "source_frame_id": 390,
+      "timestamp": 52.549843635,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 49.93150999871432,
+      "inliers": 281,
+      "correspondences": 307,
+      "reprojection": 0.26016248533345987
+    },
+    {
+      "source_frame_id": 391,
+      "timestamp": 52.650087431,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.46092100100941,
+      "inliers": 479,
+      "correspondences": 502,
+      "reprojection": 0.4122447045180041
+    },
+    {
+      "source_frame_id": 392,
+      "timestamp": 52.830946117,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 58.403052000358,
+      "inliers": 463,
+      "correspondences": 491,
+      "reprojection": 0.5061831881069507
+    },
+    {
+      "source_frame_id": 393,
+      "timestamp": 52.926612635,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 51.46188900107518,
+      "inliers": 294,
+      "correspondences": 347,
+      "reprojection": 0.44268326097044863
+    },
+    {
+      "source_frame_id": 394,
+      "timestamp": 52.989300172,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 54.21919400032493,
+      "inliers": 646,
+      "correspondences": 676,
+      "reprojection": 0.36393154131472394
+    },
+    {
+      "source_frame_id": 395,
+      "timestamp": 53.143311246,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.47302199999103,
+      "inliers": 191,
+      "correspondences": 262,
+      "reprojection": 0.30668622794817335
+    },
+    {
+      "source_frame_id": 396,
+      "timestamp": 53.237480227,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 41.770184001507005,
+      "inliers": 470,
+      "correspondences": 475,
+      "reprojection": 0.3331342728314722
+    },
+    {
+      "source_frame_id": 397,
+      "timestamp": 53.292124746,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 36.39209099856089,
+      "inliers": 313,
+      "correspondences": 370,
+      "reprojection": 0.5053791562910883
+    },
+    {
+      "source_frame_id": 398,
+      "timestamp": 53.338860042,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 25.13907799948356,
+      "inliers": 352,
+      "correspondences": 365,
+      "reprojection": 0.4345833304818819
+    },
+    {
+      "source_frame_id": 399,
+      "timestamp": 53.51632619,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 22.88381999824196,
+      "inliers": 72,
+      "correspondences": 82,
+      "reprojection": 0.48058313309884226
+    },
+    {
+      "source_frame_id": 400,
+      "timestamp": 53.613525672,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 28.491125001892215,
+      "inliers": 100,
+      "correspondences": 106,
+      "reprojection": 0.346518339256955
+    },
+    {
+      "source_frame_id": 401,
+      "timestamp": 53.781584672,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 27.524481000000378,
+      "inliers": 56,
+      "correspondences": 58,
+      "reprojection": 0.43694274862402405
+    },
+    {
+      "source_frame_id": 402,
+      "timestamp": 53.90592406,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 22.729397998773493,
+      "inliers": 198,
+      "correspondences": 203,
+      "reprojection": 0.45496449276742046
+    },
+    {
+      "source_frame_id": 403,
+      "timestamp": 54.059748764,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 21.00239799983683,
+      "inliers": 113,
+      "correspondences": 120,
+      "reprojection": 0.4757329763957317
+    },
+    {
+      "source_frame_id": 404,
+      "timestamp": 54.227209116,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 23.362263000308303,
+      "inliers": 137,
+      "correspondences": 146,
+      "reprojection": 0.36918373107515545
+    },
+    {
+      "source_frame_id": 405,
+      "timestamp": 54.347591764,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 20.81442300186609,
+      "inliers": 147,
+      "correspondences": 165,
+      "reprojection": 0.38513181120154666
+    },
+    {
+      "source_frame_id": 406,
+      "timestamp": 54.439864838,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 18.148390998248942,
+      "inliers": 149,
+      "correspondences": 150,
+      "reprojection": 0.4453158067297477
+    },
+    {
+      "source_frame_id": 407,
+      "timestamp": 54.625480949,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 18.741820997092873,
+      "inliers": 58,
+      "correspondences": 59,
+      "reprojection": 0.5545395417051742
+    },
+    {
+      "source_frame_id": 408,
+      "timestamp": 54.729336782,
+      "segment": 3,
+      "tracking_state": "local_map",
+      "compute_ms": 437.44086399965454,
+      "inliers": 199,
+      "correspondences": 358,
+      "reprojection": 1.1254057994764721
+    },
+    {
+      "source_frame_id": 409,
+      "timestamp": 54.882784782,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.43065399673651,
+      "inliers": 268,
+      "correspondences": 275,
+      "reprojection": 0.5576406102223603
+    },
+    {
+      "source_frame_id": 410,
+      "timestamp": 55.057883763,
+      "segment": 3,
+      "tracking_state": "tracking",
+      "compute_ms": 40.06115700030932,
+      "inliers": 206,
+      "correspondences": 225,
+      "reprojection": 0.5442104512930446
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM",
+  "output": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive",
+  "steps": [
+    {
+      "step": "visual odometry",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_stereo_export_vo.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+        "--recovery",
+        "--front-end",
+        "klt",
+        "--max-depth",
+        "6",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "loop closure",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_loop_closure.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+        "--vo-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo",
+        "--keyframe-step",
+        "2",
+        "--min-separation-s",
+        "8"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "IMU tilt (axis from poses)",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/level_pose_graph.py",
+        "--vo-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo",
+        "--initial",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_used/loop_closure/optimized_poses.csv",
+        "--recording",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM",
+        "--component",
+        "0",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_level_a"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "IMU axis from floor/ceiling planes",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/imu_extrinsic_from_planes.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_level_a/loop_closure/optimized_poses.csv",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+        "--step",
+        "2",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/imu_extrinsic.json"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "TSDF fusion",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fuse_room.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+        "--poses-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_used",
+        "--component",
+        "0",
+        "--matcher",
+        "E",
+        "--max-depth",
+        "5",
+        "--num-disparities",
+        "112",
+        "--min-weight",
+        "3",
+        "--agree",
+        "1",
+        "--agree-tolerance",
+        "0.08",
+        "--frame-step",
+        "1",
+        "--voxel",
+        "0.04",
+        "--min-component-area",
+        "0.05",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/fusion"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "photo colouring",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/colorize_room_mesh.py",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/fusion",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final",
+        "--frame-step",
+        "3"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "plane layers",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fit_room_planes.py",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/structure",
+        "--min-area",
+        "1.0",
+        "--cutaway-height",
+        "1.7"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "multi-frame point cloud",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dense_points.py",
+        "--data-root",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+        "--calibration-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+        "--surface-dir",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final",
+        "--output",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/measured_points.ply"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "inside views",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/inside_views.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/inside_views.png",
+        "my_roomFive=/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final"
+      ],
+      "returncode": 0
+    },
+    {
+      "step": "dollhouse view",
+      "command": [
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dollhouse.py",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/structure",
+        "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/dollhouse.png",
+        "--layers",
+        "structured",
+        "--title",
+        "my_roomFive"
+      ],
+      "returncode": 0
+    }
+  ],
+  "notes": [
+    "IMU axis not trusted (too few floor/ceiling views or large residual); no IMU levelling"
+  ],
+  "row_check": {
+    "matches": 14491,
+    "median_abs_dv_px": 0.5349273681640625,
+    "within_1p5": 0.8955903664343385,
+    "wrong_sign": 0.0024152922503622937
+  },
+  "components": [
+    [
+      0,
+      370
+    ],
+    [
+      1,
+      2
+    ]
+  ],
+  "imu_axis": {
+    "frames_with_horizontal_plane": 0,
+    "note": "too few frames with a large floor/ceiling plane; axis not estimated",
+    "angle_plane_vs_imu_with_plane_fitted_X_deg": {
+      "median": 99.0
+    }
+  },
+  "result": {
+    "frames_fused": 370,
+    "frames_total": 410,
+    "mesh_triangles": 111991,
+    "surface_area_m2": 58.79141497551497,
+    "area_in_largest_piece": 0.9200338069482668
+  }
+}

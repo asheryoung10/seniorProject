@@ -1,0 +1,97 @@
+{
+ "996": [
+  {
+   "keyframe": 1001,
+   "mode": "temporal",
+   "inliers": 36
+  }
+ ],
+ "997": [
+  {
+   "keyframe": 1001,
+   "mode": "temporal",
+   "inliers": 59
+  },
+  {
+   "keyframe": 1003,
+   "mode": "temporal",
+   "inliers": 50
+  },
+  {
+   "keyframe": 1005,
+   "mode": "temporal",
+   "inliers": 36
+  },
+  {
+   "keyframe": 1007,
+   "mode": "temporal",
+   "inliers": 50
+  }
+ ],
+ "998": [
+  {
+   "keyframe": 1001,
+   "mode": "temporal",
+   "inliers": 56
+  },
+  {
+   "keyframe": 1003,
+   "mode": "temporal",
+   "inliers": 52
+  },
+  {
+   "keyframe": 1005,
+   "mode": "temporal",
+   "inliers": 41
+  },
+  {
+   "keyframe": 1007,
+   "mode": "temporal",
+   "inliers": 53
+  }
+ ],
+ "999": [
+  {
+   "keyframe": 1001,
+   "mode": "temporal",
+   "inliers": 68
+  },
+  {
+   "keyframe": 1003,
+   "mode": "temporal",
+   "inliers": 46
+  },
+  {
+   "keyframe": 1005,
+   "mode": "temporal",
+   "inliers": 53
+  },
+  {
+   "keyframe": 1007,
+   "mode": "temporal",
+   "inliers": 64
+  }
+ ],
+ "1000": [
+  {
+   "keyframe": 1001,
+   "mode": "temporal",
+   "inliers": 65
+  },
+  {
+   "keyframe": 1003,
+   "mode": "temporal",
+   "inliers": 60
+  },
+  {
+   "keyframe": 1005,
+   "mode": "temporal",
+   "inliers": 65
+  },
+  {
+   "keyframe": 1007,
+   "mode": "temporal",
+   "inliers": 76
+  }
+ ]
+}

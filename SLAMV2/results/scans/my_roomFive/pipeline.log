@@ -1,0 +1,232 @@
+
+### visual odometry
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_stereo_export_vo.py --data-root /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export --calibration-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration --recovery --front-end klt --max-depth 6 --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo
+Processed 100/410 pairs, 1 segments
+Processed 200/410 pairs, 3 segments
+Processed 300/410 pairs, 3 segments
+Processed 400/410 pairs, 3 segments
+{
+  "source": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+  "ground_truth_available": false,
+  "accuracy": "not_measured",
+  "mode": "recovery",
+  "max_gap": 15,
+  "front_end": "klt",
+  "max_depth_m": 6.0,
+  "local_map": true,
+  "processed_frames": 410,
+  "posed_frames": 371,
+  "frames_without_pose": 39,
+  "segment_note": "Each segment starts at its own origin (identity pose). Segments are not connected; joining them needs relocalization or loop closure.",
+  "start_index": 0,
+  "dense_voxel_m": null
+}
+Largest segments: [
+ {
+  "segment": 3,
+  "first_frame": 184,
+  "last_frame": 410,
+  "posed_frames": 222,
+  "bridged_frames": 1,
+  "path_length_m": 13.153734726550706,
+  "dense_points": null
+ },
+ {
+  "segment": 1,
+  "first_frame": 1,
+  "last_frame": 147,
+  "posed_frames": 147,
+  "bridged_frames": 0,
+  "path_length_m": 6.7262415756497145,
+  "dense_points": null
+ },
+ {
+  "segment": 2,
+  "first_frame": 163,
+  "last_frame": 165,
+  "posed_frames": 2,
+  "bridged_frames": 1,
+  "path_length_m": 0.2746441668109149,
+  "dense_points": null
+ }
+]
+
+### loop closure
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/run_loop_closure.py --data-root /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export --calibration-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration --vo-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo --keyframe-step 2 --min-separation-s 8
+188 keyframe nodes from 3 segments; 188 usable for place recognition
+21 verified loops out of 808 candidates
+Relocalization 1/39: 0 frames placed
+Relocalized 1 of 39 unposed frames
+{
+  "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+  "calibration": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+  "vo_dir": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo",
+  "keyframe_step": 2,
+  "min_separation_s": 8.0,
+  "keyframe_nodes": 189,
+  "place_recognition_keyframes": 188,
+  "loop_candidates_verified": 808,
+  "loops": 21,
+  "vo_segments": 3,
+  "components_after_loops": 2,
+  "unposed_frames_tried": 39,
+  "relocalized_frames": 1,
+  "relocalized_by_mode": {
+    "temporal": 1,
+    "place_recognition": 0
+  },
+  "posed_frames_vo": 371,
+  "posed_frames_total": 372,
+  "total_frames": 410,
+  "components_final": 2,
+  "segments_joined": 1,
+  "loop_error_before": {
+    "rotation_deg_median": 32.41954163527103,
+    "translation_m_median": 1.877951284998894
+  },
+  "loop_error_after": {
+    "rotation_deg_median": 2.0319997439648447,
+    "translation_m_median": 0.09337249342448614
+  },
+  "note": "No ground truth. Loop errors measure self-consistency, not accuracy. Segments in different components remain unconnected."
+}
+Largest components: [
+ {
+  "component": 0,
+  "segments": [
+   1,
+   3
+  ],
+  "keyframes": 187,
+  "posed_frames": 370,
+  "relocalized_frames": 1,
+  "first_frame": 1,
+  "last_frame": 410,
+  "loop_edges": 21,
+  "path_length_m": 19.75206015172144
+ },
+ {
+  "component": 1,
+  "segments": [
+   2
+  ],
+  "keyframes": 2,
+  "posed_frames": 2,
+  "relocalized_frames": 0,
+  "first_frame": 163,
+  "last_frame": 165,
+  "loop_edges": 0,
+  "path_length_m": 0.2746441668109149
+ }
+]
+
+### IMU tilt (axis from poses)
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/level_pose_graph.py --vo-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo --initial /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_used/loop_closure/optimized_poses.csv --recording /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM --component 0 --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_level_a
+before: tilt disagreement median 3.57 deg, p90 5.98
+185 keyframes, 202 edges (19 loops), 178 tilt factors, height factors {'ceiling': 0, 'floor': 0}; components 1
+iteration 1: cost 683.6
+iteration 2: cost 594.9
+iteration 3: cost 591.1
+iteration 4: cost 590.4
+iteration 5: cost 590.2
+iteration 6: cost 590.1
+iteration 7: cost 590.1
+iteration 8: cost 590.1
+iteration 9: cost 590.1
+iteration 10: cost 590.1
+iteration 11: cost 590.1
+{
+ "extrinsic": "fitted to visual poses",
+ "keyframes": 185,
+ "loops": 19,
+ "tilt_factors": 178,
+ "tilt_sigma_deg": 1.5,
+ "tilt_disagreement_before_deg": {
+  "median": 3.5699458790200405,
+  "p90": 5.98336925093411
+ },
+ "tilt_disagreement_after_deg": {
+  "median": 1.029986750287602,
+  "p90": 2.3140896311118815
+ },
+ "loop_error_after": {
+  "rotation_deg_median": 2.4198655560288684,
+  "translation_m_median": 0.11063878304547758
+ },
+ "posed_frames": 369,
+ "height_factors": {
+  "ceiling": 0,
+  "floor": 0
+ },
+ "level_spread_before_m": {},
+ "level_spread_after_m": {},
+ "floor_to_ceiling_m": null,
+ "note": "Visual pose graph plus IMU tilt priors and, if given, a common ceiling height for frames that see the ceiling. Heading from vision only."
+}
+
+### IMU axis from floor/ceiling planes
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/imu_extrinsic_from_planes.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_level_a/loop_closure/optimized_poses.csv /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration --step 2 --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/imu_extrinsic.json
+{"frames_with_horizontal_plane": 0, "note": "too few frames with a large floor/ceiling plane; axis not estimated"}
+
+### TSDF fusion
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fuse_room.py --data-root /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export --calibration-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration --poses-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_used --component 0 --matcher E --max-depth 5 --num-disparities 112 --min-weight 3 --agree 1 --agree-tolerance 0.08 --frame-step 1 --voxel 0.04 --min-component-area 0.05 --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/fusion
+depth 0/370
+depth 100/370
+depth 200/370
+depth 300/370
+{
+ "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+ "calibration": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration",
+ "pose_source": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/vo_used loop-closure component 0",
+ "disparity_offset_px": 7.4,
+ "matcher": "E",
+ "frames_fused": 370,
+ "voxel_m": 0.04,
+ "max_depth_m": 5.0,
+ "min_weight": 3.0,
+ "num_disparities": 112,
+ "cross_view_agreement": 1,
+ "agreement_tolerance": 0.08,
+ "min_component_area_m2": 0.05,
+ "median_valid_depth_fraction_before_agreement": 0.49381640625,
+ "median_valid_depth_fraction": 0.35108203125000004,
+ "mesh_vertices": 61930,
+ "mesh_triangles": 111991,
+ "surface_area_m2": 58.79141497551497,
+ "components": 15,
+ "area_in_largest_component": 0.9200338069482668,
+ "area_in_10_largest": 0.9942944466468681,
+ "components_below_0p05_m2": 0,
+ "area_in_components_below_0p05_m2": 0.0,
+ "note": "Observed surfaces only. Metric scale relies on a disparity offset fitted to one box; no ground-truth trajectory."
+}
+
+### photo colouring
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/with_offset.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/src/colorize_room_mesh.py --surface-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/fusion --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final --frame-step 3
+Colorized 48926 of 61930 vertices
+
+### plane layers
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/fit_room_planes.py --surface-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/structure --min-area 1.0 --cutaway-height 1.7
+{'plane': 0, 'kind': 'vertical', 'd': 3.887, 'tilt_from_up_deg': 88.566, 'measured_area_m2': 4.599, 'rms_distance_m': 0.028, 'status': 'modelled', 'supported_area_m2': 5.466, 'gap_filled_area_m2': 0.832, 'extent_m': [5.2371156594734405, 2.6426148144359374]}
+{'plane': 1, 'kind': 'vertical', 'd': 2.28, 'tilt_from_up_deg': 84.574, 'measured_area_m2': 2.422, 'rms_distance_m': 0.026, 'status': 'modelled', 'supported_area_m2': 2.688, 'gap_filled_area_m2': 0.666, 'extent_m': [4.849554309146697, 2.3024097863661552]}
+{'plane': 2, 'kind': 'vertical', 'd': 3.957, 'tilt_from_up_deg': 84.83, 'measured_area_m2': 1.892, 'rms_distance_m': 0.026, 'status': 'not modelled (second layer of plane 0)', 'angle_to_first_layer_deg': 9.951, 'offset_from_first_layer_m': -0.289}
+{'plane': 3, 'kind': 'vertical', 'd': 2.603, 'tilt_from_up_deg': 83.789, 'measured_area_m2': 1.554, 'rms_distance_m': 0.028, 'status': 'not modelled (second layer of plane 1)', 'angle_to_first_layer_deg': 18.835, 'offset_from_first_layer_m': -0.002}
+{'plane': 4, 'kind': 'floor', 'd': 1.381, 'tilt_from_up_deg': 0.0, 'measured_area_m2': 1.474, 'rms_distance_m': 0.017, 'status': 'modelled', 'supported_area_m2': 2.061, 'gap_filled_area_m2': 0.8, 'extent_m': [5.071885768380252, 3.221812889296856]}
+{'plane': 5, 'kind': 'other', 'd': 2.462, 'tilt_from_up_deg': 80.003, 'measured_area_m2': 1.246, 'rms_distance_m': 0.028, 'status': 'not modelled (neither floor nor vertical)'}
+{'planes': [0, 1], 'kinds': ['vertical', 'vertical'], 'angle_deg': 84.94447926272412}
+{'planes': [0, 4], 'kinds': ['vertical', 'floor'], 'angle_deg': 88.5658680492893}
+{'planes': [1, 4], 'kinds': ['vertical', 'floor'], 'angle_deg': 84.57400680982842}
+
+### multi-frame point cloud
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dense_points.py --data-root /home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export --calibration-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/calibration --surface-dir /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final --output /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/measured_points.ply
+frame 0
+frame 100
+{'points': 149831, 'cells_seen_once_or_more': 3363007, 'voxel_m': 0.012, 'min_frames': 3, 'frames_used': 185, 'stride_px': 2}
+
+### inside views
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/inside_views.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/inside_views.png my_roomFive=/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/inside_views.png
+
+### dollhouse view
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/.venv/bin/python3 /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/experiments/room_v2/dollhouse.py /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/structure /home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/dollhouse.png --layers structured --title my_roomFive
+/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/dollhouse.png

@@ -1,0 +1,34 @@
+{
+  "extrinsic": "fitted to visual poses",
+  "keyframes": 66,
+  "loops": 181,
+  "tilt_factors": 59,
+  "tilt_sigma_deg": 1.5,
+  "tilt_disagreement_before_deg": {
+    "median": 0.5551792564899085,
+    "p90": 1.4444132449743965
+  },
+  "tilt_disagreement_after_deg": {
+    "median": 0.48495364094261845,
+    "p90": 1.3603939807535883
+  },
+  "loop_error_after": {
+    "rotation_deg_median": 0.15625286709652625,
+    "translation_m_median": 0.002971290258059723
+  },
+  "cost_history": [
+    36.134486826521105,
+    34.52347393401961,
+    34.52250446067333,
+    34.52249710953975
+  ],
+  "posed_frames": 132,
+  "height_factors": {
+    "ceiling": 0,
+    "floor": 0
+  },
+  "level_spread_before_m": {},
+  "level_spread_after_m": {},
+  "floor_to_ceiling_m": null,
+  "note": "Visual pose graph plus IMU tilt priors and, if given, a common ceiling height for frames that see the ceiling. Heading from vision only."
+}

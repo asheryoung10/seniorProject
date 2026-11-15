@@ -1,0 +1,8 @@
+{
+  "points": 1183052,
+  "cells_seen_once_or_more": 4850806,
+  "voxel_m": 0.012,
+  "min_frames": 3,
+  "frames_used": 573,
+  "stride_px": 2
+}

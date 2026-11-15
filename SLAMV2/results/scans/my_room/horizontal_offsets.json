@@ -1,0 +1,712 @@
+{
+ "vo": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_room/vo_level_b",
+ "up": [
+  -0.15384741642349398,
+  -0.9688081840909645,
+  -0.1942721670702828
+ ],
+ "planes": [
+  {
+   "frame": 123,
+   "offset_m": -0.7978743552700673,
+   "kind": "lowest_horizontal",
+   "points": 602
+  },
+  {
+   "frame": 149,
+   "offset_m": -0.8269624772196819,
+   "kind": "lowest_horizontal",
+   "points": 641
+  },
+  {
+   "frame": 224,
+   "offset_m": 0.7079520098481589,
+   "kind": "ceiling",
+   "points": 820
+  },
+  {
+   "frame": 226,
+   "offset_m": 0.6979727906448557,
+   "kind": "ceiling",
+   "points": 991
+  },
+  {
+   "frame": 228,
+   "offset_m": 0.6983412358056993,
+   "kind": "ceiling",
+   "points": 923
+  },
+  {
+   "frame": 230,
+   "offset_m": 0.6969879754549575,
+   "kind": "ceiling",
+   "points": 1568
+  },
+  {
+   "frame": 232,
+   "offset_m": 0.696485863212416,
+   "kind": "ceiling",
+   "points": 1604
+  },
+  {
+   "frame": 234,
+   "offset_m": 0.7063794985597635,
+   "kind": "ceiling",
+   "points": 1645
+  },
+  {
+   "frame": 236,
+   "offset_m": 0.7002383133113327,
+   "kind": "ceiling",
+   "points": 2165
+  },
+  {
+   "frame": 238,
+   "offset_m": 0.7045188029158648,
+   "kind": "ceiling",
+   "points": 2494
+  },
+  {
+   "frame": 240,
+   "offset_m": 0.7101193224473301,
+   "kind": "ceiling",
+   "points": 2716
+  },
+  {
+   "frame": 242,
+   "offset_m": 0.7101668930921707,
+   "kind": "ceiling",
+   "points": 2635
+  },
+  {
+   "frame": 244,
+   "offset_m": 0.7114665505226309,
+   "kind": "ceiling",
+   "points": 2658
+  },
+  {
+   "frame": 246,
+   "offset_m": 0.702191740449465,
+   "kind": "ceiling",
+   "points": 2204
+  },
+  {
+   "frame": 248,
+   "offset_m": 0.7006464648743754,
+   "kind": "ceiling",
+   "points": 2175
+  },
+  {
+   "frame": 250,
+   "offset_m": 0.7044269420865241,
+   "kind": "ceiling",
+   "points": 1604
+  },
+  {
+   "frame": 252,
+   "offset_m": 0.7028238595331594,
+   "kind": "ceiling",
+   "points": 1593
+  },
+  {
+   "frame": 254,
+   "offset_m": 0.707113079265352,
+   "kind": "ceiling",
+   "points": 1445
+  },
+  {
+   "frame": 256,
+   "offset_m": 0.7019101670351326,
+   "kind": "ceiling",
+   "points": 1198
+  },
+  {
+   "frame": 258,
+   "offset_m": 0.7088451952120424,
+   "kind": "ceiling",
+   "points": 1127
+  },
+  {
+   "frame": 260,
+   "offset_m": 0.7130879255605496,
+   "kind": "ceiling",
+   "points": 943
+  },
+  {
+   "frame": 262,
+   "offset_m": 0.7135801213784552,
+   "kind": "ceiling",
+   "points": 819
+  },
+  {
+   "frame": 264,
+   "offset_m": 0.7106688199388161,
+   "kind": "ceiling",
+   "points": 618
+  },
+  {
+   "frame": 416,
+   "offset_m": -1.4117307452152383,
+   "kind": "lowest_horizontal",
+   "points": 623
+  },
+  {
+   "frame": 418,
+   "offset_m": -1.409445250496629,
+   "kind": "lowest_horizontal",
+   "points": 600
+  },
+  {
+   "frame": 422,
+   "offset_m": -1.4087764307776252,
+   "kind": "lowest_horizontal",
+   "points": 606
+  },
+  {
+   "frame": 424,
+   "offset_m": -1.4052340791922986,
+   "kind": "lowest_horizontal",
+   "points": 681
+  },
+  {
+   "frame": 428,
+   "offset_m": -1.4015681802706859,
+   "kind": "lowest_horizontal",
+   "points": 635
+  },
+  {
+   "frame": 702,
+   "offset_m": -1.3024073258364,
+   "kind": "lowest_horizontal",
+   "points": 969
+  },
+  {
+   "frame": 704,
+   "offset_m": -1.284288062004831,
+   "kind": "lowest_horizontal",
+   "points": 1101
+  },
+  {
+   "frame": 706,
+   "offset_m": -1.2690649518344854,
+   "kind": "lowest_horizontal",
+   "points": 1241
+  },
+  {
+   "frame": 708,
+   "offset_m": -1.261055054958804,
+   "kind": "lowest_horizontal",
+   "points": 1218
+  },
+  {
+   "frame": 710,
+   "offset_m": -1.2684205829125306,
+   "kind": "lowest_horizontal",
+   "points": 1199
+  },
+  {
+   "frame": 712,
+   "offset_m": -1.2836374053986552,
+   "kind": "lowest_horizontal",
+   "points": 1226
+  },
+  {
+   "frame": 714,
+   "offset_m": -1.3033888995674507,
+   "kind": "lowest_horizontal",
+   "points": 836
+  },
+  {
+   "frame": 768,
+   "offset_m": 0.7513868075876994,
+   "kind": "ceiling",
+   "points": 881
+  },
+  {
+   "frame": 770,
+   "offset_m": 0.7278266199613638,
+   "kind": "ceiling",
+   "points": 2105
+  },
+  {
+   "frame": 772,
+   "offset_m": 0.7339569543793661,
+   "kind": "ceiling",
+   "points": 2705
+  },
+  {
+   "frame": 774,
+   "offset_m": 0.7324564598844114,
+   "kind": "ceiling",
+   "points": 3224
+  },
+  {
+   "frame": 776,
+   "offset_m": 0.7215235925838768,
+   "kind": "ceiling",
+   "points": 3608
+  },
+  {
+   "frame": 778,
+   "offset_m": 0.7098396136907922,
+   "kind": "ceiling",
+   "points": 4333
+  },
+  {
+   "frame": 780,
+   "offset_m": 0.6961640835152054,
+   "kind": "ceiling",
+   "points": 4700
+  },
+  {
+   "frame": 782,
+   "offset_m": 0.7035269844350693,
+   "kind": "ceiling",
+   "points": 4764
+  },
+  {
+   "frame": 784,
+   "offset_m": 0.7031143256777466,
+   "kind": "ceiling",
+   "points": 5204
+  },
+  {
+   "frame": 786,
+   "offset_m": 0.7085038106359711,
+   "kind": "ceiling",
+   "points": 4944
+  },
+  {
+   "frame": 788,
+   "offset_m": 0.7092471869851245,
+   "kind": "ceiling",
+   "points": 5156
+  },
+  {
+   "frame": 790,
+   "offset_m": 0.7094137788058688,
+   "kind": "ceiling",
+   "points": 5198
+  },
+  {
+   "frame": 792,
+   "offset_m": 0.7142434678008555,
+   "kind": "ceiling",
+   "points": 5349
+  },
+  {
+   "frame": 794,
+   "offset_m": 0.7071153663898265,
+   "kind": "ceiling",
+   "points": 5211
+  },
+  {
+   "frame": 796,
+   "offset_m": 0.7065169177345058,
+   "kind": "ceiling",
+   "points": 4671
+  },
+  {
+   "frame": 798,
+   "offset_m": 0.7044380426448118,
+   "kind": "ceiling",
+   "points": 4655
+  },
+  {
+   "frame": 800,
+   "offset_m": 0.7075420567856971,
+   "kind": "ceiling",
+   "points": 4577
+  },
+  {
+   "frame": 802,
+   "offset_m": 0.7057702140862815,
+   "kind": "ceiling",
+   "points": 4168
+  },
+  {
+   "frame": 804,
+   "offset_m": 0.7220300821106217,
+   "kind": "ceiling",
+   "points": 4679
+  },
+  {
+   "frame": 806,
+   "offset_m": 0.7204678024513653,
+   "kind": "ceiling",
+   "points": 4633
+  },
+  {
+   "frame": 808,
+   "offset_m": 0.7132120838909085,
+   "kind": "ceiling",
+   "points": 4738
+  },
+  {
+   "frame": 810,
+   "offset_m": 0.7086515536824115,
+   "kind": "ceiling",
+   "points": 5198
+  },
+  {
+   "frame": 812,
+   "offset_m": 0.6956361465375439,
+   "kind": "ceiling",
+   "points": 5290
+  },
+  {
+   "frame": 814,
+   "offset_m": 0.6833976626721338,
+   "kind": "ceiling",
+   "points": 5358
+  },
+  {
+   "frame": 816,
+   "offset_m": 0.6801042345641573,
+   "kind": "ceiling",
+   "points": 5606
+  },
+  {
+   "frame": 818,
+   "offset_m": 0.6746436001313447,
+   "kind": "ceiling",
+   "points": 5640
+  },
+  {
+   "frame": 820,
+   "offset_m": 0.6712226442120676,
+   "kind": "ceiling",
+   "points": 5208
+  },
+  {
+   "frame": 822,
+   "offset_m": 0.6965233983936537,
+   "kind": "ceiling",
+   "points": 4699
+  },
+  {
+   "frame": 824,
+   "offset_m": 0.6968332009680748,
+   "kind": "ceiling",
+   "points": 4079
+  },
+  {
+   "frame": 826,
+   "offset_m": 0.6950721336419474,
+   "kind": "ceiling",
+   "points": 3639
+  },
+  {
+   "frame": 828,
+   "offset_m": 0.694114184586871,
+   "kind": "ceiling",
+   "points": 3690
+  },
+  {
+   "frame": 830,
+   "offset_m": 0.7019844589708797,
+   "kind": "ceiling",
+   "points": 2335
+  },
+  {
+   "frame": 832,
+   "offset_m": 0.708050343504841,
+   "kind": "ceiling",
+   "points": 1623
+  },
+  {
+   "frame": 834,
+   "offset_m": 0.7099602866319332,
+   "kind": "ceiling",
+   "points": 1495
+  },
+  {
+   "frame": 836,
+   "offset_m": 0.7257274071860434,
+   "kind": "ceiling",
+   "points": 1046
+  },
+  {
+   "frame": 868,
+   "offset_m": -0.8398913021838028,
+   "kind": "lowest_horizontal",
+   "points": 713
+  },
+  {
+   "frame": 870,
+   "offset_m": -0.8294250474577958,
+   "kind": "lowest_horizontal",
+   "points": 846
+  },
+  {
+   "frame": 874,
+   "offset_m": -0.8068566748301733,
+   "kind": "lowest_horizontal",
+   "points": 690
+  },
+  {
+   "frame": 876,
+   "offset_m": -0.8018675602412062,
+   "kind": "lowest_horizontal",
+   "points": 668
+  },
+  {
+   "frame": 878,
+   "offset_m": -0.7842969318222759,
+   "kind": "lowest_horizontal",
+   "points": 672
+  },
+  {
+   "frame": 1001,
+   "offset_m": 0.6906968751929534,
+   "kind": "ceiling",
+   "points": 1189
+  },
+  {
+   "frame": 1003,
+   "offset_m": 0.6829247581056204,
+   "kind": "ceiling",
+   "points": 1832
+  },
+  {
+   "frame": 1005,
+   "offset_m": 0.6809610944887998,
+   "kind": "ceiling",
+   "points": 2251
+  },
+  {
+   "frame": 1007,
+   "offset_m": 0.6742028453424012,
+   "kind": "ceiling",
+   "points": 3071
+  },
+  {
+   "frame": 1009,
+   "offset_m": 0.6722160919948658,
+   "kind": "ceiling",
+   "points": 2836
+  },
+  {
+   "frame": 1011,
+   "offset_m": 0.6703856810886403,
+   "kind": "ceiling",
+   "points": 2811
+  },
+  {
+   "frame": 1013,
+   "offset_m": 0.659663684470074,
+   "kind": "ceiling",
+   "points": 2616
+  },
+  {
+   "frame": 1015,
+   "offset_m": 0.6552574733009849,
+   "kind": "ceiling",
+   "points": 2651
+  },
+  {
+   "frame": 1017,
+   "offset_m": 0.6450816120734277,
+   "kind": "ceiling",
+   "points": 2355
+  },
+  {
+   "frame": 1019,
+   "offset_m": 0.643570047818337,
+   "kind": "ceiling",
+   "points": 2582
+  },
+  {
+   "frame": 1021,
+   "offset_m": 0.6429703326409898,
+   "kind": "ceiling",
+   "points": 2573
+  },
+  {
+   "frame": 1023,
+   "offset_m": 0.6446852261077095,
+   "kind": "ceiling",
+   "points": 2647
+  },
+  {
+   "frame": 1025,
+   "offset_m": 0.6483397662610303,
+   "kind": "ceiling",
+   "points": 2447
+  },
+  {
+   "frame": 1027,
+   "offset_m": 0.6482996130679333,
+   "kind": "ceiling",
+   "points": 2167
+  },
+  {
+   "frame": 1029,
+   "offset_m": 0.6465156741549211,
+   "kind": "ceiling",
+   "points": 2409
+  },
+  {
+   "frame": 1031,
+   "offset_m": 0.6437774635658082,
+   "kind": "ceiling",
+   "points": 2435
+  },
+  {
+   "frame": 1033,
+   "offset_m": 0.6388347819570499,
+   "kind": "ceiling",
+   "points": 1965
+  },
+  {
+   "frame": 1035,
+   "offset_m": 0.6337802837135429,
+   "kind": "ceiling",
+   "points": 1700
+  },
+  {
+   "frame": 1037,
+   "offset_m": 0.6373342153574189,
+   "kind": "ceiling",
+   "points": 964
+  },
+  {
+   "frame": 1039,
+   "offset_m": 0.6407403321628923,
+   "kind": "ceiling",
+   "points": 677
+  },
+  {
+   "frame": 1111,
+   "offset_m": 0.6678808726602709,
+   "kind": "ceiling",
+   "points": 1093
+  },
+  {
+   "frame": 1113,
+   "offset_m": 0.6598669233991391,
+   "kind": "ceiling",
+   "points": 1287
+  },
+  {
+   "frame": 1115,
+   "offset_m": 0.6522191758394644,
+   "kind": "ceiling",
+   "points": 1796
+  },
+  {
+   "frame": 1117,
+   "offset_m": 0.643978071203179,
+   "kind": "ceiling",
+   "points": 1969
+  },
+  {
+   "frame": 1119,
+   "offset_m": 0.6381282204193822,
+   "kind": "ceiling",
+   "points": 2348
+  },
+  {
+   "frame": 1121,
+   "offset_m": 0.631882913657916,
+   "kind": "ceiling",
+   "points": 3228
+  },
+  {
+   "frame": 1123,
+   "offset_m": 0.6396481247080315,
+   "kind": "ceiling",
+   "points": 3200
+  },
+  {
+   "frame": 1125,
+   "offset_m": 0.6370868277271725,
+   "kind": "ceiling",
+   "points": 3430
+  },
+  {
+   "frame": 1127,
+   "offset_m": 0.6333380773016093,
+   "kind": "ceiling",
+   "points": 3425
+  },
+  {
+   "frame": 1129,
+   "offset_m": 0.629592678751365,
+   "kind": "ceiling",
+   "points": 3164
+  },
+  {
+   "frame": 1131,
+   "offset_m": 0.6240541667865119,
+   "kind": "ceiling",
+   "points": 3285
+  },
+  {
+   "frame": 1133,
+   "offset_m": 0.620230233804006,
+   "kind": "ceiling",
+   "points": 2666
+  },
+  {
+   "frame": 1135,
+   "offset_m": 0.611915469329601,
+   "kind": "ceiling",
+   "points": 2690
+  },
+  {
+   "frame": 1137,
+   "offset_m": 0.6194531332669122,
+   "kind": "ceiling",
+   "points": 2798
+  },
+  {
+   "frame": 1139,
+   "offset_m": 0.6100889781955349,
+   "kind": "ceiling",
+   "points": 2772
+  },
+  {
+   "frame": 1141,
+   "offset_m": 0.6001150832331107,
+   "kind": "ceiling",
+   "points": 2772
+  },
+  {
+   "frame": 1143,
+   "offset_m": 0.6042045103285772,
+   "kind": "ceiling",
+   "points": 2329
+  },
+  {
+   "frame": 1145,
+   "offset_m": 0.6085983481301047,
+   "kind": "ceiling",
+   "points": 2518
+  },
+  {
+   "frame": 1147,
+   "offset_m": 0.6116513773858119,
+   "kind": "ceiling",
+   "points": 2057
+  },
+  {
+   "frame": 1149,
+   "offset_m": 0.6129527175655471,
+   "kind": "ceiling",
+   "points": 2272
+  },
+  {
+   "frame": 1151,
+   "offset_m": 0.620372065061571,
+   "kind": "ceiling",
+   "points": 1607
+  },
+  {
+   "frame": 1153,
+   "offset_m": 0.6211483251809744,
+   "kind": "ceiling",
+   "points": 903
+  }
+ ]
+}

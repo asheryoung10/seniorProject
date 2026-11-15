@@ -1,0 +1,30 @@
+{
+  "frames_with_horizontal_plane": 80,
+  "angle_plane_vs_imu_with_pose_fitted_X_deg": {
+    "median": 4.473463853555519,
+    "p90": 4.905135279087579
+  },
+  "angle_plane_vs_imu_with_plane_fitted_X_deg": {
+    "median": 0.6023849257292305,
+    "p90": 1.2459361123829276
+  },
+  "change_from_pose_fitted_X_deg": 4.63308206977513,
+  "first_half_vs_second_half_vertical_deg": 4.034224005122597,
+  "camera_to_imu_rotation": [
+    [
+      0.17417625972407416,
+      0.9846174214622181,
+      0.01382620344216682
+    ],
+    [
+      -0.000942354678259799,
+      0.014207485377054725,
+      -0.999898624524967
+    ],
+    [
+      -0.9847140409866173,
+      0.17414557333550892,
+      0.0034024654964709203
+    ]
+  ]
+}

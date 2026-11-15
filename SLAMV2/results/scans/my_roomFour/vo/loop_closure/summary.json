@@ -1,0 +1,64 @@
+{
+  "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM/stereo_export",
+  "calibration": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/calibration",
+  "vo_dir": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/vo",
+  "keyframe_step": 2,
+  "min_separation_s": 8.0,
+  "keyframe_nodes": 67,
+  "place_recognition_keyframes": 67,
+  "loop_candidates_verified": 189,
+  "loops": 189,
+  "vo_segments": 1,
+  "components_after_loops": 1,
+  "unposed_frames_tried": 0,
+  "relocalized_frames": 0,
+  "relocalized_by_mode": {
+    "temporal": 0,
+    "place_recognition": 0
+  },
+  "posed_frames_vo": 132,
+  "posed_frames_total": 132,
+  "total_frames": 132,
+  "components_final": 1,
+  "segments_joined": 0,
+  "loop_error_before": {
+    "rotation_deg_median": 5.125843231281421,
+    "translation_m_median": 0.2523456397356733
+  },
+  "loop_error_after": {
+    "rotation_deg_median": 0.13760205269881515,
+    "translation_m_median": 0.0029318284658713606
+  },
+  "cost_history": [
+    2413.2275664321214,
+    2288.334961664228,
+    2169.3904976363056,
+    1876.2079132845106,
+    1290.168074807427,
+    536.3147476711707,
+    184.2832031057942,
+    118.93124496353035,
+    53.819298325898295,
+    16.452344811237108,
+    13.78723030541645,
+    13.764394918970979,
+    13.764367279447205,
+    13.76436727523402
+  ],
+  "components": [
+    {
+      "component": 0,
+      "segments": [
+        1
+      ],
+      "keyframes": 67,
+      "posed_frames": 132,
+      "relocalized_frames": 0,
+      "first_frame": 1,
+      "last_frame": 132,
+      "loop_edges": 189,
+      "path_length_m": 0.43935192365048126
+    }
+  ],
+  "note": "No ground truth. Loop errors measure self-consistency, not accuracy. Segments in different components remain unconnected."
+}

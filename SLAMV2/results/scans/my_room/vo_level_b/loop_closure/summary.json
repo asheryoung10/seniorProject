@@ -1,0 +1,56 @@
+{
+  "extrinsic": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_room/imu_extrinsic.json",
+  "keyframes": 576,
+  "loops": 114,
+  "tilt_factors": 571,
+  "tilt_sigma_deg": 1.5,
+  "tilt_disagreement_before_deg": {
+    "median": 6.441303446159753,
+    "p90": 8.2521177593623
+  },
+  "tilt_disagreement_after_deg": {
+    "median": 0.26839093536293446,
+    "p90": 0.7456057380050286
+  },
+  "loop_error_after": {
+    "rotation_deg_median": 0.28989359732004816,
+    "translation_m_median": 0.010776543533659005
+  },
+  "cost_history": [
+    3966.4798775710956,
+    3960.7026929787294,
+    3960.0200711451776,
+    3959.778724875429,
+    3958.477427826061,
+    3954.4051609953067,
+    3943.450232111123,
+    3914.2474423918243,
+    3832.494951359588,
+    3602.4706308654995,
+    3017.897242249702,
+    1872.817921546871,
+    561.7824269122868,
+    255.4721606105481,
+    242.0089699946776,
+    237.54847018111107,
+    230.8670699427563,
+    222.2453293144928,
+    214.43539920030523,
+    210.12999209083424,
+    208.20511052478312,
+    207.31457296161946,
+    206.8977851237972,
+    206.7593957035953,
+    206.75651417562457,
+    206.75649467091264
+  ],
+  "posed_frames": 1151,
+  "height_factors": {
+    "ceiling": 0,
+    "floor": 0
+  },
+  "level_spread_before_m": {},
+  "level_spread_after_m": {},
+  "floor_to_ceiling_m": null,
+  "note": "Visual pose graph plus IMU tilt priors and, if given, a common ceiling height for frames that see the ceiling. Heading from vision only."
+}

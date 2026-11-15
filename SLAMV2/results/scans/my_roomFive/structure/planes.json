@@ -1,0 +1,163 @@
+{
+  "source_mesh": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFive/final/mesh.ply",
+  "up": [
+    -0.14397878533773342,
+    -0.9836753877106511,
+    -0.10794832553111351
+  ],
+  "tolerance_m": 0.05,
+  "cell_m": 0.08,
+  "max_gap_m": 0.4,
+  "planes": [
+    {
+      "plane": 0,
+      "kind": "vertical",
+      "normal": [
+        -0.7951838250443787,
+        0.1552707076111435,
+        -0.5861515945092411
+      ],
+      "d": 3.8872547961847173,
+      "tilt_from_up_deg": 88.5658680492893,
+      "measured_area_m2": 4.599487559194409,
+      "rms_distance_m": 0.027734595787336478,
+      "status": "modelled",
+      "supported_area_m2": 5.4656,
+      "gap_filled_area_m2": 0.8320000000000001,
+      "extent_m": [
+        5.2371156594734405,
+        2.6426148144359374
+      ]
+    },
+    {
+      "plane": 1,
+      "kind": "vertical",
+      "normal": [
+        0.6702115657062059,
+        0.07901427340573926,
+        -0.7379520321753976
+      ],
+      "d": 2.280196070524003,
+      "tilt_from_up_deg": 84.57400680982842,
+      "measured_area_m2": 2.421735965671398,
+      "rms_distance_m": 0.025789285415487972,
+      "status": "modelled",
+      "supported_area_m2": 2.688,
+      "gap_filled_area_m2": 0.6656000000000001,
+      "extent_m": [
+        4.849554309146697,
+        2.3024097863661552
+      ]
+    },
+    {
+      "plane": 2,
+      "kind": "vertical",
+      "normal": [
+        -0.6964307324017867,
+        0.08848472689430464,
+        -0.7121479397377707
+      ],
+      "d": 3.9568389721645607,
+      "tilt_from_up_deg": 84.83028439473367,
+      "measured_area_m2": 1.891790151082109,
+      "rms_distance_m": 0.02619486103867452,
+      "status": "not modelled (second layer of plane 0)",
+      "angle_to_first_layer_deg": 9.95090335435604,
+      "offset_from_first_layer_m": -0.28879663558885715
+    },
+    {
+      "plane": 3,
+      "kind": "vertical",
+      "normal": [
+        0.4304507084550219,
+        -0.07427556595825084,
+        -0.8995528488600052
+      ],
+      "d": 2.6031016377420757,
+      "tilt_from_up_deg": 83.78886843558351,
+      "measured_area_m2": 1.5538570978028512,
+      "rms_distance_m": 0.02751454380361213,
+      "status": "not modelled (second layer of plane 1)",
+      "angle_to_first_layer_deg": 18.835205215347788,
+      "offset_from_first_layer_m": -0.0022008795463484
+    },
+    {
+      "plane": 4,
+      "kind": "floor",
+      "normal": [
+        -0.14397878533773342,
+        -0.9836753877106511,
+        -0.10794832553111351
+      ],
+      "d": 1.3805801553821426,
+      "tilt_from_up_deg": 0.0,
+      "measured_area_m2": 1.4737831906062002,
+      "rms_distance_m": 0.01725326612116161,
+      "status": "modelled",
+      "supported_area_m2": 2.0608,
+      "gap_filled_area_m2": 0.8,
+      "extent_m": [
+        5.071885768380252,
+        3.221812889296856
+      ]
+    },
+    {
+      "plane": 5,
+      "kind": "other",
+      "normal": [
+        0.41809835238947396,
+        -0.13916288289455492,
+        -0.8976789291019833
+      ],
+      "d": 2.461825099618634,
+      "tilt_from_up_deg": 80.00299219800169,
+      "measured_area_m2": 1.2463779974809095,
+      "rms_distance_m": 0.028280636620636564,
+      "status": "not modelled (neither floor nor vertical)"
+    }
+  ],
+  "angles_between_modelled_planes": [
+    {
+      "planes": [
+        0,
+        1
+      ],
+      "kinds": [
+        "vertical",
+        "vertical"
+      ],
+      "angle_deg": 84.94447926272412
+    },
+    {
+      "planes": [
+        0,
+        4
+      ],
+      "kinds": [
+        "vertical",
+        "floor"
+      ],
+      "angle_deg": 88.5658680492893
+    },
+    {
+      "planes": [
+        1,
+        4
+      ],
+      "kinds": [
+        "vertical",
+        "floor"
+      ],
+      "angle_deg": 84.57400680982842
+    }
+  ],
+  "cutaway_height_m": 1.7,
+  "floor_normal_up": [
+    -0.14397878533773342,
+    -0.9836753877106511,
+    -0.10794832553111351
+  ],
+  "floor_d": 1.3805801553821426,
+  "floor_reference": "floor plane",
+  "note": "Plane layers are an approximation of measured surface. supported = cells containing measurements; gap_filled = holes narrower than max_gap inside a supported plane. Nothing else is filled."
+}

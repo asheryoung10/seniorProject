@@ -1,0 +1,12 @@
+{
+  "recording": "/home/asheryoung/Desktop/ClassWork/SeniorProject/Exports/ninjaBoxRecording/(GOOD LIGHTING FIXED DISTANCE) November_09_2026_at_05_14_06_PM",
+  "output": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_room",
+  "steps": [],
+  "notes": [],
+  "row_check": {
+    "matches": 7113,
+    "median_abs_dv_px": 0.6258392333984375,
+    "within_1p5": 0.8743146351750316,
+    "wrong_sign": 0.012371713763531562
+  }
+}

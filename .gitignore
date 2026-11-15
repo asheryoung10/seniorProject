@@ -1,3 +1,5 @@
 .venv/
 *.swp
 *.bin
+./SLAMV2/results/
+

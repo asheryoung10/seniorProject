@@ -1,0 +1,22 @@
+{
+  "source_mesh": "/home/asheryoung/Desktop/ClassWork/SeniorProject/seniorProject/github_upload_1/results/scans/my_roomFour/final/mesh.ply",
+  "up": [
+    0.0023686828066135893,
+    -0.9988696479660838,
+    -0.04747436902027754
+  ],
+  "tolerance_m": 0.05,
+  "cell_m": 0.08,
+  "max_gap_m": 0.4,
+  "planes": [],
+  "angles_between_modelled_planes": [],
+  "cutaway_height_m": 1.7,
+  "floor_normal_up": [
+    0.0023686828066135893,
+    -0.9988696479660838,
+    -0.04747436902027754
+  ],
+  "floor_d": 0.7183308862629321,
+  "floor_reference": "lowest upward-facing surface (2nd percentile); no floor plane",
+  "note": "Plane layers are an approximation of measured surface. supported = cells containing measurements; gap_filled = holes narrower than max_gap inside a supported plane. Nothing else is filled."
+}

@@ -1,0 +1,175 @@
+{
+  "main": 0,
+  "other": 1,
+  "min_inliers": 30,
+  "min_inlier_ratio": 0.25,
+  "candidates": 250,
+  "verified": [
+    {
+      "main_frame": 486,
+      "other_frame": 1060,
+      "orb_matches": 181,
+      "inliers_ab": 72,
+      "inliers_ba": 44,
+      "cycle_rotation_deg": 0.933627832296481,
+      "cycle_translation_m": 0.050961444008427746
+    },
+    {
+      "main_frame": 502,
+      "other_frame": 1052,
+      "orb_matches": 148,
+      "inliers_ab": 62,
+      "inliers_ba": 38,
+      "cycle_rotation_deg": 1.2148361339378864,
+      "cycle_translation_m": 0.07354607937977475
+    },
+    {
+      "main_frame": 498,
+      "other_frame": 1052,
+      "orb_matches": 142,
+      "inliers_ab": 44,
+      "inliers_ba": 42,
+      "cycle_rotation_deg": 1.4089283562459824,
+      "cycle_translation_m": 0.08940433835770291
+    },
+    {
+      "main_frame": 490,
+      "other_frame": 1056,
+      "orb_matches": 142,
+      "inliers_ab": 55,
+      "inliers_ba": 53,
+      "cycle_rotation_deg": 0.8527819301840331,
+      "cycle_translation_m": 0.060887378535870895
+    },
+    {
+      "main_frame": 502,
+      "other_frame": 1048,
+      "orb_matches": 97,
+      "inliers_ab": 37,
+      "inliers_ba": 30,
+      "cycle_rotation_deg": 1.4373672977898437,
+      "cycle_translation_m": 0.08582311006173625
+    },
+    {
+      "main_frame": 478,
+      "other_frame": 1048,
+      "orb_matches": 94,
+      "inliers_ab": 41,
+      "inliers_ba": 35,
+      "cycle_rotation_deg": 1.686864936493912,
+      "cycle_translation_m": 0.09861041456903887
+    }
+  ],
+  "agreeing": 6,
+  "agreeing_pairs": [
+    {
+      "main_frame": 486,
+      "other_frame": 1060,
+      "orb_matches": 181,
+      "inliers_ab": 72,
+      "inliers_ba": 44,
+      "cycle_rotation_deg": 0.933627832296481,
+      "cycle_translation_m": 0.050961444008427746
+    },
+    {
+      "main_frame": 502,
+      "other_frame": 1052,
+      "orb_matches": 148,
+      "inliers_ab": 62,
+      "inliers_ba": 38,
+      "cycle_rotation_deg": 1.2148361339378864,
+      "cycle_translation_m": 0.07354607937977475
+    },
+    {
+      "main_frame": 498,
+      "other_frame": 1052,
+      "orb_matches": 142,
+      "inliers_ab": 44,
+      "inliers_ba": 42,
+      "cycle_rotation_deg": 1.4089283562459824,
+      "cycle_translation_m": 0.08940433835770291
+    },
+    {
+      "main_frame": 490,
+      "other_frame": 1056,
+      "orb_matches": 142,
+      "inliers_ab": 55,
+      "inliers_ba": 53,
+      "cycle_rotation_deg": 0.8527819301840331,
+      "cycle_translation_m": 0.060887378535870895
+    },
+    {
+      "main_frame": 502,
+      "other_frame": 1048,
+      "orb_matches": 97,
+      "inliers_ab": 37,
+      "inliers_ba": 30,
+      "cycle_rotation_deg": 1.4373672977898437,
+      "cycle_translation_m": 0.08582311006173625
+    },
+    {
+      "main_frame": 478,
+      "other_frame": 1048,
+      "orb_matches": 94,
+      "inliers_ab": 41,
+      "inliers_ba": 35,
+      "cycle_rotation_deg": 1.686864936493912,
+      "cycle_translation_m": 0.09861041456903887
+    }
+  ],
+  "translation_spread_m": 0.051236202592547964,
+  "rotation_spread_deg": 0.6359631397579393,
+  "joined": true,
+  "transform_other_to_main": [
+    [
+      0.9666787078026562,
+      0.051715322808216536,
+      -0.2507145812828377,
+      1.0502996841856194
+    ],
+    [
+      -0.11688683526104184,
+      0.9604960006304537,
+      -0.25255672732192774,
+      -0.7017235103693147
+    ],
+    [
+      0.2277492999410641,
+      0.273446444774377,
+      0.9345358731566215,
+      0.29991617137518717
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "loop_residuals_after": [
+    {
+      "t_m": 0.06401463764575366,
+      "r_deg": 0.44784249025450434
+    },
+    {
+      "t_m": 0.04149095614136393,
+      "r_deg": 0.2881069905425947
+    },
+    {
+      "t_m": 0.03493589991945186,
+      "r_deg": 0.7945975872342523
+    },
+    {
+      "t_m": 0.04406253567964967,
+      "r_deg": 0.7917850402515703
+    },
+    {
+      "t_m": 0.03867152717494547,
+      "r_deg": 0.2530211040331683
+    },
+    {
+      "t_m": 0.03402390017675843,
+      "r_deg": 0.49865831148884127
+    }
+  ]
+}
