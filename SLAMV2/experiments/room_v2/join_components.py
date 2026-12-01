@@ -52,11 +52,20 @@ def main():
     p.add_argument('--vo-dir', required=True, type=Path); p.add_argument('--main', type=int, default=0); p.add_argument('--other', type=int, default=1)
     p.add_argument('--step', type=int, default=6); p.add_argument('--pairs', type=int, default=120); p.add_argument('--min-inliers', type=int, default=30)
     p.add_argument('--min-inlier-ratio', type=float, default=.4, help='PnP inlier share; the two-way check and the consensus below still apply')
+    p.add_argument('--input', type=Path, help='poses CSV to start from (default VO/loop_closure/optimized_poses.csv); lets joins be chained')
+    p.add_argument('--output-name', default='joined', help='sub-folder of VO for optimized_poses.csv and report.json')
+    p.add_argument('--agree-m', type=float, default=.10, help='link transforms within this translation of the central one agree')
+    p.add_argument('--agree-deg', type=float, default=3., help='... and within this rotation')
+    p.add_argument('--partial-within', type=int, default=0,
+                   help='if links come from one moment, still join the frames within this many frames of them (0 = refuse)')
+    p.add_argument('--min-link-spread', type=int, default=0,
+                   help='agreeing links must include two whose frames in the other piece are at least this many frames apart '
+                        '(links from one moment are one view, not independent evidence)')
     a = p.parse_args()
     global MIN_INLIER_RATIO
     MIN_INLIER_RATIO = a.min_inlier_ratio
     loop_closure.pnp_between = pnp_between  # verify_loop looks the function up at call time
-    csv_path = a.vo_dir / 'loop_closure/optimized_poses.csv'
+    csv_path = a.input or a.vo_dir / 'loop_closure/optimized_poses.csv'
     _, ids0, poses0 = load_component(csv_path, a.main); _, ids1, poses1 = load_component(csv_path, a.other)
     s = open_session(a.data_root, a.calibration_dir); idx = frame_index(s)
     k0 = {int(f): keyframe(s, idx[int(f)]) for f in ids0[::a.step]}; k1 = {int(f): keyframe(s, idx[int(f)]) for f in ids1[::a.step]}
@@ -74,22 +83,32 @@ def main():
         z, info = verify_loop(k0[f0], k1[f1], s.intrinsic, min_inliers=a.min_inliers)
         if z is None: continue
         t = pose0[f0] @ z @ np.linalg.inv(pose1[f1])  # maps component `other` into component `main`
-        estimates.append(t); verified.append(dict(main_frame=f0, other_frame=f1, orb_matches=n, **info))
+        estimates.append(t); verified.append(dict(main_frame=f0, other_frame=f1, orb_matches=n, **info, z=z[:3].round(6).tolist()))
     print(f'{len(estimates)} verified of {min(a.pairs, len(scores))} candidates', flush=True)
-    report = dict(main=a.main, other=a.other, min_inliers=a.min_inliers, min_inlier_ratio=a.min_inlier_ratio, candidates=min(a.pairs, len(scores)), verified=verified)
+    report = dict(main=a.main, other=a.other, min_inliers=a.min_inliers, min_inlier_ratio=a.min_inlier_ratio, agree_m=a.agree_m, agree_deg=a.agree_deg, candidates=min(a.pairs, len(scores)), verified=verified)
     if len(estimates) < 3:
         report['joined'] = False; report['reason'] = 'fewer than 3 verified cross-component loops'
     else:
         T = np.array(estimates); centre = np.median(T[:, :3, 3], axis=0)
         # consensus: estimates whose translation and rotation agree with the median
-        best = min(range(len(T)), key=lambda i: np.linalg.norm(T[i, :3, 3] - centre))
-        agree = [i for i in range(len(T)) if np.linalg.norm(T[i, :3, 3] - T[best, :3, 3]) < .10 and rotation_angle(T[i, :3, :3].T @ T[best, :3, :3]) < 3]
+        best = min(range(len(T)), key=lambda i: np.linalg.norm(T[i, :3, 3] - centre) + .02 * sum(rotation_angle(T[i, :3, :3].T @ T[j, :3, :3]) for j in range(len(T))) / len(T))
+        agree = [i for i in range(len(T)) if np.linalg.norm(T[i, :3, 3] - T[best, :3, 3]) < a.agree_m and rotation_angle(T[i, :3, :3].T @ T[best, :3, :3]) < a.agree_deg]
         spread_t = [float(np.linalg.norm(T[i, :3, 3] - T[best, :3, 3])) for i in agree]
         spread_r = [rotation_angle(T[i, :3, :3].T @ T[best, :3, :3]) for i in agree]
         report.update(agreeing=len(agree), agreeing_pairs=[verified[i] for i in agree], translation_spread_m=float(np.median(spread_t)), rotation_spread_deg=float(np.median(spread_r)))
+        spread = int(np.ptp([verified[i]['other_frame'] for i in agree])) if agree else 0
+        report['agreeing_other_frame_spread'] = spread
         if len(agree) < 3 or len(agree) < .5 * len(T):
             report['joined'] = False; report['reason'] = 'verified loops disagree on the transform'
+        elif spread < a.min_link_spread and not a.partial_within:
+            report['joined'] = False; report['reason'] = f'agreeing loops all come from one moment ({spread} frames apart < {a.min_link_spread})'
         else:
+            # links from one moment anchor only nearby frames: farther frames of that piece may have drifted
+            near = None
+            if spread < a.min_link_spread:
+                links_at = np.array([verified[i]['other_frame'] for i in agree])
+                near = lambda f: np.min(np.abs(links_at - f)) <= a.partial_within
+                report['partial'] = f'only frames within {a.partial_within} of the link frames ({links_at.min()}-{links_at.max()}) joined'
             # average the agreeing transforms (rotation via SVD of the summed matrices)
             u, _, vt = np.linalg.svd(T[agree, :3, :3].sum(0)); R = u @ vt
             if np.linalg.det(R) < 0: u[:, -1] *= -1; R = u @ vt
@@ -97,16 +116,16 @@ def main():
             report.update(joined=True, transform_other_to_main=joint.tolist())
             # residual of each agreeing loop after applying the averaged transform
             report['loop_residuals_after'] = [dict(t_m=float(np.linalg.norm(T[i, :3, 3] - joint[:3, 3])), r_deg=rotation_angle(T[i, :3, :3].T @ R)) for i in agree]
-            out = a.vo_dir / 'joined'; out.mkdir(exist_ok=True)
+            out = a.vo_dir / a.output_name; out.mkdir(exist_ok=True)
             rows = list(csv.DictReader(open(csv_path))); names = ['r00', 'r01', 'r02', 't0', 'r10', 'r11', 'r12', 't1', 'r20', 'r21', 'r22', 't2']
             for r in rows:
-                if int(r['component']) == a.other:
+                if int(r['component']) == a.other and (near is None or near(int(r['source_frame_id']))):
                     m = np.eye(4); m[:3] = np.array([float(r[k]) for k in names]).reshape(3, 4); m = joint @ m
                     r.update({k: f'{v:.6f}' for k, v in zip(names, m[:3].ravel())}); r['component'] = str(a.main)
             with open(out / 'optimized_poses.csv', 'w', newline='') as stream:
                 w = csv.DictWriter(stream, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
-    (a.vo_dir / 'joined').mkdir(exist_ok=True)
-    (a.vo_dir / 'joined/report.json').write_text(json.dumps(report, indent=2) + '\n')
+    (a.vo_dir / a.output_name).mkdir(exist_ok=True)
+    (a.vo_dir / a.output_name / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({k: v for k, v in report.items() if k not in ('verified', 'agreeing_pairs')}, indent=1))
 
 

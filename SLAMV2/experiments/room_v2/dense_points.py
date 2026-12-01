@@ -18,9 +18,10 @@ def main():
     p.add_argument('--surface-dir', required=True, type=Path, help='folder with poses.txt and frame_ids.txt')
     p.add_argument('--output', required=True, type=Path); p.add_argument('--step', type=int, default=2); p.add_argument('--stride', type=int, default=2)
     p.add_argument('--voxel', type=float, default=.012); p.add_argument('--min-frames', type=int, default=3); p.add_argument('--max-depth', type=float, default=4.5)
+    p.add_argument('--matcher', default='E', choices=sorted(MATCHERS))
     a = p.parse_args()
     poses = load_surface(a.surface_dir); s = open_session(a.data_root, a.calibration_dir); idx = frame_index(s)
-    st = Stereo(s, a.calibration_dir, max_depth=a.max_depth, num_disp=112, **MATCHERS['E']); k = s.intrinsic; clahe = cv2.createCLAHE(2., (8, 8))
+    st = Stereo(s, a.calibration_dir, max_depth=a.max_depth, num_disp=112, **MATCHERS[a.matcher]); k = s.intrinsic; clahe = cv2.createCLAHE(2., (8, 8))
     v, u = np.mgrid[0:400:a.stride, 0:640:a.stride]
     keys, grey, frame_no = [], [], []
     for n, f in enumerate(sorted(poses)[::a.step]):
@@ -38,7 +39,7 @@ def main():
     pts = (cells[keep] + .5) * a.voxel; g = np.clip(mean_grey[keep] / 255 * 1.4, 0, 1)
     cloud = o3d.geometry.PointCloud(o3d.utility.Vector3dVector(pts)); cloud.colors = o3d.utility.Vector3dVector(np.repeat(g[:, None], 3, 1))
     a.output.parent.mkdir(parents=True, exist_ok=True); o3d.io.write_point_cloud(str(a.output), cloud)
-    info = dict(points=int(keep.sum()), cells_seen_once_or_more=int(len(cells)), voxel_m=a.voxel, min_frames=a.min_frames, frames_used=int(frame_no.max() + 1), stride_px=a.stride)
+    info = dict(points=int(keep.sum()), matcher=a.matcher, cells_seen_once_or_more=int(len(cells)), voxel_m=a.voxel, min_frames=a.min_frames, frames_used=int(frame_no.max() + 1), stride_px=a.stride)
     a.output.with_suffix('.json').write_text(json.dumps(info, indent=2) + '\n'); print(info)
 
 

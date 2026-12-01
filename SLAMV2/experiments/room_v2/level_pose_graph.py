@@ -110,7 +110,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument('--vo-dir', required=True, type=Path, help='VO run with segment_NNN/ and loop_closure/loops.json')
     p.add_argument('--initial', required=True, type=Path, help='optimized_poses.csv to start from (e.g. the joined one)')
-    p.add_argument('--join-report', type=Path, help='join_components.py report.json whose agreeing pairs become edges')
+    p.add_argument('--join-report', type=Path, nargs='*', default=[], help='join_components.py report.json file(s) whose agreeing pairs become edges')
     p.add_argument('--recording', required=True, type=Path); p.add_argument('--output', required=True, type=Path)
     p.add_argument('--component', type=int, default=0); p.add_argument('--keyframe-step', type=int, default=2)
     p.add_argument('--tilt-sigma-deg', type=float, default=1.5)
@@ -152,11 +152,16 @@ def main():
         fa, fb = l['frame_a'], l['frame_b']
         if fa in g.poses and fb in g.poses:
             g.add_edge(fa, fb, np.vstack([np.array(l['z']), [0, 0, 0, 1]]), .02, .05, 'loop', robust=True); used += 1
-    if a.join_report:
-        rep = json.loads(a.join_report.read_text())
+    for jr in a.join_report:
+        rep = json.loads(jr.read_text())
         for pair in rep.get('agreeing_pairs', []):
-            fa, fb = nearest(pair['main_frame']), nearest(pair['other_frame'])
-            g.add_edge(fa, fb, relative(start[fa], start[fb]), .02, .05, 'join', robust=True)
+            fa0, fb0 = pair['main_frame'], pair['other_frame']; fa, fb = nearest(fa0), nearest(fb0)
+            if 'z' in pair and fa0 in start and fb0 in start:  # the link's own measurement, moved to the nearest keyframes
+                z = np.vstack([np.array(pair['z']), [0, 0, 0, 1]])
+                rel = relative(start[fa], start[fa0]) @ z @ relative(start[fb0], start[fb])
+            else:
+                rel = relative(start[fa], start[fb])
+            g.add_edge(fa, fb, rel, .02, .05, 'join', robust=True)
     if a.height_planes:
         hp = json.loads(a.height_planes.read_text()); keys = np.array(sorted(g.poses))
         for r in hp['planes']:

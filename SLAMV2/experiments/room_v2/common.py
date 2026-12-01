@@ -6,7 +6,8 @@ import cv2
 import numpy as np
 
 PROJECT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(PROJECT / 'src'))
+SRC = next((d for d in [PROJECT / 'src', *sorted(PROJECT.glob('*src'))] if (d / 'export_session.py').is_file()), PROJECT / 'src')  # 'src' or a renamed copy such as 'SLAM.v2.src'
+sys.path.insert(0, str(SRC))
 
 from export_session import ExportPlaybackSession  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
