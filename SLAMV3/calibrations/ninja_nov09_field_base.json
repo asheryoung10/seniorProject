@@ -1,0 +1,188 @@
+{
+  "source": "/Users/kyuwonhwang/Downloads/rectify.py",
+  "recording_root": "/Users/kyuwonhwang/Downloads/ninjaBoxRecording/(AROUND THE ROOM) November_09_2026_at_04_56_48_PM/stereo_export",
+  "status": "scene_refined_extrinsics_plus_empirical_disparity_bias_field_not_independently_validated",
+  "input_image_state": "raw",
+  "units": "meters",
+  "expected_baseline_m": 0.1,
+  "refined_from": "/Users/kyuwonhwang/Downloads/Capstone Project Data/SLAM/results/bedroom_scan_20261109/scene_calibration/stereo_calibration.json",
+  "refined_at": "2026-11-10T20:45:40+00:00",
+  "roi_left": [
+    58,
+    0,
+    582,
+    338
+  ],
+  "roi_right": [
+    71,
+    0,
+    569,
+    314
+  ],
+  "rectified_right_shift_field": "right_shift_field.npy",
+  "offset_note": "Shift of rectified-right content (px) by rectified-left position: constant from known box edges, smooth x/y variation from cross-view depth agreement in the room recording. Empirical patch, not a lens model.",
+  "ignored": "rectified_right_shift_field (per-pixel offset map) is not used by SLAMV3; the constant offset is",
+  "note": "Lens models (K, D) and camera spacing from the 9 Nov Ninja Box field calibration. Use as the base for keep-lens checkerboard calibration; its rotation is outdated for the Dec rig.",
+  "format": "slamv3_stereo_calibration_v1",
+  "name": "ninja_nov09_field_base",
+  "image_size": [
+    640,
+    400
+  ],
+  "K_left": [
+    [
+      535.36938072,
+      0.0,
+      355.40622091
+    ],
+    [
+      0.0,
+      536.53025111,
+      205.86207886
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "D_left": [
+    [
+      -0.34711682,
+      0.15329214,
+      -0.00367549,
+      -0.01073926,
+      -0.18104952
+    ]
+  ],
+  "K_right": [
+    [
+      530.3184002,
+      0.0,
+      331.80636407
+    ],
+    [
+      0.0,
+      530.36520213,
+      212.15825565
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "D_right": [
+    [
+      -0.349255,
+      0.30565206,
+      -0.00532387,
+      -0.01521311,
+      -0.38702665
+    ]
+  ],
+  "R_right_from_left": [
+    [
+      0.9999965265528413,
+      -0.0005492409046846476,
+      0.0025779589628039316
+    ],
+    [
+      0.0005918181296063485,
+      0.9998629592023534,
+      -0.016544265345084186
+    ],
+    [
+      -0.0025685188905123094,
+      0.016545733552117765,
+      0.9998598110089103
+    ]
+  ],
+  "T_right_from_left_m": [
+    [
+      0.10383735090013267
+    ],
+    [
+      0.0025449865215767266
+    ],
+    [
+      -0.018522046986322406
+    ]
+  ],
+  "rectification_alpha": 0.4,
+  "R_rect_left": [
+    [
+      0.9846362476699669,
+      0.020672979476860105,
+      -0.1733899872944129
+    ],
+    [
+      -0.022104778626221278,
+      0.9997356165578715,
+      -0.006330540856705059
+    ],
+    [
+      0.17321327471153328,
+      0.010066027280013807,
+      0.9848328977844439
+    ]
+  ],
+  "R_rect_right": [
+    [
+      0.9841744805474416,
+      0.024121481973109656,
+      -0.1755526870959094
+    ],
+    [
+      -0.022670117408303946,
+      0.9996902640558734,
+      0.010268482292527258
+    ],
+    [
+      0.17574600312913816,
+      -0.006126178198451103,
+      0.9844164831639166
+    ]
+  ],
+  "P_rect_left": [
+    [
+      534.9449613720651,
+      0.0,
+      559.4835929870605,
+      0.0
+    ],
+    [
+      0.0,
+      534.9449613720651,
+      141.10901260375977,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "P_rect_right": [
+    [
+      534.9449613720651,
+      0.0,
+      559.4835929870605,
+      56.44046738069369
+    ],
+    [
+      0.0,
+      534.9449613720651,
+      141.10901260375977,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ]
+  ],
+  "rectified_right_shift_px": 7.4
+}
