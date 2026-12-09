@@ -1,0 +1,19 @@
+// Let the recorder's service account mount removable or detachable media.
+// The application independently limits candidates to USB/hot-pluggable media
+// and excludes MMC and NVMe device trees.
+polkit.addRule(function(action, subject) {
+    var mountActions = [
+        "org.freedesktop.udisks2.filesystem-mount",
+        "org.freedesktop.udisks2.filesystem-mount-other-seat",
+        "org.freedesktop.udisks2.filesystem-mount-system"
+    ];
+    var removable = action.lookup("drive-removable") === "true";
+    var detachable = action.lookup("drive-detachable") === "true";
+    var interfaceName = action.lookup("drive-connection-interface");
+    var externalInterface = interfaceName === "usb" || interfaceName === "thunderbolt";
+
+    if (subject.user === "team" && mountActions.indexOf(action.id) >= 0
+            && (removable || detachable || externalInterface)) {
+        return polkit.Result.YES;
+    }
+});
