@@ -22,7 +22,7 @@ For the report's wiring diagram, confirm the actual power and ground pins, suppl
 
 ## Camera trigger and clocking
 
-The manufacturer binary in `~/Desktop/seniorProject/Capture/ov9281_libcamera/ov9281_trigger` enables or disables external trigger on the selected control bus. The sibling `source.c` is the reference register-write reconstruction. The Python recorder starts both sensor streams, programs the same shutter and gain, waits for matching sensor metadata, arms external trigger on both cameras, and checks for unsolicited frames. Then each GPIO pulse is paired with one CSI frame from each sensor. Sensor timestamps provide a frame-start skew check. A shared optical transition or electrical measurement can establish physical shutter overlap.
+The manufacturer binary in `ov9281_libcamera/ov9281_trigger` at the project root enables or disables external trigger on the selected control bus. The sibling `source.c` is the reference register-write reconstruction. The Python recorder starts both sensor streams, programs the same shutter and gain, waits for matching sensor metadata, arms external trigger on both cameras, and checks for unsolicited frames. Then each GPIO pulse is paired with one CSI frame from each sensor. Sensor timestamps provide a frame-start skew check. A shared optical transition or electrical measurement can establish physical shutter overlap.
 
 The camera spacing used for metric stereo is **101.6 mm**. The camera calibration captures native-resolution grayscale views, estimates the lens and relative camera geometry, and saves rectification and depth parameters. See [offline SLAM and data formats](README.offline-slam.md).
 

@@ -1,14 +1,14 @@
 [Unit]
 Description=Stereo and IMU recorder
-RequiresMountsFor=/home/team/Desktop/codexWork
+RequiresMountsFor=@PROJECT_DIR@
 After=systemd-udev-trigger.service capture-gui.service
 Conflicts=capture-gui.service
 
 [Service]
 Type=exec
 User=team
-WorkingDirectory=/home/team/Desktop/codexWork
-ExecStart=/home/team/Desktop/codexWork/python/run.sh
+WorkingDirectory=@PROJECT_DIR@
+ExecStart=@PROJECT_DIR@/run.sh
 Environment=PYTHONUNBUFFERED=1
 Restart=on-failure
 RestartSec=3s

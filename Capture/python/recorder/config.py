@@ -6,8 +6,7 @@ from .exposure import MAX_EXPOSURE_US, MIN_EXPOSURE_US
 from .imu_calibration import ImuCalibration
 
 PROJECT = Path(__file__).resolve().parents[1]
-DESKTOP = PROJECT.parent.parent
-DEFAULT_TRIGGER = DESKTOP / "seniorProject/Capture/ov9281_libcamera/ov9281_trigger"
+DEFAULT_TRIGGER = PROJECT.parent / "ov9281_trigger"
 PREVIEW_STREAM_SIZE = (320, 200)
 THUMBNAIL = (144, 90)
 THUMB_BYTES = THUMBNAIL[0] * THUMBNAIL[1]

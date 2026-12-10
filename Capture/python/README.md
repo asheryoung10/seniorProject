@@ -2,13 +2,13 @@
 
 See the [offline SLAM data format guide](README.offline-slam.md) for parsing captures and the [Raspberry Pi wiring guide](README.wiring.md) for the report.
 
-Run this from the `codexWork` directory to open the GUI on the SPI panel.
+Run this from the project root to open the GUI on the SPI panel.
 
 ```sh
 ./python/run.sh
 ```
 
-The launcher uses `python/.venv` if present, otherwise the existing senior project Capture environment, then the system interpreter. You can also run it by absolute path from any directory. Command-line options pass through to the app.
+The launcher uses `python/.venv` if present, otherwise the system interpreter. Set `RECORDER_PYTHON` to use a different interpreter. You can also run it by absolute path from any directory. Command-line options pass through to the app.
 
 To recreate the environment on Raspberry Pi OS, enter the `python/` directory, install the system camera bindings and the GPIO, SPI, I²C and serial packages, then use the system interpreter for the virtual environment.
 
@@ -19,11 +19,11 @@ sudo apt install python3-venv python3-picamera2 python3-lgpio python3-rpi-lgpio 
 PY=.venv/bin/python
 ```
 
-The app defaults to the manufacturer executable in the sibling Desktop project. Pass `--trigger-bin /path/to/ov9281_trigger` for a different installation. The user running the app needs access to the two CSI cameras, the GPIO chip, SPI0, I²C buses 1, 10 and 11, and the USB serial port. Run `rpicam-hello --list-cameras` on the Pi to verify both sensors appear. The Desktop rig uses the `ov9281,cam0` and `ov9281,cam1` overlays plus SPI and I²C on the header. The wiring and evidence are in [agents.md](../agents.md).
+The app defaults to `ov9281_libcamera/ov9281_trigger` inside this project. Pass `--trigger-bin /path/to/ov9281_trigger` when the executable is stored elsewhere. The user running the app needs access to the two CSI cameras, the GPIO chip, SPI0, I²C buses 1, 10 and 11, and the USB serial port. Run `rpicam-hello --list-cameras` on the Pi to verify both sensors appear. The Desktop rig uses the `ov9281,cam0` and `ov9281,cam1` overlays plus SPI and I²C on the header. The wiring and evidence are in [agents.md](../agents.md).
 
 ## Start automatically on this Pi
 
-Exit any manually started recorder, then run the installer once from `~/Desktop/codexWork`.
+Exit any manually started recorder, then run the installer once from this project's root. It renders the systemd unit with this installation's path, so the project may be moved before installation.
 
 ```sh
 ./python/install-service.sh
@@ -81,7 +81,7 @@ Open **Extras → Depth mode → Start** after saving a compatible calibration. 
 
 ## Hardware tests
 
-Close the GUI before running these commands so each test can open its devices. Run them from `python/` and set `PY` to `.venv/bin/python` or `"$HOME/Desktop/seniorProject/Capture/.venv/bin/python"`.
+Close the GUI before running these commands so each test can open its devices. Run them from `python/` and set `PY` to `.venv/bin/python` or another Python interpreter with the required packages.
 
 ```sh
 "$PY" -m tests.stereo --pairs 120 --output /tmp/stereo-test.bin
