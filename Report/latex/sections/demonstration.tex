@@ -1,35 +1,55 @@
-The end-to-end demonstration connects portable data collection on the Raspberry Pi 5 rig to offline reconstruction in the SLAMV3 workbench. A sample dataset (\texttt{2026-12-07\_10-03-56.456}) was recorded along an outdoor campus walkway at a nominal 30~Hz stereo trigger rate with simultaneous 40~Hz MPU-6050 DMP orientation logging, paired with a checkerboard calibration (\texttt{2026-12-09\_19-46-41.182}) capturing the 101.6~mm stereo baseline.
+The end-to-end demonstration connects portable data collection on the Raspberry Pi 5 rig to offline reconstruction in the SLAMV3 workbench. A closed-loop indoor laboratory dataset (\texttt{2026-12-07\_16-25-22.130}) was recorded at a nominal 30~Hz stereo trigger rate with simultaneous 40~Hz MPU-6050 DMP orientation logging, paired with a checkerboard calibration (\texttt{2026-12-07\_16-04-00.042\_board}) measured from the same stereo rig.
 
 \begin{table}[t]
     \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
     \caption{Measured End-to-End Capture and Offline SLAMV3 Results}
     \label{tab:demo-results}
     \begin{tabular}{@{}ll@{}}
         \toprule
         Metric & Measured Value \\
         \midrule
-        Recording duration & 27.00~s \\
-        Synchronized stereo pairs & 809 (29.93~fps, 0 dropped) \\
-        IMU quaternion samples & 1,081 ($\sim$40~Hz, 0 overflows) \\
-        Max frame-start skew & 30~$\mu$s \\
-        Dataset storage footprint & 790.1~MB \\
-        Calibration stereo RMS & 0.36~px (10.16~cm baseline) \\
-        Rectified row error & 0.45~px median ($97.5\% < 1.5$~px) \\
-        Host load / SLAM runtime & 1.29~s / 84.60~s \\
-        Posed frames & 809 / 809 (1 map piece, 0 loops) \\
-        Estimated path length & 49.06~m \\
-        Dense point cloud size & 4,389,172 points (1~cm voxels) \\
+        Recording duration & 140.6~s \\
+        Synchronized stereo pairs & 4,204 (29.9~fps, 1 gap) \\
+        IMU quaternion samples & 5,633 ($\sim$40~Hz, 0 overflows) \\
+        Max frame-start skew & 40~$\mu$s \\
+        Raw stereo stream size & 4.30~GB (\texttt{stereo.bin}) \\
+        Calibration baseline / focal & 9.9~cm / $f_x = 555.1$~px \\
+        Rectified row error & 0.18~px median \\
+        Initial visual odometry & 4,189 posed (2 segments, 337 inliers) \\
+        Loop closure / reloc. & 133 loops kept, 8 relocalized \\
+        Final trajectory & 4,197 / 4,204 frames (42.1~m) \\
+        Dense point cloud size & 26,038,088 points \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Table~\ref{tab:demo-results} summarizes the measured acquisition and processing metrics. The recorder sustained 29.93~fps across all 809 stereo pairs with zero dropped frames, zero IMU first-in, first-out (FIFO) overflows, and a maximum camera frame-start skew of 30~$\mu$s inside the 2~ms synchronization threshold. On the host workstation, automated rectification verification over 16 sampled pairs (17,747 mutual SIFT matches) measured a median vertical epipolar mismatch of 0.45~px, confirming accurate alignment between the capture stream and the external calibration.
+Table~\ref{tab:demo-results} summarizes the measured acquisition and processing metrics. The recorder sustained 29.9~fps across 4,204 stereo pairs with only a single transient capture gap, zero IMU first-in, first-out (FIFO) overflows across 5,633 inertial samples, and a maximum camera frame-start skew of 40~$\mu$s inside the 2~ms synchronization threshold. Calibration validation confirmed a 9.9~cm stereo baseline and a median vertical epipolar row mismatch of 0.18~px, ensuring accurate geometric alignment before tracking.
 
-\begin{figure}[t]
+\begin{figure*}[t]
     \centering
-    \includegraphics[width=\linewidth]{figures/slam_reconstruction.png}
-    \caption{Reconstructed trajectory and dense point cloud from the 27~s outdoor demonstration run. Left shows the top-down $X$--$Z$ projection with the continuous 809-frame path (blue start to red end), and right shows an oblique view of the 4.39-million-point cloud colored by elevation and grayscale intensity.}
-    \label{fig:slam-reconstruction}
-\end{figure}
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{figures/slam_loop_before.png}\\
+        {\footnotesize (a) Initial visual odometry (two disconnected segments)}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.31\textheight,keepaspectratio]{figures/slam_loop_after.png}\\
+        {\footnotesize (b) Merged map piece~0 after pose-graph optimization}
+    \end{minipage}
+    \caption{Trajectory alignment before and after loop closure on the 140.6~s indoor loop dataset. After an early capture gap splits odometry into orange and green segments (a), 133 verified loops (pink links) and eight relocalization constraints merge both segments into a continuous 4,197-frame trajectory (b).}
+    \label{fig:slam-loop-comparison}
+\end{figure*}
 
-Visual odometry successfully posed all 809 frames in a single continuous segment along the 49.06~m path without tracking loss, and dense SGBM fusion generated a 4,389,172-point cloud after multi-view agreement filtering and 1~cm voxel averaging (Fig.~\ref{fig:slam-reconstruction}). Because this run followed a non-looping walkway without an external motion-capture ground-truth system, trajectory accuracy is evaluated qualitatively alongside internal consistency checks (sub-pixel epipolar alignment, frame continuity, and multi-view depth agreement) rather than absolute ground-truth error. Alongside dataset validation, bench inspection of the populated UPS PCB verified component placement, test points (\texttt{VBUS1}, \texttt{VOUT1}, \texttt{GND1}), and power-path regulation topology for untethered Pi operation.
+During visual odometry, the transient capture gap split tracking into two separate coordinate segments (4,189 initially posed frames with a median of 337 PnP inliers per frame), shown in orange and green in Fig.~\ref{fig:slam-loop-comparison}(a). Loop closure and relocalization identified and verified 133 loop constraints alongside eight relocalization edges, merging both segments into a single 4,197-frame continuous trajectory (99.8\% of captured frames) spanning a 42.1~m closed path in Fig.~\ref{fig:slam-loop-comparison}(b).
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.84\textwidth]{figures/slam_results_point_cloud.png}
+    \caption{Interactive 3D reconstruction results (Step~5) from the 42.1~m indoor laboratory run, rendering 26,038,088 grayscale-textured SGBM points together with the optimized camera trajectory and active camera frustum overlay.}
+    \label{fig:slam-results-cloud}
+\end{figure*}
+
+Dense half-resolution SGBM fusion over the optimized trajectory generated a 26,038,088-point cloud preserving laboratory benches, equipment racks, seating, and room walls (Fig.~\ref{fig:slam-results-cloud}). Because this demonstration lacked an external motion-capture ground-truth system, trajectory accuracy is evaluated through internal geometric consistency checks (0.18~px median epipolar alignment, closed-loop overlap across 133 verified loops, and multi-view depth agreement) rather than absolute ground-truth position error. Alongside dataset validation, bench inspection of the populated UPS PCB verified component placement, test points (\texttt{VBUS1}, \texttt{VOUT1}, and \texttt{GND1}), and power-path regulation topology for untethered Raspberry Pi operation.

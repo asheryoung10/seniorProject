@@ -21,7 +21,7 @@ During early to mid Summer, the project transitions into dataset collection and 
 
 Sensor calibration is performed in mid Summer and is critical for system accuracy. This stage involves computing both intrinsic camera parameters and extrinsic relationships between sensors. The deliverable is a fully calibrated sensor suite, and validation is performed by measuring reprojection error and consistency across multiple views.
 
-In parallel, a data pipeline is developed to support efficient recording, storage, and synchronization of sensor streams. This pipeline forms the backbone of the system’s data handling architecture. The deliverable is an end-to-end logging system that ensures no data loss during capture and maintains consistent formatting across modalities.
+In parallel, a data pipeline is developed to support efficient recording, storage, and synchronization of sensor streams. This pipeline forms the backbone of the system's data handling architecture. The deliverable is an end-to-end logging system that ensures no data loss during capture and maintains consistent formatting across modalities.
 
 A particularly critical milestone occurs in late Summer with time synchronization. This step ensures that all sensor streams are properly aligned in time, which is essential for accurate SLAM performance. The deliverable is a verified timestamp alignment system, and testing focuses on quantifying synchronization error across sensors. This is considered a high-risk component due to its direct impact on downstream tracking accuracy.
 

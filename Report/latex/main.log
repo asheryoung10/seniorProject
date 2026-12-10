@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  9 DEC 2026 23:19
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.9)  10 DEC 2026 00:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -488,163 +488,194 @@ File: figures/cadBreakdown.png Graphic file (type png)
 <use figures/cadBreakdown.png>
 Package pdftex.def Info: figures/cadBreakdown.png  used on input line 22.
 (pdftex.def)             Requested size: 252.0pt x 241.58723pt.
-<figures/holdingInRealLife.png, id=103, 1359.0775pt x 570.13pt>
-File: figures/holdingInRealLife.png Graphic file (type png)
-<use figures/holdingInRealLife.png>
-Package pdftex.def Info: figures/holdingInRealLife.png  used on input line 31.
-(pdftex.def)             Requested size: 252.0pt x 105.70728pt.
-[3 <./figures/components.jpeg> <./figures/cadBreakdown.png> <./figures/holdingI
-nRealLife.png>]
-<figures/controlMenu.png, id=118, 901.3675pt x 1202.4925pt>
-File: figures/controlMenu.png Graphic file (type png)
-<use figures/controlMenu.png>
-Package pdftex.def Info: figures/controlMenu.png  used on input line 42.
-(pdftex.def)             Requested size: 93.89679pt x 125.26544pt.
-<figures/viewFinderMode.png, id=119, 756.8275pt x 853.1875pt>
-File: figures/viewFinderMode.png Graphic file (type png)
-<use figures/viewFinderMode.png>
-Package pdftex.def Info: figures/viewFinderMode.png  used on input line 47.
-(pdftex.def)             Requested size: 111.11719pt x 125.26474pt.
-<figures/joystickPreviewMode.png, id=120, 897.3525pt x 1208.515pt>
-File: figures/joystickPreviewMode.png Graphic file (type png)
-<use figures/joystickPreviewMode.png>
-Package pdftex.def Info: figures/joystickPreviewMode.png  used on input line 52
-.
-(pdftex.def)             Requested size: 93.013pt x 125.26584pt.
-<figures/pongMode.png, id=121, 945.5325pt x 1282.7925pt>
-File: figures/pongMode.png Graphic file (type png)
-<use figures/pongMode.png>
-Package pdftex.def Info: figures/pongMode.png  used on input line 60.
-(pdftex.def)             Requested size: 92.33693pt x 125.27238pt.
-<figures/snakeMode.png, id=122, 1009.7725pt x 1188.44pt>
-File: figures/snakeMode.png Graphic file (type png)
-<use figures/snakeMode.png>
-Package pdftex.def Info: figures/snakeMode.png  used on input line 65.
-(pdftex.def)             Requested size: 106.43755pt x 125.27043pt.
-<figures/ups_schematic.png, id=125, 2006.49625pt x 1340.00626pt>
+<figures/capture_ui_workflow.jpeg, id=103, 323.7696pt x 182.1204pt>
+File: figures/capture_ui_workflow.jpeg Graphic file (type jpg)
+<use figures/capture_ui_workflow.jpeg>
+Package pdftex.def Info: figures/capture_ui_workflow.jpeg  used on input line 3
+3.
+(pdftex.def)             Requested size: 443.76031pt x 249.62848pt.
+[3 <./figures/components.jpeg> <./figures/cadBreakdown.png>]
+<figures/ups_schematic.png, id=119, 2006.49625pt x 1340.00626pt>
 File: figures/ups_schematic.png Graphic file (type png)
 <use figures/ups_schematic.png>
-Package pdftex.def Info: figures/ups_schematic.png  used on input line 79.
+Package pdftex.def Info: figures/ups_schematic.png  used on input line 44.
 (pdftex.def)             Requested size: 416.8454pt x 278.38348pt.
-<figures/ups_front_copper.png, id=126, 2006.49625pt x 1160.335pt>
+<figures/ups_front_copper.png, id=120, 2006.49625pt x 1160.335pt>
 File: figures/ups_front_copper.png Graphic file (type png)
 <use figures/ups_front_copper.png>
-Package pdftex.def Info: figures/ups_front_copper.png  used on input line 94.
+Package pdftex.def Info: figures/ups_front_copper.png  used on input line 59.
 (pdftex.def)             Requested size: 258.0pt x 149.18454pt.
-<figures/ups_back_copper.png, id=127, 2006.49625pt x 1160.335pt>
+<figures/ups_back_copper.png, id=121, 2006.49625pt x 1160.335pt>
 File: figures/ups_back_copper.png Graphic file (type png)
 <use figures/ups_back_copper.png>
-Package pdftex.def Info: figures/ups_back_copper.png  used on input line 96.
+Package pdftex.def Info: figures/ups_back_copper.png  used on input line 61.
 (pdftex.def)             Requested size: 258.0pt x 149.18454pt.
-<figures/ups_board.png, id=128, 1118.1775pt x 2006.49625pt>
+<figures/ups_board.png, id=122, 1118.1775pt x 2006.49625pt>
 File: figures/ups_board.png Graphic file (type png)
 <use figures/ups_board.png>
-Package pdftex.def Info: figures/ups_board.png  used on input line 101.
+Package pdftex.def Info: figures/ups_board.png  used on input line 66.
 (pdftex.def)             Requested size: 170.28094pt x 305.55394pt.
 )
-Underfull \hbox (badness 10000) in paragraph at lines 110--47
+Underfull \hbox (badness 10000) in paragraph at lines 75--47
 []\OT1/ptm/m/n/11 Completed cap-ture ses-sions are writ-ten to
  []
 
 
-Underfull \hbox (badness 5862) in paragraph at lines 110--47
+Underfull \hbox (badness 5862) in paragraph at lines 75--47
 \OT1/pcr/m/n/11 stereo.bin\OT1/ptm/m/n/11 , and \OT1/pcr/m/n/11 quaternion.csv\
 OT1/ptm/m/n/11 , and can
  []
 
 
-Underfull \hbox (badness 1377) in paragraph at lines 110--47
+Underfull \hbox (badness 1377) in paragraph at lines 75--47
 \OT1/ptm/m/n/11 be copied onto ex-ter-nal USB drives di-rectly from
  []
 
 
-Underfull \hbox (badness 7203) in paragraph at lines 110--47
+Underfull \hbox (badness 7203) in paragraph at lines 75--47
 \OT1/ptm/m/n/11 and cal-i-bra-tion di-rec-tory with-out mod-i-fy-ing raw
  []
 
 
-Underfull \hbox (badness 6332) in paragraph at lines 110--47
+Underfull \hbox (badness 6332) in paragraph at lines 75--47
 \OT1/ptm/m/n/11 a times-tamped \OT1/pcr/m/n/11 slamOutput/ \OT1/ptm/m/n/11 sub-
 di-rec-tory. This
  []
 
-(./sections/slam_algorithm.tex
-<figures/slam_gui_recording.png, id=130, 903.375pt x 542.025pt>
-File: figures/slam_gui_recording.png Graphic file (type png)
-<use figures/slam_gui_recording.png>
-Package pdftex.def Info: figures/slam_gui_recording.png  used on input line 5.
-(pdftex.def)             Requested size: 412.80157pt x 247.68866pt.
+(./sections/slam_algorithm.tex [4 <./figures/capture_ui_workflow.jpeg>]
+<figures/slam_gui_recording_step.png, id=128, 1693.32625pt x 947.54pt>
+File: figures/slam_gui_recording_step.png Graphic file (type png)
+<use figures/slam_gui_recording_step.png>
+Package pdftex.def Info: figures/slam_gui_recording_step.png  used on input lin
+e 7.
+(pdftex.def)             Requested size: 252.84283pt x 141.47424pt.
+<figures/slam_gui_calibration_step.png, id=129, 1713.40125pt x 1043.9pt>
+File: figures/slam_gui_calibration_step.png Graphic file (type png)
+<use figures/slam_gui_calibration_step.png>
+Package pdftex.def Info: figures/slam_gui_calibration_step.png  used on input l
+ine 12.
+(pdftex.def)             Requested size: 252.84283pt x 154.0456pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 14--15
-[]\OT1/ptm/m/n/11 Camera ge-om-e-try is loaded from Cap-ture
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+[]\OT1/ptm/m/n/11 Camera ge-om-e-try is loaded from saved
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 14--15
-\OT1/pcr/m/n/11 stereo_intrinsics_v1 \OT1/ptm/m/n/11 di-rec-to-ries
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\OT1/pcr/m/n/11 stereo_intrinsics_v1 \OT1/ptm/m/n/11 or JSON cal-i-bra-tion
  []
 
 
-Underfull \hbox (badness 2564) in paragraph at lines 14--15
-\OT1/ptm/m/n/11 (\OT1/pcr/m/n/11 intrinsics.json\OT1/ptm/m/n/11 ) or legacy JSO
-N cal-i-bra-tion
- []
-
-
-Underfull \hbox (badness 7362) in paragraph at lines 14--15
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
 \OT1/ptm/m/n/11 files con-tain-ing pin-hole in-trin-sics ($\OML/cmm/m/it/10.95 
-K$\OT1/ptm/m/n/11 ), five-term
+K$\OT1/ptm/m/n/11 ), five-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 14--15
-\OT1/ptm/m/n/11 and rec-ti-fi-ca-tion pro-jec-tions ($\OML/cmm/m/it/10.95 R[]; 
-P[]$\OT1/ptm/m/n/11 ). Us-ing
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\OT1/ptm/m/n/11 term dis-tor-tion co-ef-fi-cients ($\OML/cmm/m/it/10.95 D$\OT1/
+ptm/m/n/11 ), rel-a-tive stereo
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 14--15
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\OT1/ptm/m/n/11 pose ($\OML/cmm/m/it/10.95 R; T$\OT1/ptm/m/n/11 ), and rec-ti-f
+i-ca-tion pro-jec-tions
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
+\OT1/ptm/m/n/11 ($\OML/cmm/m/it/10.95 R[]; P[]$\OT1/ptm/m/n/11 ), as shown in F
+ig. []6[](b). Us-ing
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 23--24
 \OT1/pcr/m/n/11 cv2.initUndistortRectifyMap\OT1/ptm/m/n/11 , the rec-ti-fier
  []
 
 
-Underfull \hbox (badness 1946) in paragraph at lines 14--15
+Underfull \hbox (badness 1946) in paragraph at lines 23--24
 \OT1/ptm/m/n/11 pass. Be-fore vi-sual odom-e-try starts, an au-to-mated
  []
 
-[4]
-Underfull \hbox (badness 2343) in paragraph at lines 22--23
+<figures/slam_features_unfiltered.png, id=132, 1716.4125pt x 1045.9075pt>
+File: figures/slam_features_unfiltered.png Graphic file (type png)
+<use figures/slam_features_unfiltered.png>
+Package pdftex.def Info: figures/slam_features_unfiltered.png  used on input li
+ne 33.
+(pdftex.def)             Requested size: 252.84283pt x 154.07053pt.
+<figures/slam_features_filtered.png, id=133, 1713.40125pt x 1045.9075pt>
+File: figures/slam_features_filtered.png Graphic file (type png)
+<use figures/slam_features_filtered.png>
+Package pdftex.def Info: figures/slam_features_filtered.png  used on input line
+ 38.
+(pdftex.def)             Requested size: 252.84283pt x 154.34183pt.
+[5 <./figures/ups_schematic.png>]
+Underfull \hbox (badness 2343) in paragraph at lines 47--48
 \OT1/ptm/m/n/11 front end at-tempts to bridge from older buffered
  []
 
-[5 <./figures/controlMenu.png> <./figures/viewFinderMode.png> <./figures/joysti
-ckPreviewMode.png> <./figures/pongMode.png> <./figures/snakeMode.png>]
-Underfull \hbox (badness 5260) in paragraph at lines 32--33
+<figures/slam_gui_run_step.png, id=142, 1716.4125pt x 1042.89626pt>
+File: figures/slam_gui_run_step.png Graphic file (type png)
+<use figures/slam_gui_run_step.png>
+Package pdftex.def Info: figures/slam_gui_run_step.png  used on input line 55.
+(pdftex.def)             Requested size: 412.80157pt x 250.80943pt.
+
+Underfull \hbox (badness 5260) in paragraph at lines 64--65
 \OT1/pcr/m/n/11 trajectory.csv\OT1/ptm/m/n/11 , Tech-ni-cal Uni-ver-sity of Mu-
 
  []
 
-)
-Underfull \hbox (badness 3838) in paragraph at lines 34--50
+[6 <./figures/ups_front_copper.png> <./figures/ups_back_copper.png> <./figures/
+ups_board.png>])
+Underfull \hbox (badness 3838) in paragraph at lines 66--50
 \OT1/ptm/m/n/11 hor-i-zon-tal mo-tion, \OT1/pcr/m/n/11 Space\OT1/ptm/m/n/11 /\O
 T1/pcr/m/n/11 Shift \OT1/ptm/m/n/11 ver-ti-cal mo-tion,
  []
 
 (./sections/demonstration.tex
-<figures/slam_reconstruction.png, id=151, 1537.745pt x 622.325pt>
-File: figures/slam_reconstruction.png Graphic file (type png)
-<use figures/slam_reconstruction.png>
-Package pdftex.def Info: figures/slam_reconstruction.png  used on input line 30
-.
-(pdftex.def)             Requested size: 252.0pt x 101.97649pt.
-) [6 <./figures/ups_schematic.png>]
-Underfull \vbox (badness 7595) has occurred while \output is active []
+Underfull \hbox (badness 2318) in paragraph at lines 1--2
+\OT1/ptm/m/n/11 lab-o-ra-tory dataset (\OT1/pcr/m/n/11 2026-12-07_16-25-22.130\
+OT1/ptm/m/n/11 )
+ []
 
 
-(./sections/ethics.tex) [7 <./figures/ups_front_copper.png> <./figures/ups_back
-_copper.png> <./figures/ups_board.png>] (./sections/conclusion.tex) (./main.bbl
-) [8 <./figures/slam_gui_recording.png (PNG copy)> <./figures/slam_reconstructi
-on.png (PNG copy)>] (./main.aux)
+Underfull \hbox (badness 2277) in paragraph at lines 1--2
+\OT1/ptm/m/n/11 was recorded at a nom-i-nal 30 Hz stereo trig-ger
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+<figures/slam_loop_before.png, id=155, 1013.7875pt x 676.5275pt>
+File: figures/slam_loop_before.png Graphic file (type png)
+<use figures/slam_loop_before.png>
+Package pdftex.def Info: figures/slam_loop_before.png  used on input line 34.
+(pdftex.def)             Requested size: 252.84296pt x 168.72885pt.
+<figures/slam_loop_after.png, id=156, 1025.8325pt x 676.5275pt>
+File: figures/slam_loop_after.png Graphic file (type png)
+<use figures/slam_loop_after.png>
+Package pdftex.def Info: figures/slam_loop_after.png  used on input line 39.
+(pdftex.def)             Requested size: 252.84167pt x 166.74684pt.
+ [7 <./figures/slam_gui_recording_step.png> <./figures/slam_gui_calibration_ste
+p.png> <./figures/slam_features_unfiltered.png> <./figures/slam_features_filter
+ed.png>]
+<figures/slam_results_point_cloud.png, id=169, 1444.39626pt x 908.39375pt>
+File: figures/slam_results_point_cloud.png Graphic file (type png)
+<use figures/slam_results_point_cloud.png>
+Package pdftex.def Info: figures/slam_results_point_cloud.png  used on input li
+ne 50.
+(pdftex.def)             Requested size: 433.43811pt x 272.58954pt.
+)
+(./sections/ethics.tex) [8 <./figures/slam_gui_run_step.png>]
+(./sections/conclusion.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [9 <./figures/slam_loop_before.png> <./figures/slam_loop_after.png> <./figures
+/slam_results_point_cloud.png>] (./main.bbl) [10
+
+] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-03-20>
@@ -653,29 +684,30 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 3E9DDE49460DCCC738687C0497E11B83;3159.
  ) 
 Here is how much of TeX's memory you used:
- 10883 strings out of 467363
- 171981 string characters out of 5419001
- 590359 words of memory out of 6000000
- 39766 multiletter control sequences out of 15000+600000
+ 10895 strings out of 467363
+ 172671 string characters out of 5419001
+ 590947 words of memory out of 6000000
+ 39774 multiletter control sequences out of 15000+600000
  668521 words of font info for 123 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,9n,79p,1153b,443s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,9n,79p,1153b,470s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></us
-r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share
-/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texliv
-e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-
-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fon
-ts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/typ
-e1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
-ic/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier
-/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></u
-sr/share/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texli
-ve/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/f
-onts/type1/urw/times/utmri8a.pfb>
-Output written on main.pdf (8 pages, 10113379 bytes).
+r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/share
+/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/share/texliv
+e/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type
+1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/type1/publ
+ic/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsf
+onts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a
+.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/shar
+e/texlive/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texlive/texmf-dist/fonts/ty
+pe1/urw/times/utmri8a.pfb>
+Output written on main.pdf (10 pages, 15805954 bytes).
 PDF statistics:
- 247 PDF objects out of 1000 (max. 8388607)
- 184 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
- 215 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 270 PDF objects out of 1000 (max. 8388607)
+ 200 compressed objects within 2 object streams
+ 43 named destinations out of 1000 (max. 500000)
+ 220 words of extra memory for PDF output out of 10000 (max. 10000000)
 

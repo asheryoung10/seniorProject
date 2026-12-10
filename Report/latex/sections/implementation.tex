@@ -24,53 +24,18 @@ Inertial sensing uses an MPU-6050 module connected to I$^2$C bus 1 (BCM2/BCM3, a
     \label{fig:capture-cad}
 \end{figure}
 
-As illustrated in Fig.~\ref{fig:capture-cad} and Fig.~\ref{fig:capture-assembled}, the custom 3D-printed enclosure maintains rigid stereo camera alignment while exposing ventilation slots, status ports, the front display, and the rear control stick. To prevent Python Global Interpreter Lock contention during recording, the on-device software splits the graphical user interface (GUI), stereo capture worker, IMU capture worker, and universal serial bus (USB) export worker across separate operating system (OS) processes, exchanging only downsampled previews over shared memory.
+As illustrated in Fig.~\ref{fig:capture-cad}, the custom 3D-printed enclosure maintains rigid stereo camera alignment while exposing ventilation slots, status ports, the front display, and the rear control stick. To prevent Python Global Interpreter Lock contention during recording, the on-device software splits the graphical user interface (GUI), stereo capture worker, IMU capture worker, and universal serial bus (USB) export worker across separate operating system (OS) processes, exchanging only downsampled previews over shared memory.
 
-\begin{figure}[t]
-    \centering
-    \includegraphics[width=\linewidth]{figures/holdingInRealLife.png}
-    \caption{Assembled handheld data-collection unit showing the side profile with the rear joystick (left) and the front camera apertures with cooling vents (right).}
-    \label{fig:capture-assembled}
-\end{figure}
-
-Local operator control is provided by a 320$\times$240 ST7789V serial peripheral interface (SPI) display (SPI0 with GPIO control lines BCM5, BCM18, BCM25, and BCM27) paired with a three-axis analog joystick. Because the Raspberry Pi lacks built-in analog-to-digital conversion (ADC), an Arduino reads the joystick potentiometers and button state and streams serialized coordinates over USB at 9600~baud. As shown in Fig.~\ref{fig:capture-interface-gallery}, the embedded menu provides recording start/stop controls, live viewfinder and joystick diagnostics, IMU orientation previews, USB drive export, on-device checkerboard intrinsics calibration, and two lightweight joystick games (Pong and Snake) used to verify display and input responsiveness. During active recording, live camera and IMU preview pages can be disabled to eliminate display overhead and preserve capture throughput.
+Local operator control is provided by a 320$\times$240 ST7789V serial peripheral interface (SPI) display (SPI0 with GPIO control lines BCM5, BCM18, BCM25, and BCM27) paired with a three-axis analog joystick. Because the Raspberry Pi lacks built-in analog-to-digital conversion (ADC), an Arduino reads the joystick potentiometers and button state and streams serialized coordinates over USB at 9600~baud. As shown in Fig.~\ref{fig:capture-ui-workflow}, the on-device workflow spans a live stereo viewfinder showing trigger and IMU rates, active recording controls, a stereo checkerboard detection screen, a saved-recordings browser, and verified USB external-drive transfer. During active recording, live preview updates are throttled cleanly so capture throughput remains unaffected.
 
 \begin{figure*}[t]
     \centering
-    \begin{minipage}[t]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/controlMenu.png}\\
-        {\footnotesize (a) Main control menu}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/viewFinderMode.png}\\
-        {\footnotesize (b) Stereo-camera preview}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/joystickPreviewMode.png}\\
-        {\footnotesize (c) Joystick preview}
-    \end{minipage}
-
-    \vspace{0.4em}
-
-    \begin{minipage}[t]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/pongMode.png}\\
-        {\footnotesize (d) Pong mode}
-    \end{minipage}\hspace{0.04\textwidth}
-    \begin{minipage}[t]{0.31\textwidth}
-        \centering
-        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/snakeMode.png}\\
-        {\footnotesize (e) Snake mode}
-    \end{minipage}
-    \caption{On-device SPI display interface supporting standalone dataset recording, sensor previews, and joystick validation.}
-    \label{fig:capture-interface-gallery}
+    \includegraphics[width=0.86\textwidth]{figures/capture_ui_workflow.jpeg}
+    \caption{On-device SPI display workflow guiding the operator from live stereo viewfinder and exposure setup (Step~1) through triggered recording (Step~2), stereo checkerboard corner verification (Step~3), local session browsing (Step~4), and external USB drive export (Step~5).}
+    \label{fig:capture-ui-workflow}
 \end{figure*}
 
 \subsection{Power-Supply PCB}
-\label{sec:raspups}
 
 We designed, laid out, fabricated, and populated a custom two-layer uninterruptible power supply (UPS) PCB (Fig.~\ref{fig:ups-hardware}) to keep the Raspberry Pi 5, stereo cameras, and NVMe drive powered across external adapter disconnects during mobile capture. Figure~\ref{fig:ups-schematic} presents the top-level power architecture, where the USB Type-C adapter path and three-cell 18650 lithium-ion pack (3S1P, 12.6~V full charge) converge onto a shared \texttt{SYSTEM} rail so the recorder sees uninterrupted power regardless of which source is active.
 
