@@ -1,0 +1,61 @@
+ere is the latex feedback for you to fix.
+
+-Ken
+
+
+
+=== Grading report ===
+
+1. LaTeX quotes (`` ''): 0.5 / 0.5
+2. Non-breaking space before refs: 1.0 / 1.0
+3. Figures & tables (caption placement, labels, references): 0.0 / 0.5
+4. ASCII-only text: 0.0 / 0.5
+5. Citation usage: 0.5 / 0.5
+6. Bib title capitalization: 0.0 / 0.5
+7. Bib author names as in Document: 1.0 / 1.0
+8. Other factors: 0.5 / 0.5
+
+Total (LaTeX Usage - half the grade): 3.5 / 5.0
+
+--- Issues ---
+
+The title in the .bib file must be capitalized exactly as it appears in the paper pdf.  You do this by entering it correctly capitalized, and then puting the title in double curly braces.
+i.e.  title   = {{ORB-SLAM: a Versatile and Accurate Monocular SLAM System}},
+
+Make sure the author names in the .bib file also appear exactly as in the .pdf (middle names, initials, etc.).  You appear to have the diacritical marks correct. :)
+
+  Figure/table label `fig:UPS_Top_Level.png' is never referenced : implementation.tex
+  Figure/table label `fig:capture-interface-gallery' is never referenced : implementation.tex
+  Figure/table label `fig:capture-assembled' is never referenced : implementation.tex
+  Figure/table label `fig:capture-cad' is never referenced : implementation.tex
+  Figure/table label `fig:capture-components' is never referenced : implementation.tex
+  Non-ASCII character U+2019 at position 8196 (line 86) : implementation.tex
+  Non-ASCII character U+2019 at position 9399 (line 87) : implementation.tex
+  Non-ASCII character U+2014 at position 565 (line 1) : integration.tex
+  Non-ASCII character U+2014 at position 613 (line 1) : integration.tex
+  Figure/table label `fig:python_stereo_viewer' is never referenced : slam_algorithm.tex
+  Non-ASCII character U+D300 at position 1886 (line 13) : slam_algorithm.tex
+  Non-ASCII character U+C6D0 at position 1887 (line 13) : slam_algorithm.tex
+  Non-ASCII character U+C758 at position 1888 (line 13) : slam_algorithm.tex
+  Non-ASCII character U+BD80 at position 1892 (line 13) : slam_algorithm.tex
+  Non-ASCII character U+BD84 at position 1893 (line 13) : slam_algorithm.tex
+  Non-ASCII character U+B124 at position 4282 (line 30) : slam_algorithm.tex
+  Non-ASCII character U+BD80 at position 4286 (line 30) : slam_algorithm.tex
+  Non-ASCII character U+BD84 at position 4287 (line 30) : slam_algorithm.tex
+  Non-ASCII character U+2019 at position 4857 (line 34) : slam_algorithm.tex
+  Non-ASCII character U+2019 at position 6152 (line 41) : slam_algorithm.tex
+  Non-ASCII character U+2019 at position 9022 (line 52) : slam_algorithm.tex
+  Non-ASCII character U+2019 at position 3688 (line 24) : tasks.tex
+
+=== end ===
+
+
+Hi,
+
+Overall, very solid writing. I have attached a rubric with feedback and a PDF of your paper with comments. With what you have now, it looks really good, and I think one thing to keep in mind when adding those last parts is to keep it concise. There are some sections in this paper that feel like reading a manual. I think it has a lot of good technical information, but if you think some is not strictly pertinent, take some out. There were a couple of sections I struggled to get through because they felt like really big walls of text.
+
+If I'm being super nitpicky, I might take a few more pictures with a consistent background on your device to make it look a little more professional, but other than that and a couple of small figures, everything looks pretty good.
+
+Thanks,
+
+-Will

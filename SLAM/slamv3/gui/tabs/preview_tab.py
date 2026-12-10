@@ -3,11 +3,11 @@ from __future__ import annotations
 
 import cv2
 import numpy as np
-from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QLabel, QSplitter, QVBoxLayout, QWidget
 from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QCheckBox, QHBoxLayout, QSplitter, QVBoxLayout, QWidget
 
 from ..state import AppState
-from ..widgets import FrameBar, ImageView, StepHeader, Timeline
+from ..widgets import ElidedLabel, FrameBar, ImageView, StepHeader, Timeline
 
 
 def epipolar_lines(image: np.ndarray, spacing: int = 25) -> np.ndarray:
@@ -21,27 +21,26 @@ class PreviewTab(QWidget):
     def __init__(self, state: AppState):
         super().__init__()
         self.state = state
-        self.header = StepHeader('1 · Recording', 'Step through the stereo pairs held in memory. Tick "Rectified" to see them '
-                                 'undistorted and row-aligned with the selected calibration: after a good calibration the same '
-                                 'point lies on the same row in both images (check with the horizontal lines).')
-        self.rectified = QCheckBox('Rectified (selected calibration)')
-        self.lines = QCheckBox('Horizontal guide lines')
-        self.info = QLabel('No recording loaded.')
+        self.header = StepHeader('1 · Recording', 'Step through stereo pairs; tick Rectified to verify row alignment and check the IMU timeline.')
+        self.rectified = QCheckBox('Rectified')
+        self.lines = QCheckBox('Guide lines')
+        self.info = ElidedLabel('No recording loaded.')
         self.left, self.right = ImageView('Left camera'), ImageView('Right camera')
         self.bar = FrameBar()
         self.timeline = Timeline(lanes=[('Stereo', (90, 170, 255)), ('Gaps', (255, 90, 90)), ('IMU', (255, 180, 60))])
-        self.timeline.setMinimumHeight(150)
+        self.timeline.setMinimumHeight(105)
 
-        top = QHBoxLayout()
+        top = QHBoxLayout(); top.setContentsMargins(0, 0, 0, 0); top.setSpacing(8)
         for w in (self.rectified, self.lines):
             top.addWidget(w)
-        top.addStretch(1); top.addWidget(self.info)
-        images = QHBoxLayout(); images.addWidget(self.left); images.addWidget(self.right)
-        upper = QWidget(); ul = QVBoxLayout(upper); ul.setContentsMargins(0, 0, 0, 0)
+        top.addWidget(self.info, 1)
+        images = QHBoxLayout(); images.setSpacing(6); images.addWidget(self.left); images.addWidget(self.right)
+        upper = QWidget(); ul = QVBoxLayout(upper); ul.setContentsMargins(0, 0, 0, 0); ul.setSpacing(4)
         ul.addLayout(top); ul.addLayout(images, 1); ul.addWidget(self.bar)
         split = QSplitter(Qt.Vertical); split.addWidget(upper); split.addWidget(self.timeline)
-        split.setStretchFactor(0, 4); split.setStretchFactor(1, 1)
-        lay = QVBoxLayout(self); lay.addWidget(self.header); lay.addWidget(split, 1)
+        split.setStretchFactor(0, 3); split.setStretchFactor(1, 1)
+        lay = QVBoxLayout(self); lay.setContentsMargins(6, 6, 6, 6); lay.setSpacing(4)
+        lay.addWidget(self.header); lay.addWidget(split, 1)
 
         self.rectified.toggled.connect(self.show_frame)
         self.lines.toggled.connect(self.show_frame)

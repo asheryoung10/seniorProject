@@ -1,0 +1,34 @@
+The offline mapping software, implemented as a modular Python package (\texttt{slamv3}), executes stereo SLAM on a host computer independently of the handheld recorder. Running offline provides abundant memory and compute, guarantees repeatable evaluation when tuning parameters, and keeps raw sensor logs intact. Figure~\ref{fig:slam-workbench} shows the desktop graphical workbench, where users select an exported calibration and recording directory before inspecting rectification, tuning features, running SLAM, and exploring 3D outputs.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.80\textwidth]{figures/slam_gui_recording.png}
+    \caption{SLAMV3 desktop workbench showing the collapsible calibration and recording selectors (left), rectified stereo views with horizontal epipolar guide lines (top right), and synchronized IMU Euler angles along the recording timeline (bottom right).}
+    \label{fig:slam-workbench}
+\end{figure*}
+
+\subsection{Input Loading, Calibration, and Rectification}
+
+The data loader ingests raw \texttt{stereo.bin} captures (\texttt{R16} or \texttt{R8} pixel layouts) and legacy PNG exports alongside optional \texttt{quaternion.csv} IMU streams and \texttt{session.json} manifests. Each stereo observation is stamped using the midpoint of the left and right camera sensor frame-start times, and captures exceeding 1.5~GB are memory-mapped directly from disk to keep host memory usage bounded on portable laptops.
+
+Camera geometry is loaded from Capture \texttt{stereo\_intrinsics\_v1} directories (\texttt{intrinsics.json}) or legacy JSON calibration files containing pinhole intrinsics ($K$), five-term distortion coefficients ($D$), relative stereo pose ($R, T$), and rectification projections ($R_{\mathrm{rect}}, P_{\mathrm{rect}}$). Using \texttt{cv2.initUndistortRectifyMap}, the rectifier precomputes remap tables that remove lens distortion and align corresponding epipolar rows in a single pass. Before visual odometry starts, an automated quality check matches mutual scale-invariant feature transform (SIFT) descriptors across sampled rectified pairs and verifies that median vertical row error satisfies $|\Delta v| \le 1.2$~px with at least 60\% of matches within 1.5~px.
+
+\subsection{Feature Extraction and Visual Odometry}
+
+Visual odometry tracks Shi--Tomasi corners detected in the rectified left image. Optional contrast-limited adaptive histogram equalization (CLAHE), Gaussian smoothing, and uniform grid bucketing improve corner distribution across uneven lighting. To suppress sensor noise amplified on plain walls or ceilings, two absolute texture filters reject candidates below a minimum corner eigenvalue threshold or a minimum local raw-image standard deviation.
+
+Depth is obtained by matching left corners into the rectified right image using forward--backward pyramidal Kanade--Lucas--Tomasi (KLT) optical flow. Correspondences passing the reverse-tracking threshold and vertical row tolerance ($\le 1.5$~px) are triangulated via the rectified projection matrices and filtered by depth bounds ($0.15$--$6.0$~m) and reprojection error ($\le 1.5$~px). Across consecutive frames, 3D landmarks from recent reference keyframes are tracked into the new left image with KLT, and relative camera motion is estimated using perspective-n-point (PnP) inside random sample consensus (RANSAC) followed by Levenberg--Marquardt refinement \cite{mur2017orbslam2}. Accepted frames require at least 20 inliers and a 40\% inlier ratio.
+
+When immediate frame-to-frame tracking fails, the front end attempts to bridge from older buffered keyframes and then falls back to projecting local map points under a constant-velocity prior matched via oriented FAST and rotated BRIEF (ORB) descriptors. Unrecoverable gaps terminate the current odometry segment, and subsequent frames with sufficient stereo landmarks initialize a new local segment.
+
+\subsection{Loop Closure and Pose-Graph Optimization}
+
+To eliminate accumulated drift and merge disconnected tracking segments, keyframes sampled at regular intervals generate $32\times 20$ contrast-normalized thumbnails and 3,000-point ORB stereo frames. Earlier keyframes separated by at least 8~s and exceeding a cosine similarity threshold form loop candidates. Each candidate is verified geometrically through bidirectional PnP between the two keyframes; only loops whose forward and reverse transforms agree within 10~cm and $3^\circ$ with at least 30 inliers are accepted.
+
+Verified loop and relocalization edges are added alongside odometry edges into an Open3D sparse Levenberg--Marquardt pose graph \cite{campos2021orbslam3}. Connected segments are first brought into a shared coordinate frame via breadth-first edge traversal. After optimization, non-odometry edges exceeding residual thresholds are pruned and the graph is re-optimized. Connected keyframes form numbered map pieces, with map piece~0 denoting the largest connected trajectory.
+
+\subsection{Dense Reconstruction, Outputs, and Visualization}
+
+For every posed frame in map piece~0, half-resolution stereo semi-global block matching (SGBM) computes disparity maps with left--right consistency verification and depth-jump edge removal. Valid pixels are back-projected into world coordinates and retained only when neighboring posed frames agree within the disparity tolerance. Accepted points are averaged within 1~cm cubic voxels to suppress redundant samples and exported as grayscale-textured binary polygon file format (PLY) point clouds (\texttt{point\_cloud.ply}), accompanied by \texttt{trajectory.csv}, Technical University of Munich (TUM)-format poses (\texttt{trajectory\_tum.txt}), \texttt{loops.csv}, \texttt{calibration.json}, and \texttt{run.json}.
+
+In the PySide6 desktop GUI and standalone OpenGL viewer, users can inspect the reconstructed point cloud and camera trajectory using either orbit controls or Minecraft-style first-person fly navigation (\texttt{W/A/S/D} horizontal motion, \texttt{Space}/\texttt{Shift} vertical motion, mouse look, and scroll-wheel speed scaling), as well as render the point cloud directly from any trajectory pose to verify pixel-level alignment with the rectified camera image.

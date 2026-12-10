@@ -1,0 +1,31 @@
+The architecture of this system is designed as a multi-layered pipeline, integrating high-performance hardware components with sophisticated software algorithms. It is structured into three primary layers such as the hardware data acquisition layer, the data processing and synchronization layer, and the core SLAM pipeline. These layers work in tandem to transform raw visual and inertial signals into a comprehensive 3D spatial map and precise motion trajectory.
+
+\subsection{Hardware Layer}
+The hardware foundation is optimized for portability and computational efficiency, ensuring that high-speed sensor data can be processed on the edge without significant latency.
+\begin{itemize}
+    \item \texttt{Central processing unit (Raspberry Pi 5}: Serving as the core computational hub, the Raspberry Pi 5 provides the necessary CPU cycles and memory bandwidth to execute complex SLAM algorithms in real time. Its improved architecture allows for the simultaneous handling of dual camera streams and high frequency IMU data.
+    \item \texttt{Visual sensors}: Two high resolution cameras are connected directly to the Raspberry Pi 5 via dedicated CSI (Camera Serial Interface) ports. This direct MIPI connection minimizes latency compared to USB interfaces and allows the system to perceive depth through a fixed baseline, mimicking human binocular vision.
+    \item \texttt{Inertial sensor}: The IMU acts as the machine's vestibular system, providing continuous measurements of angular velocity and linear acceleration via the I2C protocol. This data is vital for maintaining tracking stability during rapid movements where visual features might become blurred.
+\end{itemize}
+\subsection{Data processing \& synchronization layer}
+Before being ingested by the SLAM engine, raw data must be refined and perfectly aligned to ensure geometric accuracy.
+\begin{itemize}
+    \item \texttt{Stereo rectification and calibration}: The raw images from both lenses are processed to correct for intrinsic lens distortions. They are then mathematically aligned to a common image plane (rectified), ensuring that depth calculation through disparity matching is accurate and efficient.
+    \item \texttt{Hardware Level time synchronization}: A critical feature of this architecture is the microsecond level synchronization between the camera shutter and the IMU data packets. By time stamping the inertial data at the exact moment the visual frame is captured, the system eliminates the temporal drift that often causes errors in 3D reconstruction during high-speed motion.
+\end{itemize}
+
+\subsection{SLAM pipeline: OBS-SLAM3}
+The synchronized data stream is fed into the ORB-SLAM3 engine, which operates using three primary parallel threads to maintain a consistent and accurate map.
+\begin{itemize}
+    \item \texttt{Tracking thread}: For every incoming frame, this thread extracts ORB features and matches them with previous frames. By fusing these visual landmarks with the high-frequency IMU data, the system estimates the 3D pose and position of the device in real time with high robustness against motion blur.
+    \item \texttt{Local mapping thread}: This thread is responsible for expanding the map. It adds new key frames and 3D points while performing local bundle adjustment to optimize the geometry of the surrounding environment, ensuring that the local map remains consistent and noise free.
+    \item \texttt{Loop closing \& map merging thread}: This thread continuously searches for previously visited locations. Upon detecting a loop, it calculates and applies a global correction to eliminate accumulated drift errors. It also manages the merging of separate map fragments if tracking was previously lost and then regained, resulting in a single, seamless 3D reconstruction.
+\end{itemize}
+
+\subsection{Output \& visualization}
+The final processed data is converted into human-readable formats for analysis and interaction.
+\begin{itemize}
+    \item \texttt{Colorized point cloud generation}: The system outputs a dense 3D point cloud where each point contains both spatial coordinates ($X, Y, Z$) and RGB color data. This creates a realistic digital twin of the scanned environment.
+    \item \texttt{Trajectory visualization}: Utilizing the Pangolin library, the device's exact motion path is rendered as a 3D line (Trajectory Map). This allows users to visualize exactly how the sensor moved through the space and verify the coverage of the mapping operation.
+\end{itemize}
+

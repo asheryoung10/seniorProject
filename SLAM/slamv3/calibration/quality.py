@@ -1,4 +1,4 @@
-"""Checks of a calibration on real images: do rectified rows line up, and how big are the board squares in 3D."""
+"""Rectification quality check on real stereo frames."""
 from __future__ import annotations
 
 from typing import Sequence
@@ -10,7 +10,7 @@ from .model import Rectifier, StereoCalibration
 
 
 def mutual_sift_matches(left: np.ndarray, right: np.ndarray, ratio: float = 0.75) -> tuple[np.ndarray, np.ndarray]:
-    """Mutual nearest-neighbour SIFT matches with a ratio test (on CLAHE images). Calibration-time matcher only."""
+    """Mutual nearest-neighbour SIFT matches with a ratio test (on CLAHE images)."""
     clahe = cv2.createCLAHE(3.0, (8, 8))
     sift = cv2.SIFT_create(3000, contrastThreshold=0.01)
     ka, da = sift.detectAndCompute(clahe.apply(left), None)
@@ -44,34 +44,3 @@ def row_check(calibration: StereoCalibration, recording, frames: Sequence[int] |
                within_1p5=float(np.mean(np.abs(dv) < 1.5)), wrong_sign=float(np.mean(np.sign(du) == np.sign(calibration.focal_baseline))))
     out['ok'] = bool(out['median_abs_dv_px'] <= 1.2 and out['within_1p5'] >= 0.6)
     return out
-
-
-def board_squares(calibration: StereoCalibration, views: Sequence, rows_cols: tuple[int, int], offset_px: float | None = None) -> np.ndarray:
-    """Per view: (median 3D edge of a square in m, median depth in m), triangulated from the rectified corners with the
-    right image shifted by `offset_px` (default: the calibration's own offset)."""
-    c = calibration
-    offset = c.right_shift_px if offset_px is None else offset_px
-    f, cx, cy, tx = c.P_rect_left[0, 0], c.P_rect_left[0, 2], c.P_rect_left[1, 2], c.P_rect_right[0, 3]
-    rows, cols = rows_cols
-    out = []
-    for left, right in views:
-        rl = cv2.undistortPoints(left.reshape(-1, 1, 2), c.K_left, c.D_left, R=c.R_rect_left, P=c.P_rect_left).reshape(-1, 2)
-        rr = cv2.undistortPoints(right.reshape(-1, 1, 2), c.K_right, c.D_right, R=c.R_rect_right, P=c.P_rect_right).reshape(-1, 2)
-        with np.errstate(divide='ignore', invalid='ignore'):
-            z = tx / (rr[:, 0] + offset - rl[:, 0])
-        p = np.c_[(rl[:, 0] - cx) * z / f, (rl[:, 1] - cy) * z / f, z].reshape(rows, cols, 3)
-        edges = np.r_[np.linalg.norm(np.diff(p, axis=0), axis=2).ravel(), np.linalg.norm(np.diff(p, axis=1), axis=2).ravel()]
-        out.append((np.median(edges), np.median(z)))
-    return np.array(out, float)
-
-
-def solve_offset(calibration: StereoCalibration, views: Sequence, rows_cols: tuple[int, int], square_m: float) -> float:
-    """Disparity offset (px) that makes the median board square measure `square_m` (bisection)."""
-    lo, hi = -40.0, 40.0
-    for _ in range(60):
-        mid = (lo + hi) / 2
-        s = board_squares(calibration, views, rows_cols, mid)[:, 0]
-        s = s[np.isfinite(s) & (s > 0)]
-        size = np.median(s) if len(s) else np.inf
-        lo, hi = (mid, hi) if size > square_m else (lo, mid)
-    return (lo + hi) / 2

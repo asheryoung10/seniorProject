@@ -1,13 +1,8 @@
-"""Stereo calibration: one JSON file per rig set-up, and the rectification it defines.
+"""Stereo calibration loading and rectification.
 
-File format: the SLAM.v2 `stereo_calibration.json` keys (so old calibrations load unchanged), plus "format".
-
-  K_left, D_left, K_right, D_right   lens models of the raw images (OpenCV pinhole + 5 distortion terms)
-  R_right_from_left, T_right_from_left_m   X_right = R X_left + T (metres)
-  R_rect_*, P_rect_*                 rectification (computed with cv2.stereoRectify, alpha = rectification_alpha)
-  rectified_right_shift_px           constant disparity offset: the rectified right image is moved by this many pixels
-                                     along rows, so u_left - u_right is the true disparity (sets the depth scale)
-  rectified_right_row_fit            optional [a, b, c]: v_left - v_right = a + b*(u-W/2)/(W/2) + c*(v-H/2)/(H/2)
+Supports:
+  1. Capture's `stereo_intrinsics_v1` (`<calibration>/intrinsics.json`)
+  2. `slamv3_stereo_calibration_v1` and SLAM.v2 `stereo_calibration.json`
 
 The rectified left camera is the SLAM reference camera: poses and depth are expressed in it.
 """
@@ -21,11 +16,91 @@ import cv2
 import numpy as np
 
 FORMAT = 'slamv3_stereo_calibration_v1'
+CAPTURE_FORMAT = 'stereo_intrinsics_v1'
 
 
 def _arr(value, shape=None) -> np.ndarray:
     a = np.asarray(value, float)
     return a.reshape(shape) if shape is not None else a
+
+
+@dataclass
+class CalibrationSource:
+    """A calibration discovered on disk, described from its JSON header."""
+    path: Path
+    name: str
+    kind: str
+    image_size: tuple[int, int] | None = None
+    baseline_m: float | None = None
+    camera_indices: tuple[int, int] | None = None
+    rms_px: float | None = None
+
+
+def _resolve_calibration_file(path: Path) -> Path:
+    path = Path(path)
+    if path.is_dir():
+        if (path / 'intrinsics.json').is_file():
+            return path / 'intrinsics.json'
+        if (path / 'stereo_calibration.json').is_file():
+            return path / 'stereo_calibration.json'
+    return path
+
+
+def describe_calibration(path: Path) -> CalibrationSource | None:
+    """Return a CalibrationSource for a folder or JSON file, or None if not a stereo calibration."""
+    path = Path(path)
+    target = _resolve_calibration_file(path)
+    if not target.is_file() or target.suffix.lower() != '.json':
+        return None
+    try:
+        d = json.loads(target.read_text())
+    except (OSError, ValueError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    if d.get('format') == CAPTURE_FORMAT or ('left' in d and 'right' in d and 'stereo' in d):
+        try:
+            left, right, stereo = d['left'], d['right'], d['stereo']
+            size = (int(d['image_size'][0]), int(d['image_size'][1]))
+            baseline = float(stereo.get('baseline_m') or np.linalg.norm(stereo['translation_left_to_right_m']))
+            cam_idx = (int(left['camera_index']), int(right['camera_index'])) if 'camera_index' in left and 'camera_index' in right else None
+            rms = stereo.get('reprojection_rms_px')
+            name = path.name if path.is_dir() else (target.parent.name if target.name == 'intrinsics.json' else target.stem)
+            return CalibrationSource(target, name, CAPTURE_FORMAT, size, baseline, cam_idx, float(rms) if rms is not None else None)
+        except (KeyError, TypeError, ValueError):
+            return None
+    if all(k in d for k in ('K_left', 'D_left', 'K_right', 'D_right', 'R_right_from_left', 'T_right_from_left_m', 'image_size')):
+        try:
+            size = (int(d['image_size'][0]), int(d['image_size'][1]))
+            baseline = float(np.linalg.norm(_arr(d['T_right_from_left_m']).ravel()))
+            name = path.name if path.is_dir() else (target.parent.name if target.name == 'stereo_calibration.json' else d.get('name', target.stem))
+            return CalibrationSource(target, name, d.get('format', 'slamv3'), size, baseline)
+        except (KeyError, TypeError, ValueError):
+            return None
+    return None
+
+
+def discover_calibrations(root: Path) -> list[CalibrationSource]:
+    """Find calibrations inside `root` (subfolders with intrinsics.json / stereo_calibration.json, or .json files)."""
+    root = Path(root).expanduser()
+    if not root.is_dir():
+        return []
+    direct = describe_calibration(root)
+    if direct is not None:
+        return [direct]
+    found: list[CalibrationSource] = []
+    try:
+        entries = sorted(root.iterdir(), key=lambda p: p.name, reverse=True)
+    except OSError:
+        return []
+    for entry in entries:
+        if entry.name.startswith('.'):
+            continue
+        if entry.is_dir() or entry.suffix.lower() == '.json':
+            src = describe_calibration(entry)
+            if src is not None:
+                found.append(src)
+    return found
 
 
 @dataclass
@@ -68,6 +143,13 @@ class StereoCalibration:
         return float(np.linalg.norm(self.T))
 
     @property
+    def camera_indices(self) -> tuple[int, int] | None:
+        idx = (self.metadata or {}).get('camera_indices')
+        if isinstance(idx, (list, tuple)) and len(idx) == 2:
+            return int(idx[0]), int(idx[1])
+        return None
+
+    @property
     def K_rect(self) -> np.ndarray:
         """Intrinsics of the rectified (SLAM reference) left camera."""
         return self.P_rect_left[:, :3].copy()
@@ -94,6 +176,40 @@ class StereoCalibration:
     # ---------- files ----------
     @classmethod
     def from_dict(cls, d: dict, name: str = '') -> 'StereoCalibration':
+        if d.get('format') == CAPTURE_FORMAT or ('left' in d and 'right' in d and 'stereo' in d):
+            left, right, stereo = d['left'], d['right'], d['stereo']
+            rect = all(k in left for k in ('rectification_matrix', 'projection_matrix')) and \
+                   all(k in right for k in ('rectification_matrix', 'projection_matrix'))
+            meta = {
+                'source_format': d.get('format', CAPTURE_FORMAT),
+                'checkerboard': d.get('checkerboard'),
+                'accepted_pairs': d.get('accepted_pairs'),
+                'fitted_pairs': d.get('fitted_pairs'),
+                'left_reprojection_rms_px': left.get('reprojection_rms_px'),
+                'right_reprojection_rms_px': right.get('reprojection_rms_px'),
+                'stereo_reprojection_rms_px': stereo.get('reprojection_rms_px'),
+                'fitted_baseline_m': stereo.get('fitted_baseline_m'),
+                'baseline_m': stereo.get('baseline_m'),
+            }
+            if 'camera_index' in left and 'camera_index' in right:
+                meta['camera_indices'] = [int(left['camera_index']), int(right['camera_index'])]
+            return cls(
+                image_size=tuple(d['image_size']),
+                K_left=_arr(left['camera_matrix'], (3, 3)),
+                D_left=_arr(left['distortion_coefficients']).ravel(),
+                K_right=_arr(right['camera_matrix'], (3, 3)),
+                D_right=_arr(right['distortion_coefficients']).ravel(),
+                R=_arr(stereo['rotation_left_to_right'], (3, 3)),
+                T=_arr(stereo['translation_left_to_right_m']).ravel(),
+                alpha=0.0,
+                right_shift_px=0.0,
+                R_rect_left=_arr(left['rectification_matrix'], (3, 3)) if rect else None,
+                R_rect_right=_arr(right['rectification_matrix'], (3, 3)) if rect else None,
+                P_rect_left=_arr(left['projection_matrix'], (3, 4)) if rect else None,
+                P_rect_right=_arr(right['projection_matrix'], (3, 4)) if rect else None,
+                metadata={k: v for k, v in meta.items() if v is not None},
+                name=d.get('name', name),
+            )
         known = {'K_left', 'D_left', 'K_right', 'D_right', 'R_right_from_left', 'T_right_from_left_m', 'image_size',
                  'rectification_alpha', 'rectified_right_shift_px', 'rectified_right_row_fit', 'R_rect_left',
                  'R_rect_right', 'P_rect_left', 'P_rect_right', 'format', 'name'}
@@ -127,13 +243,14 @@ class StereoCalibration:
         return d
 
     @classmethod
-    def load(cls, path: Path) -> 'StereoCalibration':
-        """A .json file, or a SLAM.v2 calibration folder containing stereo_calibration.json."""
+    def load(cls, path: Path | CalibrationSource) -> 'StereoCalibration':
+        """Load a calibration JSON file, or a calibration folder (intrinsics.json / stereo_calibration.json)."""
+        if isinstance(path, CalibrationSource):
+            return cls.from_dict(json.loads(path.path.read_text()), path.name)
         path = Path(path)
-        if path.is_dir():
-            path = path / 'stereo_calibration.json'
-        name = path.parent.name if path.name == 'stereo_calibration.json' else path.stem
-        return cls.from_dict(json.loads(path.read_text()), name)
+        target = _resolve_calibration_file(path)
+        name = target.parent.name if target.name in ('intrinsics.json', 'stereo_calibration.json') else target.stem
+        return cls.from_dict(json.loads(target.read_text()), name)
 
     def save(self, path: Path) -> Path:
         path = Path(path)
@@ -147,7 +264,8 @@ class StereoCalibration:
     def summary(self) -> dict:
         return dict(name=self.name, baseline_cm=round(100 * self.baseline_m, 2), fx_left=round(float(self.K_left[0, 0]), 1),
                     rectified_f=round(float(self.P_rect_left[0, 0]), 1), offset_px=round(self.right_shift_px, 2),
-                    row_fit=self.row_fit, alpha=self.alpha, status=self.metadata.get('status', ''))
+                    row_fit=self.row_fit, alpha=self.alpha, status=self.metadata.get('status', ''),
+                    camera_indices=self.camera_indices, rms_px=self.metadata.get('stereo_reprojection_rms_px'))
 
 
 class Rectifier:

@@ -1,0 +1,41 @@
+This section describes the tasks required to complete the project, including deliverables, resources, interfaces, testing strategies, and schedule. The tasks are organized roughly in the order they will be completed, and the overall timeline is shown in Fig.~\ref{fig:timeline}. The timeline spans from Spring through Fall and highlights completed work, ongoing tasks, and future milestones.
+
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/timeline.png}
+\caption{Project timeline showing task progression across Spring, Summer, and Fall. Completed tasks are marked, and critical dependencies such as time synchronization are highlighted.}
+\label{fig:timeline}
+\end{figure*}
+
+The project began with a literature review, which has already been completed. This phase focused on surveying existing SLAM systems and foundational research papers in order to establish a baseline understanding of current approaches. The primary deliverable from this stage was a structured summary of key SLAM algorithms and methodologies, supported by academic sources and online research databases.
+
+Following this, the hardware selection phase was completed, during which the system components were identified and finalized. This included choosing the camera, IMU, and compute platform. The deliverable for this stage was a complete and justified bill of materials, supported by vendor specifications and datasheets. Now that we have selected hardware, we have orders out for most of the parts and are still deciding our plans of how are group is going to share our finances.
+
+The project is currently in the development environment setup stage, which is still in progress. This involves configuring both the Raspberry Pi and a host machine to support the software stack required for ORB-SLAM3. The expected outcome is a fully functional build environment capable of compiling and running the SLAM system, with a stretch goal of containerizing the setup to improve reproducibility across machines.
+
+In parallel, sensor interface development is ongoing. This task focuses on understanding and implementing communication with the camera and IMU hardware. The camera interface uses the MIPI protocol, while the IMU communicates over I2C. The key deliverable is reliable acquisition of synchronized sensor data, with testing focused on verifying stability and consistency of incoming streams.
+
+Hardware assembly is scheduled across Spring into early Summer and involves physically integrating all components into a single working system. The expected deliverable is a fully assembled and operational device, with additional effort directed toward improving mechanical stability and mounting reliability. Testing at this stage focuses on ensuring that the system remains stable under motion.
+
+During early to mid Summer, the project transitions into dataset collection and validation. This involves capturing sample datasets in controlled indoor environments to evaluate sensor output quality. The primary goal is to verify that both image and IMU data are usable for downstream SLAM processing, with particular attention to noise, frame consistency, and data integrity.
+
+Sensor calibration is performed in mid Summer and is critical for system accuracy. This stage involves computing both intrinsic camera parameters and extrinsic relationships between sensors. The deliverable is a fully calibrated sensor suite, and validation is performed by measuring reprojection error and consistency across multiple views.
+
+In parallel, a data pipeline is developed to support efficient recording, storage, and synchronization of sensor streams. This pipeline forms the backbone of the system’s data handling architecture. The deliverable is an end-to-end logging system that ensures no data loss during capture and maintains consistent formatting across modalities.
+
+A particularly critical milestone occurs in late Summer with time synchronization. This step ensures that all sensor streams are properly aligned in time, which is essential for accurate SLAM performance. The deliverable is a verified timestamp alignment system, and testing focuses on quantifying synchronization error across sensors. This is considered a high-risk component due to its direct impact on downstream tracking accuracy.
+
+Once synchronization is stable, SLAM integration begins in late Summer and continues into early Fall. In this phase, ORB-SLAM3 is deployed on collected datasets to evaluate full system performance. The baseline deliverable is a functioning SLAM pipeline capable of producing consistent trajectory estimates, with a stretch goal of enabling real-time execution. Testing focuses on trajectory stability and mapping consistency.
+
+Parameter tuning is an ongoing process throughout integration and testing. This involves adjusting system parameters to improve accuracy and robustness across different datasets and environments. Performance is evaluated by comparing outputs across multiple runs and configurations.
+
+Early Fall is dedicated to producing initial results and a working demonstration. This includes visualizing trajectories and reconstructed maps, forming the first end-to-end system demo. This milestone represents the first complete integration of all system components.
+
+In Fall, the focus shifts toward code refactoring and system improvement. The goal is to restructure the codebase into a more modular and maintainable architecture without altering core functionality. This is followed by stability and accuracy improvements, where efforts are directed toward reducing drift and improving overall mapping quality.
+
+Finally, in late Fall, the system is finalized with additional features and prepared for final demonstration. This stage represents the completion of all remaining improvements and the preparation of a stable, fully integrated system suitable for presentation.
+
+
+As shown in Fig.~\ref{fig:timeline}, the project is currently transitioning from initial setup into core development. Early stages such as literature review, hardware selection, and acquisition have been completed. Development environment setup and sensor interfacing are ongoing.
+
+The Summer phase focuses on core system functionality, including data collection, calibration, and SLAM integration. The Fall phase is primarily dedicated to refinement, testing, and final demonstration. This staged approach reduces risk by ensuring that critical components are validated early before full system integration.

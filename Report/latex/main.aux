@@ -1,0 +1,52 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background}{1}{section.2}\protected@file@percent }
+\citation{mur2015orbslam}
+\citation{mur2017orbslam2}
+\citation{campos2021orbslam3}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Related Work}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Design Requirements}{2}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Engineering Approach}{2}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}System Implementation}{2}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Data-Collection Device}{2}{subsection.6.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Major subassemblies of the portable data-collection device, showing the Raspberry Pi 5 and dual OV9281V2 cameras (top left), ventilated front shell (top right), enclosure frame (bottom left), and SPI display with joystick module (bottom right).}}{3}{figure.1}\protected@file@percent }
+\newlabel{fig:capture-components}{{1}{3}{Major subassemblies of the portable data-collection device, showing the Raspberry Pi 5 and dual OV9281V2 cameras (top left), ventilated front shell (top right), enclosure frame (bottom left), and SPI display with joystick module (bottom right)}{figure.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Exploded computer-aided design (CAD) view of the enclosure showing the rigid stereo camera mounts, Raspberry Pi 5 bay, display bezel, and rear joystick pocket.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:capture-cad}{{2}{3}{Exploded computer-aided design (CAD) view of the enclosure showing the rigid stereo camera mounts, Raspberry Pi 5 bay, display bezel, and rear joystick pocket}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Assembled handheld data-collection unit showing the side profile with the rear joystick (left) and the front camera apertures with cooling vents (right).}}{3}{figure.3}\protected@file@percent }
+\newlabel{fig:capture-assembled}{{3}{3}{Assembled handheld data-collection unit showing the side profile with the rear joystick (left) and the front camera apertures with cooling vents (right)}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Power-Supply PCB}{4}{subsection.6.2}\protected@file@percent }
+\newlabel{sec:raspups}{{\mbox  {VI-B}}{4}{Power-Supply PCB}{subsection.6.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}System Interfaces and Data Flow}{4}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Offline SLAM Algorithm}{4}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-A}}Input Loading, Calibration, and Rectification}{4}{subsection.7.1}\protected@file@percent }
+\citation{mur2017orbslam2}
+\citation{campos2021orbslam3}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces On-device SPI display interface supporting standalone dataset recording, sensor previews, and joystick validation.}}{5}{figure.4}\protected@file@percent }
+\newlabel{fig:capture-interface-gallery}{{4}{5}{On-device SPI display interface supporting standalone dataset recording, sensor previews, and joystick validation}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-B}}Feature Extraction and Visual Odometry}{5}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-C}}Loop Closure and Pose-Graph Optimization}{5}{subsection.7.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Top-level UPS schematic. The USB-C input (J1) feeds the USB-PD controller and battery charger, which share the \texttt  {SYSTEM} rail with the protected 3S1P pack. Downstream buck regulation, eFuse protection, and ideal-diode blocking supply output connectors J4 and J5.}}{6}{figure.5}\protected@file@percent }
+\newlabel{fig:ups-schematic}{{5}{6}{Top-level UPS schematic. The USB-C input (J1) feeds the USB-PD controller and battery charger, which share the \texttt {SYSTEM} rail with the protected 3S1P pack. Downstream buck regulation, eFuse protection, and ideal-diode blocking supply output connectors J4 and J5}{figure.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VII-D}}Dense Reconstruction, Outputs, and Visualization}{6}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Engineering Demonstration}{6}{section.8}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Two-layer PCB layout and assembled UPS prototype. Both copper views share the same top-down orientation; on the populated board, the 6R8 inductor belongs to the charger and the larger 3R3 inductor belongs to the 5.1~V output buck converter.}}{7}{figure.6}\protected@file@percent }
+\newlabel{fig:ups-hardware}{{6}{7}{Two-layer PCB layout and assembled UPS prototype. Both copper views share the same top-down orientation; on the populated board, the 6R8 inductor belongs to the charger and the larger 3R3 inductor belongs to the 5.1~V output buck converter}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Measured End-to-End Capture and Offline SLAMV3 Results}}{7}{table.1}\protected@file@percent }
+\newlabel{tab:demo-results}{{I}{7}{Measured End-to-End Capture and Offline SLAMV3 Results}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Ethical and Societal Considerations}{7}{section.9}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{mur2015orbslam}{1}
+\bibcite{mur2017orbslam2}{2}
+\bibcite{campos2021orbslam3}{3}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces SLAMV3 desktop workbench showing the collapsible calibration and recording selectors (left), rectified stereo views with horizontal epipolar guide lines (top right), and synchronized IMU Euler angles along the recording timeline (bottom right).}}{8}{figure.7}\protected@file@percent }
+\newlabel{fig:slam-workbench}{{7}{8}{SLAMV3 desktop workbench showing the collapsible calibration and recording selectors (left), rectified stereo views with horizontal epipolar guide lines (top right), and synchronized IMU Euler angles along the recording timeline (bottom right)}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Reconstructed trajectory and dense point cloud from the 27~s outdoor demonstration run. Left shows the top-down $X$--$Z$ projection with the continuous 809-frame path (blue start to red end), and right shows an oblique view of the 4.39-million-point cloud colored by elevation and grayscale intensity.}}{8}{figure.8}\protected@file@percent }
+\newlabel{fig:slam-reconstruction}{{8}{8}{Reconstructed trajectory and dense point cloud from the 27~s outdoor demonstration run. Left shows the top-down $X$--$Z$ projection with the continuous 809-frame path (blue start to red end), and right shows an oblique view of the 4.39-million-point cloud colored by elevation and grayscale intensity}{figure.8}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{8}{section.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.1}\protected@file@percent }
+\gdef \@abspage@last{8}

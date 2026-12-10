@@ -1,15 +1,10 @@
-"""Stereo recordings: find them on disk and load one completely into memory.
+"""Stereo recordings: find them on disk and load one into memory (or memmap for very large captures).
 
-Layouts that are understood (checked in this order):
+Layouts understood (checked in this order):
 
-  stereo.bin, new recorder   header has a "timestamps" key (Dec 2026 on). Each record: 3 x uint64 timestamps (trigger,
-                             sensor A, sensor B) + image A + image B, R16 stored as uint8 pairs, image = odd bytes.
-                             The recorder stores the cameras in the opposite order to every calibration: stored B is the
-                             left camera, so the two streams are swapped on load.
-  stereo_export/             left/N.png, right/N.png, timestamps.csv ("t_ns,left/N.png,right/N.png" per line). Used for
-                             the 9 Nov recordings, whose stereo.bin (old recorder) pairs frames differently from the
-                             export the calibrations were made on. Rows whose PNGs are missing are skipped.
-  stereo.bin, old recorder   only when there is no stereo_export/: same record layout, streams kept in stored order.
+  stereo.bin, stereo_raw_v1   Header has `shape`, `pixel_format` (R16 or R8; legacy omits pixel_format with [400, 1280]).
+                              Each record: 3 x uint64 timestamps (trigger, left sensor, right sensor) + left + right buffers.
+  stereo_export/              left/N.png, right/N.png, timestamps.csv ("t_ns,left/N.png,right/N.png" per line).
 
 Optional side files: quaternion.csv (IMU orientation: timestamp_ns,w,x,y,z), session.json (recorder settings).
 Nothing is ever written into a recording except SLAM results under <recording>/slamOutput/.
@@ -28,6 +23,7 @@ import cv2
 import numpy as np
 
 OUTPUT_FOLDER = 'slamOutput'
+MEMMAP_THRESHOLD_BYTES = 1_500_000_000
 Progress = Callable[[float, str], None]
 
 
@@ -44,6 +40,27 @@ def _raw_header(path: Path) -> tuple[dict, int]:
 def _raw_dtype(header: dict) -> np.dtype:
     h, w = header['shape']
     return np.dtype([('t', '<u8', 3), ('a', 'u1', (h, w)), ('b', 'u1', (h, w))])
+
+
+def _raw_geometry(header: dict) -> tuple[int, int, int, int]:
+    """Return (width_px, height_px, stride_bytes, pixel_bytes)."""
+    h, stride = (int(v) for v in header['shape'])
+    fmt = header.get('pixel_format')
+    if fmt == 'R8':
+        size = header.get('sensor_size') or [stride, h]
+        return int(size[0]), int(size[1]), int(header.get('stride_bytes', stride)), 1
+    # R16 or legacy [400, 1280]
+    size = header.get('sensor_size') or [stride // 2, h]
+    return int(size[0]), int(size[1]), int(header.get('stride_bytes', stride)), 2
+
+
+def _extract_times(t_arr: np.ndarray) -> np.ndarray:
+    """Use sensor midpoint when both sensor stamps are non-zero, otherwise trigger time."""
+    t_trig = np.asarray(t_arr[:, 0], np.int64)
+    t_l = np.asarray(t_arr[:, 1], np.int64)
+    t_r = np.asarray(t_arr[:, 2], np.int64)
+    has_sensor = (t_l > 0) & (t_r > 0)
+    return np.where(has_sensor, (t_l + t_r) // 2, t_trig)
 
 
 def _export_rows(folder: Path) -> list[tuple[int, Path, Path]]:
@@ -63,6 +80,8 @@ class RecordingSource:
     pairs: int
     duration_s: float
     has_imu: bool
+    image_size: tuple[int, int] = (640, 400)
+    camera_indices: tuple[int, int] | None = None
 
     @property
     def name(self) -> str:
@@ -74,14 +93,29 @@ class RecordingSource:
 
     @property
     def size_bytes(self) -> int:
-        """Approximate memory needed once loaded."""
-        return self.pairs * 2 * 400 * 640
+        """Approximate memory needed once unpacked."""
+        w, h = self.image_size
+        return self.pairs * 2 * w * h
 
     def runs(self) -> list[Path]:
         """SLAM runs saved in this recording, newest first."""
         if not self.output_dir.is_dir():
             return []
         return sorted((d for d in self.output_dir.iterdir() if (d / 'run.json').is_file()), reverse=True)
+
+
+def _read_camera_indices(folder: Path) -> tuple[int, int] | None:
+    session_file = folder / 'session.json'
+    if not session_file.is_file():
+        return None
+    try:
+        sess = json.loads(session_file.read_text())
+        idx = sess.get('configuration', {}).get('stereo', {}).get('camera_indices')
+        if isinstance(idx, list) and len(idx) == 2:
+            return int(idx[0]), int(idx[1])
+    except (OSError, ValueError, TypeError):
+        pass
+    return None
 
 
 def describe(folder: Path) -> RecordingSource | None:
@@ -96,13 +130,21 @@ def describe(folder: Path) -> RecordingSource | None:
                 if header.get('format') != 'stereo_raw_v1':
                     return None
                 dtype = _raw_dtype(header)
+                w, h, *_ = _raw_geometry(header)
                 count = (bin_file.stat().st_size - offset) // dtype.itemsize
-                times = np.memmap(bin_file, dtype=dtype, mode='r', offset=offset, shape=(count,))['t'][[0, -1], 0] if count else [0, 0]
+                if count >= 2:
+                    mm = np.memmap(bin_file, dtype=dtype, mode='r', offset=offset, shape=(count,))
+                    ends = _extract_times(mm['t'][[0, -1]])
+                    dur = float(ends[-1] - ends[0]) / 1e9
+                    del mm
+                else:
+                    dur = 0.0
                 return RecordingSource(folder, 'raw_new' if 'timestamps' in header else 'raw_old', int(count),
-                                       float(times[-1] - times[0]) / 1e9, has_imu)
+                                       dur, has_imu, (w, h), _read_camera_indices(folder))
         if export.is_file():
             rows = _export_rows(folder)
-            return RecordingSource(folder, 'export', len(rows), (rows[-1][0] - rows[0][0]) / 1e9 if rows else 0.0, has_imu)
+            return RecordingSource(folder, 'export', len(rows), (rows[-1][0] - rows[0][0]) / 1e9 if len(rows) > 1 else 0.0,
+                                   has_imu, camera_indices=_read_camera_indices(folder))
     except (OSError, ValueError, KeyError, struct.error):
         return None
     return None
@@ -112,6 +154,8 @@ def discover(root: Path, depth: int = 2) -> list[RecordingSource]:
     """Recordings in `root` and up to `depth` folder levels below it. A recording's own subfolders are not searched
     (the root always is, even when it is a recording itself)."""
     root = Path(root).expanduser()
+    if not root.is_dir():
+        return []
     found, stack = [], [(root, 0)]
     while stack:
         folder, level = stack.pop()
@@ -157,7 +201,7 @@ def load_imu(folder: Path) -> ImuData | None:
 
 @dataclass
 class StereoRecording:
-    """A recording held in memory: left/right images in calibration order (left = reference camera)."""
+    """A recording held in memory (or memmapped): left/right images in calibration order (left = reference camera)."""
     source: RecordingSource
     left: np.ndarray               # (N, H, W) uint8
     right: np.ndarray              # (N, H, W) uint8
@@ -183,11 +227,15 @@ class StereoRecording:
         """(width, height)."""
         return int(self.left.shape[2]), int(self.left.shape[1])
 
+    @property
+    def camera_indices(self) -> tuple[int, int] | None:
+        return self.source.camera_indices
+
     def __len__(self) -> int:
         return len(self.times_ns)
 
     def pair(self, i: int) -> tuple[np.ndarray, np.ndarray]:
-        return self.left[i], self.right[i]
+        return np.ascontiguousarray(self.left[i]), np.ascontiguousarray(self.right[i])
 
     def times_s(self) -> np.ndarray:
         return (self.times_ns - self.times_ns[0]) / 1e9
@@ -218,8 +266,8 @@ class StereoRecording:
 
 
 def load(source: RecordingSource | Path, progress: Progress | None = None, cancel: Callable[[], bool] | None = None) -> StereoRecording:
-    """Read every stereo pair into memory. `progress(fraction, text)` is called as it goes; `cancel()` returning True
-    stops with Cancelled."""
+    """Read every stereo pair into memory (or memmap if > 1.5 GB). `progress(fraction, text)` is called as it goes;
+    `cancel()` returning True stops with Cancelled."""
     source = source if isinstance(source, RecordingSource) else describe(Path(source))
     if source is None:
         raise ValueError('not a recording folder')
@@ -227,11 +275,8 @@ def load(source: RecordingSource | Path, progress: Progress | None = None, cance
     cancel = cancel or (lambda: False)
     notes = []
     if source.layout in ('raw_new', 'raw_old'):
-        left, right, times = _load_raw(source.path / 'stereo.bin', swap=source.layout == 'raw_new', progress=progress, cancel=cancel)
-        if source.layout == 'raw_new':
-            notes.append('stereo.bin (new recorder): stored camera B is the left camera, streams swapped on load')
-        else:
-            notes.append('stereo.bin (old recorder, no stereo_export): streams in stored order')
+        left, right, times, memmapped = _load_raw(source.path / 'stereo.bin', progress=progress, cancel=cancel)
+        notes.append('stereo.bin (memmapped)' if memmapped else 'stereo.bin')
     else:
         left, right, times, missing = _load_export(source.path, progress, cancel)
         notes.append('stereo_export PNGs')
@@ -239,29 +284,38 @@ def load(source: RecordingSource | Path, progress: Progress | None = None, cance
             notes.append(f'{missing} pairs listed in timestamps.csv have missing PNGs and were skipped')
     session_file = source.path / 'session.json'
     session = json.loads(session_file.read_text()) if session_file.is_file() else {}
-    progress(1.0, f'{len(times)} pairs in memory')
+    progress(1.0, f'{len(times)} pairs ready')
     return StereoRecording(source, left, right, times, load_imu(source.path), session, notes)
 
 
-def _load_raw(path: Path, swap: bool, progress: Progress, cancel) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def _load_raw(path: Path, progress: Progress, cancel) -> tuple[np.ndarray, np.ndarray, np.ndarray, bool]:
     header, offset = _raw_header(path)
     dtype = _raw_dtype(header)
     count = (path.stat().st_size - offset) // dtype.itemsize
     records = np.memmap(path, dtype=dtype, mode='r', offset=offset, shape=(count,))
-    h, w = header['shape']
-    a = np.empty((count, h, w // 2), np.uint8)
+    w_px, h_px, _stride, pixel_bytes = _raw_geometry(header)
+    start_byte = pixel_bytes - 1
+    end_byte = w_px * pixel_bytes
+    times = _extract_times(records['t'])
+
+    if count * 2 * h_px * w_px > MEMMAP_THRESHOLD_BYTES:
+        left_view = records['a'][:, :h_px, start_byte:end_byte:pixel_bytes]
+        right_view = records['b'][:, :h_px, start_byte:end_byte:pixel_bytes]
+        progress(1.0, f'memmapped {count} pairs')
+        return left_view, right_view, times, True
+
+    a = np.empty((count, h_px, w_px), np.uint8)
     b = np.empty_like(a)
     chunk = 64
     for start in range(0, count, chunk):
         if cancel():
             raise Cancelled()
         block = records[start:start + chunk]
-        a[start:start + len(block)] = block['a'][:, :, 1::2]   # odd byte of each R16 pixel
-        b[start:start + len(block)] = block['b'][:, :, 1::2]
-        progress((start + len(block)) / count, f'reading stereo.bin {start + len(block)}/{count}')
-    times = np.asarray(records['t'][:, 0], np.int64)
+        a[start:start + len(block)] = block['a'][:, :h_px, start_byte:end_byte:pixel_bytes]
+        b[start:start + len(block)] = block['b'][:, :h_px, start_byte:end_byte:pixel_bytes]
+        progress((start + len(block)) / max(count, 1), f'reading stereo.bin {start + len(block)}/{count}')
     del records
-    return (b, a, times) if swap else (a, b, times)
+    return a, b, times, False
 
 
 def _load_export(folder: Path, progress: Progress, cancel) -> tuple[np.ndarray, np.ndarray, np.ndarray, int]:

@@ -5,11 +5,13 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from slamv3.calibration import Rectifier, StereoCalibration
+from slamv3.calibration import Rectifier, StereoCalibration, discover_calibrations, row_check
 from slamv3.config import FeatureParams, PipelineConfig
+from slamv3.data import discover, load
 from slamv3.viewer.ply import read_ply, write_ply
 
 ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE = ROOT.parents[1]
 
 
 def synthetic_calibration(shift=0.0):
@@ -72,3 +74,23 @@ def test_rectified_rows_and_disparity():
     mx, my = rect.maps[0][0][y, x], rect.maps[0][1][y, x]
     back = cv2.undistortPoints(np.float64([[[mx, my]]]), cal.K_left, cal.D_left, R=cal.R_rect_left, P=cal.P_rect_left).ravel()
     assert np.allclose(back, [x, y], atol=1e-3)
+
+
+def test_workspace_calibrations_and_recording_alignment():
+    cal_dir = WORKSPACE / 'calibrations'
+    rec_dir = WORKSPACE / 'recordings'
+    if not cal_dir.is_dir() or not rec_dir.is_dir():
+        return
+    cals = discover_calibrations(cal_dir)
+    assert len(cals) >= 1
+    cal = StereoCalibration.load(cals[0])
+    assert cal.check() == []
+    assert cal.camera_indices == (0, 1)
+    recs = discover(rec_dir)
+    assert len(recs) >= 1
+    small = min(recs, key=lambda r: r.pairs)
+    rec = load(small)
+    assert rec.image_size == cal.image_size
+    rc = row_check(cal, rec, [0, len(rec) // 2, len(rec) - 1])
+    assert rc['ok'], rc
+    assert rc['median_abs_dv_px'] < 1.2, rc

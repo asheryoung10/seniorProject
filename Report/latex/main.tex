@@ -1,0 +1,69 @@
+\documentclass[11pt, journal]{IEEEtran}
+
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+
+\title{Visual SLAM Mapping System for Low-Cost 3D Environment Reconstruction}
+
+\author{Kyuwon Hwang, Yoonhyeok Oh, William Phillips, Asher Young}
+
+\begin{document}
+
+\maketitle
+
+%========================
+% Abstract and Keywords
+%========================
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Visual simultaneous localization and mapping (SLAM), stereo vision, inertial measurement unit (IMU), visual odometry, loop closure, pose-graph optimization, dense stereo reconstruction, uninterruptible power supply (UPS), Raspberry Pi.
+\end{IEEEkeywords}
+
+%========================
+% Core Paper Sections
+%========================
+\section{Introduction}
+\input{sections/introduction}
+
+\section{Background}
+\input{sections/background}
+
+\section{Related Work}
+\input{sections/related_work}
+
+\section{Design Requirements}
+\input{sections/problem}
+
+\section{Engineering Approach}
+\input{sections/solution_space}
+
+\section{System Implementation}
+\input{sections/implementation}
+
+\section{Offline SLAM Algorithm}
+\input{sections/slam_algorithm}
+
+\section{Engineering Demonstration}
+\input{sections/demonstration}
+
+\section{Ethical and Societal Considerations}
+\input{sections/ethics}
+
+%========================
+% Conclusion
+%========================
+\section{Conclusion}
+\input{sections/conclusion}
+
+%========================
+% References
+%========================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

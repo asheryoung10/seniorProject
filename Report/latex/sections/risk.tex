@@ -1,0 +1,14 @@
+
+This project involves several technical and system-level risks that may impact performance, timeline, or final results. These risks primarily stem from hardware limitations, sensor noise, synchronization challenges, and computational constraints.
+
+One of the most significant risks is inaccurate sensor synchronization. Since SLAM systems rely heavily on precise temporal alignment between visual and inertial data, even minor timing errors can result in drift or incorrect trajectory estimation. Mitigation involves implementing strict timestamping protocols and validating synchronization through controlled experiments.
+
+Another risk is sensor noise and hardware limitations. Low-cost cameras may introduce motion blur, rolling shutter artifacts, or inconsistent exposure, all of which can negatively affect feature tracking. Similarly, IMU sensors may exhibit drift and bias over time. Calibration procedures and sensor fusion techniques are used to reduce these effects. We have somewhat mitigate these by choosing a global shutter for the stereo cameras and vetted our chosen IMU through an online comparison resource \cite{slimevr_imu_comparison}.
+
+Computational limitations also present a risk, particularly on the Raspberry Pi platform. While the system is designed primarily for offline processing, data collection must still occur reliably without frame drops or buffer overflows. Efficient data handling and lightweight acquisition code are necessary to mitigate this issue.
+
+There is also a risk associated with environmental dependency. Feature-based SLAM systems perform poorly in environments with low texture, repetitive patterns, or poor lighting conditions. This may lead to tracking failure in certain scenarios. To address this, testing will be conducted across a variety of indoor environments.
+
+Finally, integration risk exists when combining multiple subsystems. Mismatches in data formats, timing assumptions, or coordinate conventions can lead to system instability. A modular design and staged integration strategy are used to reduce this risk.
+
+Overall, while the system faces several non-trivial risks, most can be mitigated through careful calibration, modular design, and iterative testing.

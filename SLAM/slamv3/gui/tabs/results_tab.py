@@ -1,9 +1,4 @@
-"""Step 5 - Results: SLAM runs saved in the selected recording's slamOutput folder, shown in 3D.
-
-The recording does not need to be loaded to look at a run; when it is, the rectified photo of the selected pose is
-shown next to the 3D view (and "Look through the camera" renders the cloud from that pose with the camera's own lens,
-so the two line up).
-"""
+"""Step 4 - Results: SLAM runs saved in the selected recording's slamOutput folder, shown in 3D."""
 from __future__ import annotations
 
 import json
@@ -11,15 +6,19 @@ import json
 import numpy as np
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QCheckBox, QComboBox, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QPushButton,
-                               QSlider, QSpinBox, QSplitter, QVBoxLayout, QWidget)
+                               QScrollArea, QSizePolicy, QSlider, QSpinBox, QSplitter, QVBoxLayout, QWidget)
 
 from ...calibration import Rectifier
 from ...slam import SlamRun, list_runs
 from ...viewer.cloud_view import CloudView
 from ..state import AppState
-from ..widgets import BusyBar, ImageView, StepHeader
+from ..widgets import BusyBar, ElidedLabel, FlowLayout, ImageView, StepHeader
 from ..workers import Task
 from .slam_tab import open_folder
+
+
+FLY_HINT = 'Minecraft Fly: Drag = look around · W/A/S/D = move · Space/E = up · Shift/C/Q = down · Ctrl = sprint · Wheel = speed · F = Orbit'
+ORBIT_HINT = 'Orbit: Left-drag = orbit · Right-drag = pan · Wheel = zoom · W/A/S/D/Space/Shift = move · F = Minecraft Fly'
 
 
 class ResultsTab(QWidget):
@@ -31,50 +30,69 @@ class ResultsTab(QWidget):
         self.rectifier = None
         self.task = None
 
-        self.header = StepHeader('5 · Results', 'Runs saved in <recording>/slamOutput/. Each run folder holds trajectory.csv, '
-                                 'trajectory_tum.txt, point_cloud.ply, loops.csv, the calibration used and run.json (all '
-                                 'settings and stage results). Drag to orbit, right-drag to pan, wheel to zoom, W/A/S/D/Q/E to fly.')
+        self.header = StepHeader('4 · Results', 'Inspect saved runs in 3D with Minecraft-style fly or orbit navigation and pose camera alignment.')
         self.runs = QListWidget(); self.runs.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); self.runs.setWordWrap(True)
         self.info = QLabel(''); self.info.setWordWrap(True); self.info.setTextFormat(Qt.RichText)
         self.info.setTextInteractionFlags(Qt.TextSelectableByMouse)
+        self.info.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.open = QPushButton('Open folder'); self.open.setEnabled(False)
         self.refresh = QPushButton('Refresh')
         self.max_points = QSpinBox(); self.max_points.setRange(100_000, 50_000_000); self.max_points.setSingleStep(500_000)
         self.max_points.setValue(4_000_000); self.max_points.setGroupSeparatorShown(True)
         self.max_points.setToolTip('Larger clouds are randomly thinned for display (the file is not changed).')
         self.busy = BusyBar()
-        self.photo = ImageView('Load the recording to see the photo of the selected pose', (240, 150))
-        left = QWidget(); ll = QVBoxLayout(left); ll.setContentsMargins(0, 0, 0, 0)
-        ll.addWidget(QLabel('Runs of the selected recording (newest first)')); ll.addWidget(self.runs, 2)
-        row = QHBoxLayout(); row.addWidget(self.open); row.addWidget(self.refresh); ll.addLayout(row)
-        row = QHBoxLayout(); row.addWidget(QLabel('Show at most')); row.addWidget(self.max_points); row.addWidget(QLabel('points'))
-        ll.addLayout(row); ll.addWidget(self.busy); ll.addWidget(self.info, 2); ll.addWidget(self.photo, 2)
-        left.setMinimumWidth(330)
+        self.photo = ImageView('Load the recording to see the photo of the selected pose', (120, 80))
+
+        top_left = QWidget(); tll = QVBoxLayout(top_left); tll.setContentsMargins(2, 2, 2, 2); tll.setSpacing(4)
+        tll.addWidget(QLabel('Saved runs (newest first)')); tll.addWidget(self.runs, 1)
+        row = QHBoxLayout(); row.setSpacing(4); row.addWidget(self.open); row.addWidget(self.refresh); tll.addLayout(row)
+        row = QHBoxLayout(); row.setSpacing(4); row.addWidget(QLabel('Max pts')); row.addWidget(self.max_points, 1); tll.addLayout(row)
+        tll.addWidget(self.busy)
+        info_scroll = QScrollArea(); info_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        info_scroll.setWidgetResizable(True); info_scroll.setWidget(self.info)
+        tll.addWidget(info_scroll, 1)
+
+        left = QSplitter(Qt.Vertical)
+        left.addWidget(top_left); left.addWidget(self.photo)
+        left.setStretchFactor(0, 3); left.setStretchFactor(1, 2)
+        left.setMinimumWidth(200)
 
         self.view = CloudView()
-        self.path = QCheckBox('Trajectory'); self.path.setChecked(True)
-        self.colour = QComboBox(); self.colour.addItems(['Photo grey', 'Height colours'])
-        self.size = QSlider(Qt.Horizontal); self.size.setRange(1, 10); self.size.setValue(3); self.size.setFixedWidth(90)
-        self.top = QPushButton('Top view'); self.reset = QPushButton('Reset view')
-        self.camera = QCheckBox('Look through the camera')
-        self.fly = QPushButton('Fly along path'); self.fly.setCheckable(True)
-        self.pose = QSlider(Qt.Horizontal); self.pose_label = QLabel('–'); self.pose_label.setMinimumWidth(200)
-        bar = QHBoxLayout()
-        for w in (self.path, QLabel('Colour'), self.colour, QLabel('Size'), self.size, self.top, self.reset, self.camera, self.fly):
+        self.nav_mode = QComboBox(); self.nav_mode.addItems(['Minecraft Fly', 'Orbit'])
+        self.speed_label = QLabel(f'{self.view.fly_speed:.1f} m/s')
+        self.speed_label.setToolTip('Fly speed (adjust with mouse wheel in Fly mode)')
+        self.path = QCheckBox('Path'); self.path.setChecked(True)
+        self.colour = QComboBox(); self.colour.addItems(['Photo grey', 'Height'])
+        self.size = QSlider(Qt.Horizontal); self.size.setRange(1, 10); self.size.setValue(3); self.size.setFixedWidth(70)
+        self.top = QPushButton('Top'); self.reset = QPushButton('Reset')
+        self.camera = QCheckBox('Camera view')
+        self.fly = QPushButton('Follow path'); self.fly.setCheckable(True)
+        self.pose = QSlider(Qt.Horizontal); self.pose_label = ElidedLabel('–')
+        bar_w = QWidget()
+        bar = FlowLayout(bar_w, margin=0, h_spacing=6, v_spacing=4)
+        for w in (self.nav_mode, self.speed_label, self.path, QLabel('Colour'), self.colour,
+                  QLabel('Size'), self.size, self.top, self.reset, self.camera, self.fly):
             bar.addWidget(w)
-        bar.addStretch(1)
-        pose_bar = QHBoxLayout(); pose_bar.addWidget(QLabel('Pose')); pose_bar.addWidget(self.pose, 1); pose_bar.addWidget(self.pose_label)
-        right = QWidget(); rl = QVBoxLayout(right); rl.setContentsMargins(0, 0, 0, 0)
-        rl.addLayout(bar); rl.addWidget(self.view, 1); rl.addLayout(pose_bar)
+        self.nav_hint = ElidedLabel(FLY_HINT)
+        self.nav_hint.setObjectName('Path')
+        pose_bar = QHBoxLayout(); pose_bar.setSpacing(6); pose_bar.addWidget(QLabel('Pose')); pose_bar.addWidget(self.pose, 2); pose_bar.addWidget(self.pose_label, 1)
+        right = QWidget(); rl = QVBoxLayout(right); rl.setContentsMargins(0, 0, 0, 0); rl.setSpacing(4)
+        right.setMinimumWidth(260)
+        rl.addWidget(bar_w); rl.addWidget(self.view, 1); rl.addWidget(self.nav_hint); rl.addLayout(pose_bar)
 
         split = QSplitter(Qt.Horizontal); split.addWidget(left); split.addWidget(right); split.setStretchFactor(1, 1)
-        lay = QVBoxLayout(self); lay.addWidget(self.header); lay.addWidget(split, 1)
+        split.setSizes([245, 680])
+        lay = QVBoxLayout(self); lay.setContentsMargins(6, 6, 6, 6); lay.setSpacing(4)
+        lay.addWidget(self.header); lay.addWidget(split, 1)
 
         self.timer = QTimer(self); self.timer.setInterval(40); self.timer.timeout.connect(self._fly_step)
         self.runs.currentRowChanged.connect(self._selected)
         self.refresh.clicked.connect(self.refresh_runs)
         self.open.clicked.connect(lambda: self.run and open_folder(self.run.path))
         self.max_points.editingFinished.connect(lambda: self.run and self._load_cloud())
+        self.nav_mode.currentIndexChanged.connect(lambda i: self.view.set_fly_mode(i == 0))
+        self.view.navModeChanged.connect(self._nav_mode_changed)
+        self.view.flySpeedChanged.connect(lambda v: self.speed_label.setText(f'{v:.1f} m/s'))
         self.path.toggled.connect(lambda on: (setattr(self.view, 'show_path', on), self.view.update()))
         self.colour.currentIndexChanged.connect(lambda i: (setattr(self.view, 'colour_mode', i), self.view.update()))
         self.size.valueChanged.connect(lambda v: (setattr(self.view, 'point_size', float(v)), self.view.update()))
@@ -88,6 +106,13 @@ class ResultsTab(QWidget):
         state.recordingSelected.connect(lambda _: self.refresh_runs())
         state.recordingLoaded.connect(lambda _: self._pose_changed(self.pose.value()))
         state.runsChanged.connect(self.refresh_runs)
+
+    def _nav_mode_changed(self, fly_on: bool):
+        self.nav_mode.blockSignals(True)
+        self.nav_mode.setCurrentIndex(0 if fly_on else 1)
+        self.nav_mode.blockSignals(False)
+        self.speed_label.setVisible(fly_on)
+        self.nav_hint.setText(FLY_HINT if fly_on else ORBIT_HINT)
 
     # ---------- runs ----------
     def refresh_runs(self, select_newest: bool = True):
@@ -179,7 +204,8 @@ class ResultsTab(QWidget):
         self.pose_label.setText(f'frame {f} · {self.trajectory.times_s[k]:.2f} s · {self.trajectory.states[k]}')
         rec = self.state.recording
         if rec is not None and self.run is not None and str(rec.path) == self.run.info.get('recording') and f < len(rec):
-            img = rec.left[f] if self.rectifier is None else self.rectifier.left(rec.left[f])
+            left_img = rec.pair(f)[0]
+            img = left_img if self.rectifier is None else self.rectifier.left(left_img)
             self.photo.set_image(img)
         else:
             self.photo.set_image(None)

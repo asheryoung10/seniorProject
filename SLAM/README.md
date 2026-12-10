@@ -9,22 +9,23 @@ SLAM.v2 is untouched and stays as the reference implementation.
 ## Run
 
 ```bash
-pip install -r requirements.txt
-python3 run_gui.py                        # or: python3 -m slamv3.gui
-python3 run_gui.py --recordings ~/Downloads
-python3 -m slamv3.viewer ~/Downloads/<recording>/slamOutput/<run>    # standalone 3D viewer (or any .ply)
-python3 tests/run_all.py                  # tests, no pytest needed
+uv sync                                   # or: pip install -r requirements.txt
+python3 run_gui.py                        # uses .venv automatically if present (or: uv run run_gui.py)
+python3 run_gui.py --recordings ../../recordings --calibrations ../../calibrations
+.venv/bin/python -m slamv3.viewer ../../recordings/<recording>/slamOutput/<run>    # standalone 3D viewer (or any .ply)
+.venv/bin/python tests/run_all.py         # tests, no pytest needed
 ```
 
-## Workflow (one tab per step)
+## Workflow
+
+Select a **calibration** from the `calibrations/` folder and a **recording** from the `recordings/` folder in the collapsible left sidebar (or toolbar):
 
 | Tab | What it is for |
 |---|---|
 | **1 · Recording** | Step through the stereo pairs. Tick *Rectified* to see them undistorted and row-aligned with the selected calibration; the guide lines show whether rows match. The timeline shows dropped frames and IMU angles. |
-| **2 · Calibration** | Pick a saved calibration, or make one from a checkerboard recording. **Find the board** searches every n-th frame. Each frame is labelled *both clean / left only / found, not clean / no board*, and the left/right views show the corners OpenCV found. You can also show the normalised, inverted image it actually searched. Untick bad frames; the coverage figures and heat map show whether the views are varied enough. **Calibrate** picks *full* (lenses + stereo pose) or *keep lenses* (stereo pose + depth scale) automatically and explains why. It checks the result (board squares measured in 3D, rectified row error) and shows the pair rectified with the new calibration before you save it to `calibrations/`. |
-| **3 · Features** | Run the corner detector on real frames and tune it. These are the same classes odometry uses, so what you see is what SLAM gets. Colours: green = has stereo depth (used), yellow = no right-image match, red = rejected as weak, magenta = rejected as flat. *Track to frame +k* runs the real tracking and PnP step and reports inliers. The contrast and corner-strength maps, plus clicking a pixel, tell you where to set the filters. *Test on sample frames* tabulates the result across the recording. **Use for SLAM** hands the settings to step 4. |
-| **4 · Run SLAM** | Runs in a background thread. Every stage lists its status, result and time: rectification check → visual odometry → loop closure → dense cloud → save. Live views show the current frame with its inliers, a top-down trajectory per segment (replaced by the optimised path after loop closure, loops drawn in pink) and the dense depth map. |
-| **5 · Results** | Runs saved for the selected recording. 3D cloud with the trajectory, a pose slider, fly-along, and *Look through the camera*, which renders from the selected pose with the camera's own lens next to the rectified photo of that frame. |
+| **2 · Features** | Run the corner detector on real frames and tune it. These are the same classes odometry uses, so what you see is what SLAM gets. Colours: green = has stereo depth (used), yellow = no right-image match, red = rejected as weak, magenta = rejected as flat. *Track +k* runs the real tracking and PnP step and reports inliers. **Use for SLAM** hands the settings to step 3. |
+| **3 · Run SLAM** | Runs in a background thread. Every stage lists its status, result and time: rectification check → visual odometry → loop closure → dense cloud → save. Live views show the current frame with its inliers, a top-down trajectory per segment (replaced by the optimised path after loop closure, loops drawn in pink) and the dense depth map. |
+| **4 · Results** | Runs saved for the selected recording. 3D cloud with the trajectory, Minecraft-style fly navigation (`Drag` look, `W/A/S/D` move, `Space`/`E` up, `Shift`/`C`/`Q` down, `Ctrl` sprint, `Wheel` speed, `F` toggle Orbit), a pose slider, follow-path, and *Camera view*. |
 
 ### Texture filters
 
@@ -59,11 +60,11 @@ it gets a point cloud. Segments that loop closure cannot join stay separate piec
 slamv3/
   config.py            every tunable parameter (dataclasses, saved in run.json)
   data/                recording discovery and loading into memory (stereo.bin new/old recorder, PNG export, IMU)
-  calibration/         model + Rectifier, checkerboard detection, quality checks, full / keep-lens solvers
+  calibration/         loading Capture `stereo_intrinsics_v1` + legacy JSON calibrations, Rectifier, row checks
   slam/                features, geometry, local map, odometry, loop closure, pose graph, dense cloud, output, pipeline
-  viewer/              PLY I/O, OpenGL cloud view, standalone viewer
-  gui/                 app state, workers (QThread), widgets, one module per tab
-calibrations/          saved calibrations (JSON, compatible with SLAM.v2 stereo_calibration.json)
+  viewer/              PLY I/O, OpenGL cloud view (Minecraft fly + orbit), standalone viewer
+  gui/                 app state, workers (QThread), responsive widgets, one module per tab
+calibrations/          legacy JSON calibrations (workspace ../../calibrations/ holds Capture calibrations)
 tests/
 ```
 

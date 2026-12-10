@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QLabel
+from PySide6.QtWidgets import QLabel, QSizePolicy
 
 
 def to_qimage(img: np.ndarray) -> QImage:
@@ -20,9 +20,11 @@ class ImageView(QLabel):
     """Shows a numpy image scaled to fit, keeping its aspect ratio. `clicked` gives image pixel coordinates."""
     clicked = Signal(float, float)
 
-    def __init__(self, placeholder: str = '', min_size=(240, 150)):
+    def __init__(self, placeholder: str = '', min_size=(140, 90)):
         super().__init__(placeholder)
         self.setAlignment(Qt.AlignCenter)
+        self.setWordWrap(True)
+        self.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
         self.setMinimumSize(*min_size)
         self.setStyleSheet('background:#111317; color:#778; border-radius:6px')
         self.image: np.ndarray | None = None

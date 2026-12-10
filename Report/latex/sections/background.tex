@@ -1,0 +1,9 @@
+In order to understand our system, knowledge of key concepts in computer vision and robotics is required. SLAM is the problem of performing sensor localization and environment mapping simultaneously, and it is known to be computationally complex because the two components depend on each other.
+
+One of the main outputs of a SLAM system is a point cloud, which is a set of points in space represented by $(x, y, z)$ coordinates. These points approximate the surfaces of objects and collectively form a three-dimensional structure.
+
+In this project, stereo vision is used to estimate depth information. Two cameras are placed at a fixed distance and capture the same scene, and the distance is estimated by computing the pixel differences between the two images. This allows the system to resolve the scale ambiguity that occurs in monocular camera-based systems.
+
+In addition, the IMU sensor provides acceleration and angular velocity data, which are used to estimate the orientation and movement of the device. This plays an important role in improving system stability in environments with insufficient visual information or during rapid motion.
+
+From a mathematical perspective, the system relies on linear algebra to represent transformations in 3D space, optimization techniques to minimize error in pose estimation, and projective geometry to model how 3D points are projected onto a 2D image plane.

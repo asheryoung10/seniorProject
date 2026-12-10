@@ -1,0 +1,35 @@
+The end-to-end demonstration connects portable data collection on the Raspberry Pi 5 rig to offline reconstruction in the SLAMV3 workbench. A sample dataset (\texttt{2026-12-07\_10-03-56.456}) was recorded along an outdoor campus walkway at a nominal 30~Hz stereo trigger rate with simultaneous 40~Hz MPU-6050 DMP orientation logging, paired with a checkerboard calibration (\texttt{2026-12-09\_19-46-41.182}) capturing the 101.6~mm stereo baseline.
+
+\begin{table}[t]
+    \centering
+    \caption{Measured End-to-End Capture and Offline SLAMV3 Results}
+    \label{tab:demo-results}
+    \begin{tabular}{@{}ll@{}}
+        \toprule
+        Metric & Measured Value \\
+        \midrule
+        Recording duration & 27.00~s \\
+        Synchronized stereo pairs & 809 (29.93~fps, 0 dropped) \\
+        IMU quaternion samples & 1,081 ($\sim$40~Hz, 0 overflows) \\
+        Max frame-start skew & 30~$\mu$s \\
+        Dataset storage footprint & 790.1~MB \\
+        Calibration stereo RMS & 0.36~px (10.16~cm baseline) \\
+        Rectified row error & 0.45~px median ($97.5\% < 1.5$~px) \\
+        Host load / SLAM runtime & 1.29~s / 84.60~s \\
+        Posed frames & 809 / 809 (1 map piece, 0 loops) \\
+        Estimated path length & 49.06~m \\
+        Dense point cloud size & 4,389,172 points (1~cm voxels) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Table~\ref{tab:demo-results} summarizes the measured acquisition and processing metrics. The recorder sustained 29.93~fps across all 809 stereo pairs with zero dropped frames, zero IMU first-in, first-out (FIFO) overflows, and a maximum camera frame-start skew of 30~$\mu$s inside the 2~ms synchronization threshold. On the host workstation, automated rectification verification over 16 sampled pairs (17,747 mutual SIFT matches) measured a median vertical epipolar mismatch of 0.45~px, confirming accurate alignment between the capture stream and the external calibration.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/slam_reconstruction.png}
+    \caption{Reconstructed trajectory and dense point cloud from the 27~s outdoor demonstration run. Left shows the top-down $X$--$Z$ projection with the continuous 809-frame path (blue start to red end), and right shows an oblique view of the 4.39-million-point cloud colored by elevation and grayscale intensity.}
+    \label{fig:slam-reconstruction}
+\end{figure}
+
+Visual odometry successfully posed all 809 frames in a single continuous segment along the 49.06~m path without tracking loss, and dense SGBM fusion generated a 4,389,172-point cloud after multi-view agreement filtering and 1~cm voxel averaging (Fig.~\ref{fig:slam-reconstruction}). Because this run followed a non-looping walkway without an external motion-capture ground-truth system, trajectory accuracy is evaluated qualitatively alongside internal consistency checks (sub-pixel epipolar alignment, frame continuity, and multi-view depth agreement) rather than absolute ground-truth error. Alongside dataset validation, bench inspection of the populated UPS PCB verified component placement, test points (\texttt{VBUS1}, \texttt{VOUT1}, \texttt{GND1}), and power-path regulation topology for untethered Pi operation.

@@ -14,13 +14,13 @@ import numpy as np
 import pyqtgraph as pg
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (QCheckBox, QFormLayout, QGroupBox, QHBoxLayout, QLabel, QMessageBox, QProgressBar,
-                               QPushButton, QScrollArea, QSpinBox, QSplitter, QToolBox, QTreeWidget, QTreeWidgetItem,
-                               QVBoxLayout, QWidget)
+                               QPushButton, QScrollArea, QSizePolicy, QSpinBox, QSplitter, QTabWidget, QToolBox,
+                               QTreeWidget, QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from ...slam import STAGES, SlamPipeline
 from ...slam.dense import colorize_depth
 from ..state import AppState
-from ..widgets import ImageView, ParamForm, StepHeader
+from ..widgets import ElidedLabel, ImageView, ParamForm, StepHeader
 from ..widgets.params import DENSE_OVERRIDES, LOOP_OVERRIDES
 from ..workers import PipelineWorker
 
@@ -45,42 +45,46 @@ class SlamTab(QWidget):
         self.worker: PipelineWorker | None = None
         self.last_run = None
 
-        self.header = StepHeader('4 · Run SLAM', 'Runs the stereo SLAM pipeline on the recording in memory with the selected '
-                                 'calibration and the feature settings from step 3. Each stage below reports what it does. '
-                                 'The trajectory and point cloud are saved in the recording folder under slamOutput/.')
+        self.header = StepHeader('3 · Run SLAM', 'Run stereo visual odometry, loop closure, and dense point cloud generation; saves under <recording>/slamOutput/.')
         # ---- stages
         self.stages = QTreeWidget(); self.stages.setHeaderLabels(['', 'Stage', 'Result', 'Time'])
-        self.stages.setRootIsDecorated(False); self.stages.setColumnWidth(0, 24); self.stages.setColumnWidth(1, 150)
-        self.stages.setColumnWidth(3, 50)
+        self.stages.setRootIsDecorated(False); self.stages.setColumnWidth(0, 24); self.stages.setColumnWidth(1, 130)
+        self.stages.setColumnWidth(3, 46)
         self.stage_items = {}
         for key, title, text in STAGES:
             item = QTreeWidgetItem(['○', title, '', '']); item.setToolTip(1, text); item.setToolTip(2, text)
             self.stages.addTopLevelItem(item)
             self.stage_items[key] = item
-        self.stages.setMinimumHeight(150)
+        self.stages.setMinimumHeight(130)
         self.overall = QProgressBar(); self.overall.setRange(0, 1000)
         self.stage_text = QLabel('Ready.'); self.stage_text.setWordWrap(True)
+        self.stage_text.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
 
         # ---- run controls
         self.ready = QLabel(''); self.ready.setWordWrap(True); self.ready.setTextFormat(Qt.RichText)
+        self.ready.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.first = QSpinBox(); self.last = QSpinBox()
-        self.whole = QPushButton('Whole recording')
+        self.whole = QPushButton('All')
         self.row_check = QCheckBox('Check rectification first'); self.row_check.setChecked(True)
         self.row_check.setToolTip('Stops before odometry when rectified rows do not line up (bad or wrong calibration).')
         self.run = QPushButton('Run SLAM'); self.run.setObjectName('Primary')
         self.stop = QPushButton('Stop'); self.stop.setEnabled(False)
-        self.output = QLabel(''); self.output.setWordWrap(True); self.output.setTextInteractionFlags(Qt.TextSelectableByMouse)
-        self.open_out = QPushButton('Open output folder'); self.open_out.setEnabled(False)
+        self.output = ElidedLabel('')
+        self.open_out = QPushButton('Open folder'); self.open_out.setEnabled(False)
         self.show_result = QPushButton('Show in Results'); self.show_result.setEnabled(False)
-        rc = QGroupBox('Run'); fl = QFormLayout(rc)
-        rng = QHBoxLayout(); rng.addWidget(self.first); rng.addWidget(QLabel('to')); rng.addWidget(self.last); rng.addWidget(self.whole)
+        rc = QGroupBox('Run'); fl = QFormLayout(rc); fl.setContentsMargins(6, 6, 6, 6); fl.setSpacing(4)
+        rng = QHBoxLayout(); rng.setSpacing(4); rng.addWidget(self.first, 1); rng.addWidget(QLabel('to')); rng.addWidget(self.last, 1); rng.addWidget(self.whole)
         fl.addRow(self.ready); fl.addRow('Frames', rng); fl.addRow(self.row_check)
-        b = QHBoxLayout(); b.addWidget(self.run); b.addWidget(self.stop); fl.addRow(b)
-        b = QHBoxLayout(); b.addWidget(self.open_out); b.addWidget(self.show_result); fl.addRow(self.output); fl.addRow(b)
+        b = QHBoxLayout(); b.setSpacing(4); b.addWidget(self.run); b.addWidget(self.stop); fl.addRow(b)
+        b = QHBoxLayout(); b.setSpacing(4); b.addWidget(self.open_out); b.addWidget(self.show_result); fl.addRow(self.output); fl.addRow(b)
+
+        run_tab = QWidget(); rtl = QVBoxLayout(run_tab); rtl.setContentsMargins(4, 4, 4, 4); rtl.setSpacing(4)
+        rtl.addWidget(rc); rtl.addWidget(self.overall); rtl.addWidget(self.stage_text); rtl.addWidget(self.stages, 1)
 
         # ---- settings
         cfg = state.config
         self.features_note = QLabel(''); self.features_note.setWordWrap(True)
+        self.features_note.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
         self.tracking_form = ParamForm(cfg.tracking, TRACKING_NAMES)
         self.loop_form = ParamForm(cfg.loop, overrides=LOOP_OVERRIDES)
         self.dense_form = ParamForm(cfg.dense, overrides=DENSE_OVERRIDES)
@@ -91,26 +95,33 @@ class SlamTab(QWidget):
         self.loop_form.changed.connect(lambda v: self._set_config('loop', v))
         self.dense_form.changed.connect(lambda v: self._set_config('dense', v))
 
-        side = QWidget(); sl = QVBoxLayout(side)
-        sl.addWidget(self.stages); sl.addWidget(self.overall); sl.addWidget(self.stage_text); sl.addWidget(rc); sl.addWidget(box, 1)
-        scroll = QScrollArea(); scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); scroll.setWidget(side); scroll.setWidgetResizable(True); scroll.setMinimumWidth(400)
+        params_scroll = QScrollArea(); params_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        params_scroll.setWidgetResizable(True); params_scroll.setWidget(box)
+
+        left_tabs = QTabWidget()
+        left_tabs.addTab(run_tab, 'Run')
+        left_tabs.addTab(params_scroll, 'Parameters')
+        left_tabs.setMinimumWidth(240)
 
         # ---- live views
         self.frame_view = ImageView('Odometry frame: green = PnP inliers, red = outliers, blue = stereo points')
-        self.frame_info = QLabel('')
+        self.frame_info = ElidedLabel('')
         self.plot = pg.PlotWidget(); self.plot.setBackground((22, 24, 28)); self.plot.setAspectLocked(True)
+        self.plot.setMinimumSize(160, 120)
         self.plot.showGrid(x=True, y=True, alpha=.2); self.plot.setLabel('bottom', 'x', 'm'); self.plot.setLabel('left', 'z (forward)', 'm')
         self.plot.addLegend(offset=(5, 5), labelTextSize='8pt')
         self.depth_view = ImageView('Dense depth (during the point-cloud stage)')
-        self.cloud_info = QLabel('')
+        self.cloud_info = ElidedLabel('')
         live_top = QSplitter(Qt.Horizontal)
         fw = QWidget(); fwl = QVBoxLayout(fw); fwl.setContentsMargins(0, 0, 0, 0); fwl.addWidget(self.frame_view, 1); fwl.addWidget(self.frame_info)
         live_top.addWidget(fw); live_top.addWidget(self.plot)
         dw = QWidget(); dwl = QVBoxLayout(dw); dwl.setContentsMargins(0, 0, 0, 0); dwl.addWidget(self.depth_view, 1); dwl.addWidget(self.cloud_info)
         live = QSplitter(Qt.Vertical); live.addWidget(live_top); live.addWidget(dw); live.setStretchFactor(0, 3); live.setStretchFactor(1, 2)
 
-        split = QSplitter(Qt.Horizontal); split.addWidget(scroll); split.addWidget(live); split.setStretchFactor(1, 1)
-        lay = QVBoxLayout(self); lay.addWidget(self.header); lay.addWidget(split, 1)
+        split = QSplitter(Qt.Horizontal); split.addWidget(left_tabs); split.addWidget(live); split.setStretchFactor(1, 1)
+        split.setSizes([290, 620])
+        lay = QVBoxLayout(self); lay.setContentsMargins(6, 6, 6, 6); lay.setSpacing(4)
+        lay.addWidget(self.header); lay.addWidget(split, 1)
 
         self.run.clicked.connect(self.start)
         self.stop.clicked.connect(self.cancel)
@@ -136,7 +147,7 @@ class SlamTab(QWidget):
             filters.append(f'local contrast ≥ {f.min_local_contrast:g}')
         if f.grid_cols and f.grid_rows:
             filters.append(f'{f.grid_cols}×{f.grid_rows} grid')
-        self.features_note.setText(f'Features (from step 3): up to {f.max_corners} corners, quality {f.quality_level:g}, '
+        self.features_note.setText(f'Features (from step 2): up to {f.max_corners} corners, quality {f.quality_level:g}, '
                                    f'CLAHE {f.clahe_clip:g}' + (', ' + ', '.join(filters) if filters else ', no texture filters') +
                                    f'. Stereo depth {cfg.tracking.min_depth_m:g}–{cfg.tracking.max_depth_m:g} m.')
         self._update_ready()
@@ -155,9 +166,9 @@ class SlamTab(QWidget):
         rec, cal = self.state.recording, self.state.calibration
         problems = []
         if rec is None:
-            problems.append('load a recording')
+            problems.append('select a recording')
         if cal is None:
-            problems.append('select a calibration (step 2)')
+            problems.append('select a calibration')
         elif rec is not None and tuple(cal.image_size) != rec.image_size:
             problems.append(f'calibration is for {cal.image_size[0]}x{cal.image_size[1]} images, recording is {rec.image_size[0]}x{rec.image_size[1]}')
         running = self.worker is not None and self.worker.isRunning()

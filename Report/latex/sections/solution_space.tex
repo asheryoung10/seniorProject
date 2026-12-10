@@ -1,0 +1,5 @@
+The solution space for low-cost 3D room mapping includes LiDAR, monocular vision, stereo vision, and visual--inertial SLAM. LiDAR can produce accurate depth measurements, but its cost and power requirements make it less suitable for an accessible portable platform. Monocular SLAM requires only one camera, but it cannot directly recover absolute scale. Stereo vision resolves this limitation by estimating depth from the disparity between two synchronized camera views.
+
+Stereo-only approaches can still lose visual tracking during rapid motion, motion blur, or low-texture scenes. An IMU provides angular-rate and acceleration measurements that can complement visual estimates during those conditions. The resulting visual--inertial approach depends on consistent sensor calibration and timestamps.
+
+The implemented project adopts a practical variant of this approach, in which a portable recorder captures the sensor dataset and a separate computer executes the SLAM pipeline offline. This design isolates acquisition reliability from algorithmic computation, makes debugging and dataset replay practical, and avoids requiring real-time mapping on the embedded device.

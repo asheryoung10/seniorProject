@@ -1,0 +1,10 @@
+
+The next phase of this project focuses on completing system integration and validating the performance of the full visual-inertial SLAM pipeline under real-world conditions. While individual components such as hardware selection, data collection scripts, and initial sensor interfacing have been established, the remaining work primarily involves ensuring that these components operate as a cohesive system.
+
+The first major objective is to complete robust sensor synchronization between stereo image frames and IMU measurements. This step is critical because even small timing inconsistencies can significantly degrade SLAM performance. We plan to refine timestamp alignment and verify consistency through controlled motion tests.
+
+Following synchronization, the system will undergo full pipeline integration with ORB-SLAM3. This includes ensuring that recorded datasets are correctly formatted, compatible with the input requirements of the SLAM system, and representative of a variety of indoor environments. Early testing will focus on verifying that the system can successfully generate both a trajectory and a sparse 3D map without failure.
+
+Another key area of work is calibration refinement. Although initial camera and IMU calibration will be performed during the summer phase, additional fine-tuning is expected to improve accuracy. This includes re-evaluating intrinsic camera parameters and verifying stereo baseline consistency.
+
+Finally, performance evaluation will be conducted across multiple datasets to assess accuracy, stability, and drift over time. These results will be used to guide parameter tuning and system optimization. The ultimate goal is to produce a stable, reproducible SLAM pipeline that can reliably reconstruct 3D environments using low-cost hardware.

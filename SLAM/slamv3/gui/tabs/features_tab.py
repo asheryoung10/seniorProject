@@ -1,4 +1,4 @@
-"""Step 3 - Features: try the corner detector on real frames and tune it before running SLAM.
+"""Step 2 - Features: try the corner detector on real frames and tune it before running SLAM.
 
 Uses the exact classes visual odometry uses (StereoFeatures, track, estimate_motion), so what is shown here is what the
 tracker will get. Click the image to read the local contrast and corner strength at that pixel, which tells you where
@@ -12,14 +12,14 @@ import cv2
 import numpy as np
 from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (QAbstractItemView, QCheckBox, QComboBox, QGroupBox, QHBoxLayout, QHeaderView, QLabel,
-                               QPushButton, QScrollArea, QSpinBox, QSplitter, QTableWidget, QTableWidgetItem, QVBoxLayout,
-                               QWidget)
+                               QPushButton, QScrollArea, QSizePolicy, QSpinBox, QSplitter, QTableWidget, QTableWidgetItem,
+                               QVBoxLayout, QWidget)
 
 from ...config import FeatureParams, TrackingParams
 from ...slam.features import StereoFeatures, local_std, track
 from ...slam.geometry import TrackingFailure, estimate_motion
 from ..state import AppState
-from ..widgets import BusyBar, FrameBar, ImageView, ParamForm, StepHeader
+from ..widgets import BusyBar, ElidedLabel, FlowLayout, FrameBar, ImageView, ParamForm, StepHeader
 from ..workers import Task
 
 STEREO_NAMES = ['min_depth_m', 'max_depth_m', 'max_reprojection_px', 'pnp_reprojection_px']
@@ -65,46 +65,45 @@ class FeaturesTab(QWidget):
         self.maps = {}
         self.task = None
 
-        self.header = StepHeader('3 · Features', 'Visual odometry tracks corners that have stereo depth. On plain walls, floors '
-                                 'and ceilings the detector can pick up sensor noise, which tracks badly and degrades the map. '
-                                 'Tune the filters on a few frames here, then press "Use for SLAM". Green: corner with stereo '
-                                 'depth (used by SLAM) · yellow: no match in the right image · red: rejected as weak · '
-                                 'magenta: rejected as flat (low local contrast).')
+        self.header = StepHeader('2 · Features', 'Tune corner detection and stereo filters, then click "Use for SLAM". Green: depth · yellow: unmatched · red: weak · magenta: flat.')
         # parameters
         self.form = ParamForm(self.features)
         self.stereo_form = ParamForm(self.tracking, STEREO_NAMES)
         g1 = QGroupBox('Corner detection'); QVBoxLayout(g1).addWidget(self.form)
         g2 = QGroupBox('Stereo depth and pose'); QVBoxLayout(g2).addWidget(self.stereo_form)
         self.use = QPushButton('Use for SLAM'); self.use.setObjectName('Primary')
-        self.revert = QPushButton('Revert to SLAM settings')
+        self.revert = QPushButton('Revert')
         self.defaults = QPushButton('Defaults')
-        self.dirty = QLabel(''); self.dirty.setWordWrap(True)
-        side = QWidget(); sl = QVBoxLayout(side)
-        sl.addWidget(g1); sl.addWidget(g2); sl.addWidget(self.use); sl.addWidget(self.revert); sl.addWidget(self.defaults)
+        self.dirty = QLabel(''); self.dirty.setWordWrap(True); self.dirty.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        side = QWidget(); sl = QVBoxLayout(side); sl.setContentsMargins(4, 4, 4, 4); sl.setSpacing(6)
+        btn_row = QHBoxLayout(); btn_row.setSpacing(4); btn_row.addWidget(self.revert); btn_row.addWidget(self.defaults)
+        sl.addWidget(g1); sl.addWidget(g2); sl.addWidget(self.use); sl.addLayout(btn_row)
         sl.addWidget(self.dirty); sl.addStretch(1)
-        scroll = QScrollArea(); scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); scroll.setWidget(side); scroll.setWidgetResizable(True); scroll.setMinimumWidth(320)
+        scroll = QScrollArea(); scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); scroll.setWidget(side); scroll.setWidgetResizable(True); scroll.setMinimumWidth(210)
 
         # image area
         self.view_mode = QComboBox(); self.view_mode.addItems(VIEWS)
-        self.show_rejected = QCheckBox('Rejected corners'); self.show_rejected.setChecked(True)
-        self.track_on = QCheckBox('Track to frame +'); self.track_on.setChecked(True)
+        self.show_rejected = QCheckBox('Rejected'); self.show_rejected.setChecked(True)
+        self.track_on = QCheckBox('Track +'); self.track_on.setChecked(True)
         self.track_k = QSpinBox(); self.track_k.setRange(1, 60); self.track_k.setValue(1)
         self.track_k.setToolTip('Tracks the green corners into a later frame and solves the pose, as odometry does. '
                                 'Green lines: PnP inliers, red: outliers.')
-        controls = QHBoxLayout()
+        controls_w = QWidget()
+        controls = FlowLayout(controls_w, margin=0, h_spacing=6, v_spacing=4)
         for w in (QLabel('Show'), self.view_mode, self.show_rejected, self.track_on, self.track_k):
             controls.addWidget(w)
-        controls.addStretch(1)
         self.image = ImageView('Load a recording and select a calibration')
         self.bar = FrameBar()
         self.stats = QLabel(''); self.stats.setTextFormat(Qt.RichText); self.stats.setWordWrap(True)
-        self.probe = QLabel('Click the image to read contrast and corner strength at a pixel.')
-        centre = QWidget(); cl = QVBoxLayout(centre); cl.setContentsMargins(0, 0, 0, 0)
-        cl.addLayout(controls); cl.addWidget(self.image, 1); cl.addWidget(self.bar); cl.addWidget(self.stats); cl.addWidget(self.probe)
+        self.stats.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        self.probe = ElidedLabel('Click the image to read contrast and corner strength at a pixel.')
+        centre = QWidget(); cl = QVBoxLayout(centre); cl.setContentsMargins(0, 0, 0, 0); cl.setSpacing(4)
+        centre.setMinimumWidth(240)
+        cl.addWidget(controls_w); cl.addWidget(self.image, 1); cl.addWidget(self.bar); cl.addWidget(self.stats); cl.addWidget(self.probe)
 
         # sample frames
         self.sample_n = QSpinBox(); self.sample_n.setRange(4, 60); self.sample_n.setValue(12)
-        self.sample_btn = QPushButton('Test on sample frames')
+        self.sample_btn = QPushButton('Test sample')
         self.busy = BusyBar()
         self.table = QTableWidget(0, 7)
         self.table.setHorizontalHeaderLabels(['Frame', 'Corners', 'Stereo', 'Weak', 'Flat', 'Tracked', 'Inliers'])
@@ -113,16 +112,20 @@ class FeaturesTab(QWidget):
         self.table.verticalHeader().hide()
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
+        self.table.setMinimumWidth(180)
         self.sample_summary = QLabel(''); self.sample_summary.setWordWrap(True)
-        right = QWidget(); rl = QVBoxLayout(right); rl.setContentsMargins(0, 0, 0, 0)
-        row = QHBoxLayout(); row.addWidget(QLabel('Frames')); row.addWidget(self.sample_n); row.addWidget(self.sample_btn)
+        self.sample_summary.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        right = QWidget(); rl = QVBoxLayout(right); rl.setContentsMargins(0, 0, 0, 0); rl.setSpacing(4)
+        row = QHBoxLayout(); row.setSpacing(4); row.addWidget(QLabel('Frames')); row.addWidget(self.sample_n); row.addWidget(self.sample_btn, 1)
         rl.addLayout(row); rl.addWidget(self.busy); rl.addWidget(self.table, 1); rl.addWidget(self.sample_summary)
-        right.setMinimumWidth(330)
+        right.setMinimumWidth(200)
 
         split = QSplitter(Qt.Horizontal)
         split.addWidget(scroll); split.addWidget(centre); split.addWidget(right)
         split.setStretchFactor(1, 1)
-        lay = QVBoxLayout(self); lay.addWidget(self.header); lay.addWidget(split, 1)
+        split.setSizes([240, 480, 230])
+        lay = QVBoxLayout(self); lay.setContentsMargins(6, 6, 6, 6); lay.setSpacing(4)
+        lay.addWidget(self.header); lay.addWidget(split, 1)
 
         self.timer = QTimer(self); self.timer.setSingleShot(True); self.timer.setInterval(60)
         self.timer.timeout.connect(self.compute)
@@ -195,7 +198,7 @@ class FeaturesTab(QWidget):
         rec = self.state.recording
         if not self.track_on.isChecked():
             return None
-        return rec.left[min(i + self.track_k.value(), len(rec) - 1)]
+        return np.ascontiguousarray(rec.left[min(i + self.track_k.value(), len(rec) - 1)])
 
     def compute(self):
         rec, rect = self.state.recording, self.state.rectifier()
@@ -300,7 +303,7 @@ class FeaturesTab(QWidget):
                 if cancelled():
                     from ...data import Cancelled
                     raise Cancelled()
-                r = analyse(rect, *rec.pair(i), features, tracking, rec.left[min(i + k, len(rec) - 1)])
+                r = analyse(rect, *rec.pair(i), features, tracking, np.ascontiguousarray(rec.left[min(i + k, len(rec) - 1)]))
                 rows.append((int(i), r['corners'], r['stereo'], r['weak'], r['flat'], r['tracked'] or 0, r['inliers'] or 0))
                 progress((m + 1) / len(frames), f'frame {i}')
             return rows

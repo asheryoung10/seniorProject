@@ -1,0 +1,110 @@
+The implemented system separates portable data capture from host-side reconstruction. A handheld unit acquires and stores synchronized sensor streams, while a separate computer executes the SLAM pipeline offline. This boundary simplifies embedded operation and permits repeatable evaluation across parameter and calibration updates without recollecting data.
+
+The hardware and software span three main subsystems, namely the handheld data-collection device, its custom power-supply PCB, and the offline SLAM workbench. The following subsections detail the capture hardware, embedded interface, power electronics, and data contracts.
+
+\subsection{Data-Collection Device}
+
+The handheld recorder is built around a Raspberry Pi 5 with 8~GB of random access memory (RAM) and a solid-state drive (SSD) connected via a non-volatile memory express (NVMe) adapter configured for peripheral component interconnect express (PCIe) 3.0 operation. High-speed local storage absorbs raw uncompressed stereo streams without dropping frames, while leaving computationally demanding mapping tasks to the host workstation. Figure~\ref{fig:capture-components} shows the internal electronics alongside the custom 3D-printed housing subassemblies.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/components.jpeg}
+    \caption{Major subassemblies of the portable data-collection device, showing the Raspberry Pi 5 and dual OV9281V2 cameras (top left), ventilated front shell (top right), enclosure frame (bottom left), and SPI display with joystick module (bottom right).}
+    \label{fig:capture-components}
+\end{figure}
+
+Visual sensing uses two Innomaker OV9281V2 global-shutter monochrome mobile industry processor interface (MIPI) cameras connected to the Raspberry Pi camera serial interface (CSI) ports (\texttt{CAM0} left, \texttt{CAM1} right) with a rigid physical baseline of 101.6~mm. Global-shutter sensors avoid rolling-shutter distortion during handheld motion. Both cameras share a common external trigger line on general-purpose input/output (GPIO) pin BCM23 (\texttt{gpiochip0} line 23), while sensor configuration uses inter-integrated circuit (I$^2$C) buses 10 and 11 at address \texttt{0x60} via the \texttt{ov9281\_trigger} helper utility. The capture daemon records native 16-bit raw frames (640$\times$400 pixels, 1280-byte stride) alongside three 64-bit timestamps per pair (trigger issue, left sensor frame start, and right sensor frame start) into \texttt{stereo.bin}.
+
+Inertial sensing uses an MPU-6050 module connected to I$^2$C bus 1 (BCM2/BCM3, address \texttt{0x68}). Its digital motion processor (DMP) outputs orientation quaternions that are logged at roughly 40~Hz to \texttt{quaternion.csv} as scalar-first tuples (\texttt{timestamp\_ns,w,x,y,z}). Both stereo and IMU streams share a common monotonic-to-Unix nanosecond offset recorded in \texttt{session.json}, enabling synchronization checks and offline alignment.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/cadBreakdown.png}
+    \caption{Exploded computer-aided design (CAD) view of the enclosure showing the rigid stereo camera mounts, Raspberry Pi 5 bay, display bezel, and rear joystick pocket.}
+    \label{fig:capture-cad}
+\end{figure}
+
+As illustrated in Fig.~\ref{fig:capture-cad} and Fig.~\ref{fig:capture-assembled}, the custom 3D-printed enclosure maintains rigid stereo camera alignment while exposing ventilation slots, status ports, the front display, and the rear control stick. To prevent Python Global Interpreter Lock contention during recording, the on-device software splits the graphical user interface (GUI), stereo capture worker, IMU capture worker, and universal serial bus (USB) export worker across separate operating system (OS) processes, exchanging only downsampled previews over shared memory.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/holdingInRealLife.png}
+    \caption{Assembled handheld data-collection unit showing the side profile with the rear joystick (left) and the front camera apertures with cooling vents (right).}
+    \label{fig:capture-assembled}
+\end{figure}
+
+Local operator control is provided by a 320$\times$240 ST7789V serial peripheral interface (SPI) display (SPI0 with GPIO control lines BCM5, BCM18, BCM25, and BCM27) paired with a three-axis analog joystick. Because the Raspberry Pi lacks built-in analog-to-digital conversion (ADC), an Arduino reads the joystick potentiometers and button state and streams serialized coordinates over USB at 9600~baud. As shown in Fig.~\ref{fig:capture-interface-gallery}, the embedded menu provides recording start/stop controls, live viewfinder and joystick diagnostics, IMU orientation previews, USB drive export, on-device checkerboard intrinsics calibration, and two lightweight joystick games (Pong and Snake) used to verify display and input responsiveness. During active recording, live camera and IMU preview pages can be disabled to eliminate display overhead and preserve capture throughput.
+
+\begin{figure*}[t]
+    \centering
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/controlMenu.png}\\
+        {\footnotesize (a) Main control menu}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/viewFinderMode.png}\\
+        {\footnotesize (b) Stereo-camera preview}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/joystickPreviewMode.png}\\
+        {\footnotesize (c) Joystick preview}
+    \end{minipage}
+
+    \vspace{0.4em}
+
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/pongMode.png}\\
+        {\footnotesize (d) Pong mode}
+    \end{minipage}\hspace{0.04\textwidth}
+    \begin{minipage}[t]{0.31\textwidth}
+        \centering
+        \includegraphics[width=\linewidth,height=0.18\textheight,keepaspectratio]{figures/snakeMode.png}\\
+        {\footnotesize (e) Snake mode}
+    \end{minipage}
+    \caption{On-device SPI display interface supporting standalone dataset recording, sensor previews, and joystick validation.}
+    \label{fig:capture-interface-gallery}
+\end{figure*}
+
+\subsection{Power-Supply PCB}
+\label{sec:raspups}
+
+We designed, laid out, fabricated, and populated a custom two-layer uninterruptible power supply (UPS) PCB (Fig.~\ref{fig:ups-hardware}) to keep the Raspberry Pi 5, stereo cameras, and NVMe drive powered across external adapter disconnects during mobile capture. Figure~\ref{fig:ups-schematic} presents the top-level power architecture, where the USB Type-C adapter path and three-cell 18650 lithium-ion pack (3S1P, 12.6~V full charge) converge onto a shared \texttt{SYSTEM} rail so the recorder sees uninterrupted power regardless of which source is active.
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.40\textheight,keepaspectratio]{figures/ups_schematic.png}
+    \caption{Top-level UPS schematic. The USB-C input (J1) feeds the USB-PD controller and battery charger, which share the \texttt{SYSTEM} rail with the protected 3S1P pack. Downstream buck regulation, eFuse protection, and ideal-diode blocking supply output connectors J4 and J5.}
+    \label{fig:ups-schematic}
+\end{figure*}
+
+At the input connector (J1), a TPS25730D USB Power Delivery (USB-PD) sink controller uses resistor dividers to request a 15~V, 3~A contract without requiring external firmware. This provides 2.4~V of headroom above the 12.6~V battery charge ceiling. Input transient suppression protects against hot-plug and electrostatic discharge (ESD) events, while three light-emitting diode (LED) indicators report cable attachment, sink enable, and capability mismatch.
+
+A BQ24133 battery charger manages power-path selection and charges the pack at a nominal 1~A rate. Its dynamic power management loop monitors adapter current against a 1.35~A threshold and throttles battery charging current automatically when system demand rises, prioritizing the Raspberry Pi load over charging. On the battery side, a BQ7791501 monitor tracks individual cell voltages, pack current, and pack temperature while providing passive cell balancing, charge/discharge metal-oxide-semiconductor field-effect transistor (MOSFET) protection, and a low-current storage mode for unprotected 18650 cells.
+
+Downstream regulation uses a TPS56837 synchronous buck converter configured for a 5.136~V nominal rail (targeting approximately 5.1~V at up to 5~A at the load after wiring drop). A TPS259814L electronic fuse (eFuse) provides controlled soft-start and trips sustained overloads above 5.73~A, followed by an LM74700-Q1 ideal-diode controller with an external MOSFET to block reverse current. Two output connectors share this rail (to be used one at a time), namely a two-pin JST VH header (J5) rated for the full 5~A load and a power-only USB Type-A port (J4) for loads up to 3~A. Test points (\texttt{VBUS1}, \texttt{VOUT1}, and \texttt{GND1}) allow direct measurement of input and regulated output rails under load.
+
+\begin{figure*}[t]
+    \centering
+    \begin{minipage}[c]{0.50\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/ups_front_copper.png}\par
+        {\footnotesize (a) Front copper}\par\medskip
+        \includegraphics[width=\linewidth]{figures/ups_back_copper.png}\par
+        {\footnotesize (b) Back copper}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.33\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/ups_board.png}\par
+        {\footnotesize (c) Populated prototype}
+    \end{minipage}
+    \caption{Two-layer PCB layout and assembled UPS prototype. Both copper views share the same top-down orientation; on the populated board, the 6R8 inductor belongs to the charger and the larger 3R3 inductor belongs to the 5.1~V output buck converter.}
+    \label{fig:ups-hardware}
+\end{figure*}
+
+\subsection{System Interfaces and Data Flow}
+
+Completed capture sessions are written to timestamped directories containing \texttt{session.json}, \texttt{stereo.bin}, and \texttt{quaternion.csv}, and can be copied onto external USB drives directly from the recorder UI. Calibration folders generated on the device or host similarly store \texttt{intrinsics.json} and \texttt{session.json}. On the host workstation, the offline SLAM workbench reads a selected recording and calibration directory without modifying raw capture files and writes all reconstructed outputs into a timestamped \texttt{slamOutput/} subdirectory. This one-way data boundary allows independent verification of acquisition integrity and reproducible benchmarking of reconstruction parameters.
