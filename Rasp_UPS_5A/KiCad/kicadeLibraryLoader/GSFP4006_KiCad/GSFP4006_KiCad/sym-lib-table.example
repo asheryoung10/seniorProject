@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "GSFP4006")(type "KiCad")(uri "${KIPRJMOD}/GSFP4006.kicad_sym")(options "")(descr "Good-Ark GSFP4006"))
+)

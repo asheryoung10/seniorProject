@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "KiCad") (type "KiCad") (uri "D:/CUBESAT/Battery_Charger/Github for cube sat charger/POV1-PowerBoards/Pov0ChargeCircuit/Pov0NewChargeCircuit/downloaded footprints or 3d models/LIB_BSC018NE2LS/BSC018NE2LS/KiCad") (options "") (descr ""))
+	(lib (name "GSFP4006") (type "KiCad") (uri "${KIPRJMOD}/kicadeLibraryLoader/GSFP4006_KiCad/GSFP4006_KiCad/GSFP4006.pretty") (options "") (descr ""))
+)

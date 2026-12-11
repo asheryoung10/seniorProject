@@ -1,0 +1,21 @@
+VALIDATION — GSFP4006 library
+
+PASS: KiCad 9.0.2 symbol parser and SVG export.
+PASS: KiCad 9.0.2 footprint parser and SVG export.
+PASS: Native pcbnew footprint load and board save/reload.
+PASS: Symbol pin map: 1/2/3=S, 4=G, 5=combined D.
+PASS: Hidden source pins 2/3 stack at visible pin 1.
+PASS: Numbered copper pads match symbol pins exactly (1–5).
+PASS: Every pad block is identical to KiCad's TDSON-8-1 footprint:
+      copper, solder-mask polygon, all paste apertures, positions, sizes,
+      pad types, rounding and margins are unchanged.
+PASS: Four source/gate pads have 1.270 mm pitch.
+PASS: Eight separate drain paste apertures retained (four central windows,
+      four terminal windows).
+PASS: Symbol default footprint points to the included footprint.
+
+Based on the supplied datasheet, Doc.USGSFP4006xSR2.1 (Nov. 2024).
+The package drawing does not supply an assembly land-pattern recommendation.
+Checks are library format/connectivity/geometry checks, not a circuit-level
+qualification or an assembly process certification. Tested with KiCad 9;
+these formats are readable in KiCad 10. No PCB fabrication changes made.
