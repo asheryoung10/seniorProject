@@ -1,0 +1,76 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{cadena2016past}
+\citation{scaramuzza2011visual}
+\citation{mur2015orbslam}
+\citation{mur2017orbslam2}
+\citation{campos2021orbslam3}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{section.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Background and Related Work}{1}{section.2}\protected@file@percent }
+\citation{cadena2016past}
+\citation{mur2015orbslam}
+\citation{scaramuzza2011visual}
+\citation{mur2017orbslam2}
+\citation{campos2021orbslam3}
+\citation{qin2018vinsmono}
+\citation{cadena2016past}
+\citation{hirschmuller2008stereo}
+\citation{zhou2018open3d}
+\@writefile{toc}{\contentsline {section}{\numberline {III}Design Requirements}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Engineering Approach}{2}{section.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Major subassemblies of the portable recorder, showing the Raspberry Pi~5 and dual OV9281V2 cameras (top left), ventilated front shell (top right), enclosure frame (bottom left), and front display with joystick module (bottom right).}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:capture-components}{{1}{2}{Major subassemblies of the portable recorder, showing the Raspberry Pi~5 and dual OV9281V2 cameras (top left), ventilated front shell (top right), enclosure frame (bottom left), and front display with joystick module (bottom right)}{figure.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {V}System Implementation}{2}{section.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Data-Collection Device}{2}{subsection.5.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Exploded assembly of the custom enclosure showing the rigid stereo camera mounts, compute bay, display bezel, and rear joystick pocket.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:capture-cad}{{2}{3}{Exploded assembly of the custom enclosure showing the rigid stereo camera mounts, compute bay, display bezel, and rear joystick pocket}{figure.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}Power-Supply PCB}{3}{subsection.5.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces On-device SPI display workflow guiding the operator from live stereo viewfinder and exposure setup (Step~1) through triggered recording (Step~2), stereo checkerboard corner verification (Step~3), saved-session browsing (Step~4), and external USB drive export (Step~5).}}{4}{figure.3}\protected@file@percent }
+\newlabel{fig:capture-ui-workflow}{{3}{4}{On-device SPI display workflow guiding the operator from live stereo viewfinder and exposure setup (Step~1) through triggered recording (Step~2), stereo checkerboard corner verification (Step~3), saved-session browsing (Step~4), and external USB drive export (Step~5)}{figure.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces UPS power architecture. A power-delivery controller and charger arbitrate between the external adapter and the protected three-cell battery pack on a shared system rail ahead of the 5.1~V buck regulator, electronic fuse, and ideal-diode output stage.}}{4}{figure.4}\protected@file@percent }
+\newlabel{fig:ups-schematic}{{4}{4}{UPS power architecture. A power-delivery controller and charger arbitrate between the external adapter and the protected three-cell battery pack on a shared system rail ahead of the 5.1~V buck regulator, electronic fuse, and ideal-diode output stage}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}System Interfaces and Data Flow}{4}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Offline SLAM Algorithm}{4}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}Input Loading, Calibration, and Rectification}{4}{subsection.6.1}\protected@file@percent }
+\citation{scaramuzza2011visual}
+\citation{mur2017orbslam2}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces UPS layout and assembly, showing matching top-view copper planes (a)--(b), bare and reflowed boards (c)--(d), and the bypassed holder alongside the wired 3S1P battery pack used in testing (e)--(f).}}{5}{figure.5}\protected@file@percent }
+\newlabel{fig:ups-hardware}{{5}{5}{UPS layout and assembly, showing matching top-view copper planes (a)--(b), bare and reflowed boards (c)--(d), and the bypassed holder alongside the wired 3S1P battery pack used in testing (e)--(f)}{figure.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Final UPS Output Under Resistive Load}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:ups-load}{{I}{5}{Final UPS Output Under Resistive Load}{table.1}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces UPS verification under recorder and resistive loads. In (a) the bench meter measures 5.088~V while powering the Raspberry Pi~5 recorder; panels (c)--(e) capture output ripple under the 1.040~$\Omega $ load at 1~$\mu $s/div horizontal and 100~mV/div vertical scales.}}{5}{figure.6}\protected@file@percent }
+\newlabel{fig:ups-tests}{{6}{5}{UPS verification under recorder and resistive loads. In (a) the bench meter measures 5.088~V while powering the Raspberry Pi~5 recorder; panels (c)--(e) capture output ripple under the 1.040~$\Omega $ load at 1~$\mu $s/div horizontal and 100~mV/div vertical scales}{figure.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Feature Extraction and Visual Odometry}{5}{subsection.6.2}\protected@file@percent }
+\citation{campos2021orbslam3}
+\citation{zhou2018open3d}
+\citation{hirschmuller2008stereo}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Offline stereo SLAM pipeline architecture transforming synchronized captures and checkerboard calibrations into an optimized trajectory and voxelized 3D point cloud.}}{6}{figure.7}\protected@file@percent }
+\newlabel{fig:slam-pipeline}{{7}{6}{Offline stereo SLAM pipeline architecture transforming synchronized captures and checkerboard calibrations into an optimized trajectory and voxelized 3D point cloud}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Synchronized stereo recording and inertial timeline for the 140.6~s indoor run, showing paired monochrome frames above the stereo-presence, gap-detection, and 40~Hz IMU orientation tracks.}}{6}{figure.8}\protected@file@percent }
+\newlabel{fig:slam-capture-timeline}{{8}{6}{Synchronized stereo recording and inertial timeline for the 140.6~s indoor run, showing paired monochrome frames above the stereo-presence, gap-detection, and 40~Hz IMU orientation tracks}{figure.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}Loop Closure and Pose-Graph Optimization}{6}{subsection.6.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-D}}Dense Reconstruction and Visualization}{6}{subsection.6.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Effect of corner-quality filtering on feature reliability. Tightening the threshold suppresses unmatched wall and ceiling noise (yellow circles) while preserving stable stereo depth landmarks on scene structure (green circles).}}{7}{figure.9}\protected@file@percent }
+\newlabel{fig:slam-feature-filtering}{{9}{7}{Effect of corner-quality filtering on feature reliability. Tightening the threshold suppresses unmatched wall and ceiling noise (yellow circles) while preserving stable stereo depth landmarks on scene structure (green circles)}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Measured End-to-End Capture and Offline SLAM Results}}{7}{table.2}\protected@file@percent }
+\newlabel{tab:demo-results}{{II}{7}{Measured End-to-End Capture and Offline SLAM Results}{table.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Engineering Demonstration}{7}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VIII}Conclusion}{7}{section.8}\protected@file@percent }
+\bibstyle{IEEEtran}
+\bibdata{references}
+\bibcite{cadena2016past}{1}
+\bibcite{scaramuzza2011visual}{2}
+\bibcite{mur2015orbslam}{3}
+\bibcite{mur2017orbslam2}{4}
+\bibcite{campos2021orbslam3}{5}
+\bibcite{qin2018vinsmono}{6}
+\bibcite{hirschmuller2008stereo}{7}
+\bibcite{zhou2018open3d}{8}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Top-down trajectory alignment on the 140.6~s indoor loop dataset. An early capture gap divides initial visual odometry into two separate coordinate frames (a), which 133 verified loops and eight relocalization constraints merge into a continuous 4,197-frame trajectory (b).}}{8}{figure.10}\protected@file@percent }
+\newlabel{fig:slam-loop-comparison}{{10}{8}{Top-down trajectory alignment on the 140.6~s indoor loop dataset. An early capture gap divides initial visual odometry into two separate coordinate frames (a), which 133 verified loops and eight relocalization constraints merge into a continuous 4,197-frame trajectory (b)}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Dense 3D reconstruction from the 42.1~m laboratory loop, rendering 26,038,088 grayscale-textured SGBM points together with the optimized camera trajectory and active camera frustum overlay.}}{8}{figure.11}\protected@file@percent }
+\newlabel{fig:slam-results-cloud}{{11}{8}{Dense 3D reconstruction from the 42.1~m laboratory loop, rendering 26,038,088 grayscale-textured SGBM points together with the optimized camera trajectory and active camera frustum overlay}{figure.11}{}}
+\@writefile{toc}{\contentsline {section}{References}{8}{section*.2}\protected@file@percent }
+\gdef \@abspage@last{8}

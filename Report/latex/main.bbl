@@ -21,6 +21,16 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{cadena2016past}
+C.~Cadena, L.~Carlone, H.~Carrillo, Y.~Latif, D.~Scaramuzza, J.~Neira, I.~Reid,
+  and J.~J. Leonard, ``{Past, Present, and Future of Simultaneous Localization
+  and Mapping: Toward the Robust-Perception Age},'' \emph{IEEE Transactions on
+  Robotics}, vol.~32, no.~6, pp. 1309--1332, 2016.
+
+\bibitem{scaramuzza2011visual}
+D.~Scaramuzza and F.~Fraundorfer, ``{Visual Odometry [Tutorial]},'' \emph{IEEE
+  Robotics \& Automation Magazine}, vol.~18, no.~4, pp. 80--92, 2011.
+
 \bibitem{mur2015orbslam}
 \BIBentryALTinterwordspacing
 R.~Mur-Artal, J.~M.~M. Montiel, and J.~D. Tard{\'o}s, ``{ORB-SLAM: a Versatile
@@ -44,6 +54,23 @@ C.~Campos, R.~Elvira, J.~J. G{\'o}mez~Rodr{\'\i}guez, J.~M.~M. Montiel, and
   Visual-Inertial, and Multi-Map SLAM},'' \emph{IEEE Transactions on Robotics},
   vol.~37, no.~6, pp. 1874--1890, 2021. [Online]. Available:
   \url{https://arxiv.org/abs/2007.11898}
+\BIBentrySTDinterwordspacing
+
+\bibitem{qin2018vinsmono}
+T.~Qin, P.~Li, and S.~Shen, ``{VINS-Mono: A Robust and Versatile Monocular
+  Visual-Inertial State Estimator},'' \emph{IEEE Transactions on Robotics},
+  vol.~34, no.~4, pp. 1004--1020, 2018.
+
+\bibitem{hirschmuller2008stereo}
+H.~Hirschm{\"u}ller, ``{Stereo Processing by Semiglobal Matching and Mutual
+  Information},'' \emph{IEEE Transactions on Pattern Analysis and Machine
+  Intelligence}, vol.~30, no.~2, pp. 328--341, 2008.
+
+\bibitem{zhou2018open3d}
+\BIBentryALTinterwordspacing
+Q.-Y. Zhou, J.~Park, and V.~Koltun, ``{Open3D: A Modern Library for 3D Data
+  Processing},'' \emph{arXiv preprint arXiv:1801.09847}, 2018. [Online].
+  Available: \url{https://arxiv.org/abs/1801.09847}
 \BIBentrySTDinterwordspacing
 
 \end{thebibliography}
